@@ -32,7 +32,7 @@ Simboli: $\mathbf a_n=[a_0[n],\dots,a_{N-1}[n]]^T$ simboli in frequenza; $\mathb
 
 ## Derivazioni
 
-### Derivazione — Il campionamento uniforme fa comparire la IDFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]]
+### Derivazione — Il campionamento uniforme fa comparire la IDFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=26|p. 26]]
 
 **Fonte:** slide 28, "dopo un aggiustamento di guadagno costante". **Si parte da:** $f_n(t)=\frac{1}{\sqrt{T_u}}\sum_ia_i[n]e^{j2\pi it/T_u}$, $0\le t<T_u$ ([[prefisso-ciclico]]).
 
@@ -47,7 +47,7 @@ $$
 
 Il guadagno costante $1/\sqrt{T_c}$ tra $f_n(qT_c)$ e $x_n[q]$ lo assorbe il guadagno analogico del trasmettitore. La normalizzazione $1/\sqrt N$ rende DFT e IDFT unitarie.
 
-**Sanity check:** $f_s=N/T_u$ è proprio la larghezza (circa $N\Delta f$) dello spettro del blocco, la somma di sinc² di [[ofdm]]: si campiona alla frequenza di Nyquist di un segnale complesso che occupa circa $N/T_u$.
+**Sanity check:** $f_s=N/T_u=N\Delta f$ (la nuova versione lo scrive così: $N$ volte la spaziatura) è proprio la larghezza (circa $N\Delta f$) dello spettro del blocco, la somma di sinc² di [[ofdm]]: si campiona alla frequenza di Nyquist di un segnale complesso che occupa circa $N/T_u$.
 **Ipotesi:** campionamento sincrono con l'inizio del blocco utile. La IFFT calcola la IDFT in $O(N\log N)$ operazioni invece di $N$ oscillatori separati.
 
 ### Derivazione — DFT unitaria, inversa e Parseval · [[ofdm_goldsmith_slides.pdf#page=34|p. 34]]
@@ -93,6 +93,6 @@ $$
 
 ## Fonti · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]]–[[ofdm_goldsmith_slides.pdf#page=35|35]], [[ofdm_goldsmith_slides.pdf#page=46|46]], [[ofdm_goldsmith_slides.pdf#page=47|47]]
 
-- [[signaling-ofdm]] — Lezione 15, slide 28–30, 41–42.
+- [[signaling-ofdm]] — Lezione 15, slide 28–30, 41–42; nuova versione, slide 24.
 
-_Aggiornato: 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_
+_Aggiornato: 2026-11-30 — $f_s=N\Delta f$ dalla nuova versione delle slide; 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_

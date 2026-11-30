@@ -114,7 +114,7 @@
 - [[parametri-globali-e-capacita]] — Confronto_new.pdf, pp. 1–33 (slide con note a mano)
 - [[parameter-estimation-synchronization]] — goodnotes/Synchro_Kay_example (1).pdf, pp. 1–36, e goodnotes/11-9.pdf, pp. 1–2
 - [[signaling-bandlimited-channels]] — signaling_bandlimited_channel_NEW.pdf, pp. 1–61 (versione aggiornata del 23/11), con gli appunti di goodnotes/signaling_bandlimited_channel.pdf (versione precedente, 47 pagine)
-- [[signaling-ofdm]] — ofdm_goldsmith_slides.pdf, pp. 1–58 (53 slide della Lezione 15 con appunti, più 5 pagine di soli appunti)
+- [[signaling-ofdm]] — ofdm_goldsmith_slides.pdf, pp. 1–58 (53 slide della Lezione 15 con appunti, più 5 pagine di soli appunti); nuova versione ofdm_goldsmith_slides(new).pdf, pp. 1–46 (44 slide più 2 pagine di soli appunti, aggiornata il 30/11): sezione con cosa è stato tolto e aggiunto
 - [[note-gelli-multiportante]] — Note 2001 Gelli G.pdf, pp. 1–24 (dispensa di G. Gelli, **approfondimento, non d'esame**)
 - [[appunti-sparsi-lezioni]] — goodnotes/Lezioni.pdf, pp. 1–3 (DFT, ripasso di Rice)
 

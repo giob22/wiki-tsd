@@ -30,6 +30,31 @@ Lezione del 27/11, slide della prof. Darsena (a.a. 2026-27) basate su Goldsmith,
 10. Prezzo del CP: $\eta_{cp}=N/(N+L_{cp})$; $R_b=N_d\log_2M/(T_u+T_g)$. 802.11a: $T_u=3.2\ \mu$s, $T_g=0.8\ \mu$s, 48 portanti dati, da 12 a 72 Mbit/s non codificati.
 11. Limiti: PAPR fino a $N$; offset di frequenza ⇒ ICI con coefficienti $C_m(\epsilon_f)$; offset di tempo dentro il CP ⇒ rampa di fase. $N$ grande: meno overhead, più sensibilità all'offset, più PAPR.
 
+## Nuova versione delle slide (30/11) · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=1|p. 1]]–[[ofdm_goldsmith_slides(new).pdf#page=46|46]]
+
+La docente ha caricato una versione aggiornata, `ofdm_goldsmith_slides(new).pdf`: 44 slide più 2 pagine di soli appunti (p. 14 e 16), 46 pagine. Corrispondenza: slide 1–13 = p. 1–13, slide 14 = p. 15, slide 15–44 = p. 17–46. Le slide sono riscritte in modo più compatto e diverse sono accorpate (12–13, 15–16, 21–22, 31–32, 34–35, 37–38, 43 e 45, 51–52 della prima versione). La corrispondenza completa è all'inizio della Lezione 15 in [[corso-completo]].
+
+**Tolto:** la nota sulla normalizzazione su $T$ (slide 26); l'autocorrelazione ciclostazionaria (slide 15), sostituita dal richiamo alla PSD di una modulazione lineare; il modello discreto con i coefficienti $C_m(\epsilon_f)$ (slide 52), sostituito dalla forma chiusa con la sinc. Gli appunti della prima versione (p. 4, 9, 10, 13, 14) non ci sono più e restano citati dal vecchio PDF.
+
+**Aggiunto o cambiato:**
+1. Simbolo lungo ⇒ poca memoria del canale (slide 2); ogni ramo FDM è una modulazione lineare (slide 4); le bande di guardia sprecano banda (slide 5).
+2. Figura dei cicli: in $[0,T_u)$ la sottoportante $i$ compie esattamente $i$ cicli (slide 8).
+3. Appunti a lezione di p. 9: ISI tra blocchi detta **IBI**; nella FDM bastava l'ortogonalità temporale, nell'OFDM serve la biortogonalità.
+4. Appunti di p. 12: errore di sincronizzazione in tempo ⇒ ISI, in frequenza ⇒ ICI.
+5. Rumore: gaussiano circolarmente simmetrico ⇒ ogni sottoportante è un canale AWGN indipendente (slide 13); appunti su $N_0$ in banda base e calcolo completo della correlazione (p. 13–14).
+6. PSD ricavata dal richiamo $(E_s/T)\lvert P(f)\rvert^2$ con simboli indipendenti tra sottoportanti; banda $\approx N/T_u$ (slide 14, appunti di p. 15–16).
+7. Esempio di banda senza margine: $B_{FDM}=N(1+\alpha)/T_u=1.28$ MHz, $B_{overlap}\simeq0.645$ MHz (slide 15).
+8. Il canale dispersivo dà ISI **e ICI**: le sottoportanti ritardate non sono sinusoidi complete (slide 16, con appunti).
+9. Segnale col CP scritto con impulsi $\psi_i(t)$ lunghi $T$ (slide 18).
+10. Con la DFT unitaria $W_n[k]$ resta bianco (slide 29).
+11. MMSE: ZF ad alto SNR, niente amplificazione del rumore a basso SNR; $H[k]$ stimato con i piloti (slide 32).
+12. Interleaving spiegato per parole di codice (slide 33).
+13. **Esempio di CP con numeri nuovi**: $L_{cp}=5$, $T=133\ \mu$s, $\eta_{cp}\approx96.2\%$, $R_b\approx3.85$ Mbit/s, il CP costa meno del 4% (slide 37).
+14. 802.11a: CP adatto agli ambienti indoor; piloti e toni vuoti; 54 Mbit/s con 64-QAM e codice 3/4 (slide 38–39).
+15. Modulazione adattativa su un canale a due prese $h=[1,0.8]$, $N=16$, con soglie di SNR (slide 40).
+16. PAPR nel caso peggiore: 12 dB per $N=16$, 18 dB per $N=64$ (slide 42).
+17. Offset di frequenza in forma chiusa $e^{j\pi(k-i+\epsilon_f)}\text{sinc}(k-i+\epsilon_f)$, termine utile ridotto di $\text{sinc}(\epsilon_f)$; offset di tempo innocuo solo nella parte del CP non toccata dal blocco precedente (slide 43).
+
 ## Concetti introdotti
 
 - [[ofdm]]
@@ -43,7 +68,8 @@ Lezione del 27/11, slide della prof. Darsena (a.a. 2026-27) basate su Goldsmith,
 ## Domande aperte · [[ofdm_goldsmith_slides.pdf#page=31|p. 31]]
 
 - La slide 26 cita "gli appunti a mano della lezione" con impulsi normalizzati su $T=T_u+T_g$: in questo PDF non ci sono appunti con quella normalizzazione. Quella convenzione è la stessa delle note di Gelli (approfondimento, [[multiportante-ofdm-dmt-gelli]]), che danno $r_i(n)=\frac{T_u}{T}a_i(n)H(i/T_u)$.
-- Il PDF non tratta come si stimano in pratica $H[k]$, l'offset di frequenza e il timing in un sistema OFDM (solo l'accenno ai piloti della slide 41 e il rinvio alla stima di canale della slide 39).
+- Il PDF non tratta come si stimano in pratica $H[k]$, l'offset di frequenza e il timing in un sistema OFDM (solo l'accenno ai piloti della slide 41 e il rinvio alla stima di canale della slide 39). La nuova versione aggiunge solo che $H[k]$ si stima con simboli pilota noti (slide 32), senza dire come.
+- Nella nuova versione la slide 11 ha l'annotazione «da vedere» sul $-1$ di $\frac{e^{j2\pi\nu T_u}-1}{j2\pi\nu T_u}$: il passaggio è espanso in [[ofdm]] (derivazione della condizione sinc).
 
 ## Domande da esame
 
@@ -62,4 +88,4 @@ Lezione del 27/11, slide della prof. Darsena (a.a. 2026-27) basate su Goldsmith,
 - Perché l'OFDM è sensibile agli offset di frequenza? Che effetto ha un errore di timing dentro il CP?
 - Come si sceglie il numero di sottoportanti?
 
-_Aggiornato: 2026-11-27 — creazione (ingest di ofdm_goldsmith_slides.pdf, Lezione 15)_
+_Aggiornato: 2026-11-30 — sezione sulla nuova versione delle slide (ofdm_goldsmith_slides(new).pdf); 2026-11-27 — creazione (ingest di ofdm_goldsmith_slides.pdf, Lezione 15)_

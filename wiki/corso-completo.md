@@ -3359,13 +3359,16 @@ $$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+V_{L+1}(\sigma_{L+1},\
 
 *Fonte: ofdm_goldsmith_slides.pdf (lezione del 27/11, slide «Signaling over bandlimited channels: OFDM», basate su Goldsmith, cap. 12): 53 slide con appunti a lezione più 5 pagine di soli appunti (p. 4, 9, 10, 13, 14), 58 pagine in tutto. Corrispondenza: slide 1–3 = p. 1–3, slide 4–7 = p. 5–8, slide 8–9 = p. 11–12, slide 10–53 = p. 15–58.*
 
+*Nuova versione: ofdm_goldsmith_slides(new).pdf, aggiornata dalla docente il 30/11. Sono 44 slide con appunti a lezione più 2 pagine di soli appunti (p. 14 e 16), 46 pagine in tutto. Corrispondenza: slide 1–13 = p. 1–13, slide 14 = p. 15, slide 15–44 = p. 17–46. Le slide sono state riscritte e accorpate: le sezioni qui sotto seguono ancora la numerazione della prima versione, e dove la nuova aggiunge qualcosa il titolo cita anche la sua pagina («nuova versione»). Corrispondenza tra le due versioni: slide 2–11 → 2–11; 12–13 → 12; 14 → 13; 15–16 → 14; 17–25 → 15–22; 27–30 → 23–26; 31–32 → 27; 33 → 28; 34–35 → 29; 36 → 30; 37–38 → 31; 39 → 32; 40–42 → 33–35; 43 e 45 → 36; 44 → 37; 46–50 → 38–42; 51–52 → 43; 53 → 44. Tolte nella nuova versione: la slide 26 (nota sulla normalizzazione), il modello discreto con i coefficienti $C_m(\epsilon_f)$ della slide 52 e l'autocorrelazione ciclostazionaria della slide 15, sostituita dal richiamo alla PSD di una modulazione lineare.*
+
 ### Trasmissione multiportante
 
 #### Slide 1 — Titolo · [[ofdm_goldsmith_slides.pdf#page=1|p. 1]]
 - «Signaling over bandlimited channels: OFDM», corso di Trasmissione dei segnali digitali, D. Darsena, a.a. 2026-27.
 
-#### Slide 2 e appunti — Perché la trasmissione multiportante · [[ofdm_goldsmith_slides.pdf#page=2|p. 2]]
-- Nelle lezioni precedenti un canale a banda limitata con memoria era modellato dalla convoluzione tra la forma d'onda trasmessa e la risposta impulsiva del canale; in ricezione contributi di simboli diversi possono sovrapporsi e generare ISI.
+#### Slide 2 e appunti — Perché la trasmissione multiportante · [[ofdm_goldsmith_slides.pdf#page=2|p. 2]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=2|p. 2]]
+- Nelle lezioni precedenti un canale a banda limitata con memoria era modellato dalla convoluzione tra la forma d'onda trasmessa e la risposta impulsiva del canale; in ricezione contributi di simboli diversi possono sovrapporsi e generare ISI, che richiede un equalizzatore.
+- Nuova versione: ogni flusso a rate basso ha un **intervallo di simbolo lungo**, quindi risente solo marginalmente della memoria del canale.
 - In un sistema multiportante il flusso in ingresso si divide in più flussi a rate più basso, trasmessi a frequenze distinte. Appunti: dal flusso a $R_b$ si ricavano sottoflussi a rate minore, $R_b/N$, con portanti scelte in modo che gli spettri non si sovrappongano (FDM); se si sovrappongono si ha l'OFDM.
 - Una scelta opportuna delle frequenze rende questi segnali **ortogonali** anche quando gli spettri si sovrappongono: FDM a bande separate → OFDM a bande ortogonali e sovrapposte.
 
@@ -3383,16 +3386,17 @@ $$d_i[n]=d[nN+i],\qquad i=0,\dots,N-1,\qquad R_{b,i}=\frac{R_b}{N}$$
 ![[grafico-l15-appunti-p4-polifase.png|700]]
 *🧩 Ridisegno mio dello schema degli appunti, con $N=4$. Il colore dice su quale ramo finisce ogni simbolo seriale: $d(\ell)$ va sul ramo $i=\ell \bmod N$ come simbolo $m=\lfloor \ell/N\rfloor$. Il ramo parte solo quando il blocco di $N$ simboli è completo, e ogni simbolo in uscita dura $T_u=NT_b$: è per questo che il rate per ramo scende a $R_b/N$.*
 
-#### Slide 4 e appunti — Trasmettitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=5|p. 5]]
-- Schema: $d[\ell]$ → S/P → per ogni ramo mapper → $g(t)$ → $e^{j2\pi f_it}$ ($i=0,\dots,N-1$) → somma → $x(t)$.
+#### Slide 4 e appunti — Trasmettitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=5|p. 5]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=4|p. 4]]
+- Schema: $d[\ell]$ → S/P → per ogni ramo mapper → $g(t)$ → $e^{j2\pi f_it}$ ($i=0,\dots,N-1$) → somma → $x(t)$. Ogni ramo è una normale **modulazione lineare** a rate $R_b/N$.
 - Appunti: $x(t)$ è il **segnale multiportante in banda base**; $e^{j2\pi f_it}$ non è ancora la portante finale: si costruisce un segnale multiportante, che poi l'upconverter trasla alla radiofrequenza, cioè alla portante.
 - La FDM ordinaria sceglie le $f_i$ abbastanza separate da evitare la sovrapposizione spettrale; l'OFDM abbandona deliberatamente questo requisito e lo sostituisce con l'**ortogonalità su un intervallo di simbolo**. Appunti: FDM, l'ortogonalità è garantita dalla non sovrapposizione; OFDM, le bande si sovrappongono ⇒ la demodulazione è più difficile.
 
 ![[ofdm-p5-trasmettitore-fdm.png|620]]
 
-#### Slide 5 e appunti — Ricevitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=6|p. 6]]
+#### Slide 5 e appunti — Ricevitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=6|p. 6]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=5|p. 5]]
 - Schema: un **banco di filtri** (appunti) passa-banda attorno a $f_0,\dots,f_{N-1}$, un demodulatore per ramo, P/S → $\hat d[\ell]$.
 - Ogni filtro estrae una banda individuale non sovrapposta; ogni ramo è demodulato e rivelato separatamente e i flussi si ricombinano con la conversione P/S.
+- Le **bande di guardia** tra i sottocanali sprecano banda.
 - L'OFDM permetterà di sostituire i filtri con un **banco di proiezioni ortogonali, realizzato in modo efficiente con una FFT**.
 
 ![[grafico-l15-ricevitore-fdm-flusso.png|820]]
@@ -3405,8 +3409,8 @@ $$d_i[n]=d[nN+i],\qquad i=0,\dots,N-1,\qquad R_{b,i}=\frac{R_b}{N}$$
 
 ![[ofdm-p7-fdm-ofdm-spettri.png|560]]
 
-#### Slide 7 e appunti — Flussi paralleli e forma d'onda multiportante · [[ofdm_goldsmith_slides.pdf#page=8|p. 8]]
-- Schema: $d[\ell]$ → S/P → mapper → $a_i[n]$ → $\phi_i(t)$ → somma → $x(t)$. Appunti: $\phi_0(t),\dots,\phi_{N-1}(t)$ in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base.
+#### Slide 7 e appunti — Flussi paralleli e forma d'onda multiportante · [[ofdm_goldsmith_slides.pdf#page=8|p. 8]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=7|p. 7]]
+- Schema: $d[\ell]$ → S/P → mapper → $a_i[n]$ → $\phi_i(t)$ → somma → $x(t)$. Appunti: $\phi_0(t),\dots,\phi_{N-1}(t)$ in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base. Appunti della nuova versione: in $a_0[n]$ il pedice rappresenta l'**indice della sottoportante**.
 
 $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}f_n(t)$$
 
@@ -3435,7 +3439,7 @@ $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}
 
 ### Impulsi ortogonali, ISI e ICI
 
-#### Slide 8 e appunti — Impulsi OFDM ortogonali · [[ofdm_goldsmith_slides.pdf#page=11|p. 11]]
+#### Slide 8 e appunti — Impulsi OFDM ortogonali · [[ofdm_goldsmith_slides.pdf#page=11|p. 11]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=8|p. 8]]
 - Appunti: si deve imporre una biortogonalità ⇒ le $\phi$ devono avere una forma particolare.
 - Finestra rettangolare di energia unitaria e impulsi:
 
@@ -3443,8 +3447,11 @@ $$R_{T_u}(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}, & 0\le t<T_u\\[4pt] 0 & \text{a
 
 - Le $N$ sottoportanti usano, nel modello in banda base complessa, le frequenze $f_i=i\Delta f$ con $\Delta f=1/T_u$, $i=0,\dots,N-1$. Appunti: non sono le frequenze finali, si deve ancora passare per l'upconverter.
 - **Due forme separate di ortogonalità:** sottoportanti diverse ($i\neq k$) sono ortogonali dentro un blocco; blocchi diversi ($n\neq m$) non si sovrappongono nel tempo nel modello ideale senza CP.
+- Nuova versione: gli impulsi sono esponenziali complessi troncati da una finestra rettangolare di energia unitaria (appunti: $e^{j2\pi it/T_u}$ è un **fasore** con frequenza $f_i$). Nell'intervallo $[0,T_u)$ la sottoportante $i$ compie **esattamente $i$ cicli**. Figura: $\text{Re}\{e^{j2\pi it/T_u}\}$ per $i=1,2,3$ su $[0,T_u]$; tutte partono e finiscono a 1.
 
-#### Slide 9 e appunti — ISI e ICI · [[ofdm_goldsmith_slides.pdf#page=12|p. 12]]
+![[ofdm-new-p8-cicli-sottoportanti.png|560]]
+
+#### Slide 9 e appunti — ISI e ICI · [[ofdm_goldsmith_slides.pdf#page=12|p. 12]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=9|p. 9]]
 - Il segnale multiportante ha **due indici indipendenti**: $x(t)=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\phi_k(t-nT_u)$.
 - La statistica di decisione per la portante $i$ e il blocco $m$ (appunti: si vuole ricavare il simbolo trasmesso nell'$m$-esimo intervallo sull'$i$-esimo ramo) contiene
 
@@ -3452,6 +3459,10 @@ $$r_i[m]=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\langle\phi_k(t-nT_u),\phi_
 
 - $r_i[m]$ è l'**uscita del correlatore** del ramo $i$ al blocco $m$, cioè la proiezione del segnale ricevuto sull'impulso di quel ramo e di quel blocco: $r_i[m]=\langle y(t),\phi_i(t-mT_u)\rangle$, con $y(t)=x(t)+w(t)$. È il numero contenuto nella statistica di decisione, quello su cui si decide. L'energia del simbolo non compare qui ma nella regola di decisione applicata dopo a $r_i[m]$: la regola ML della Lezione 9 sceglie $\hat a=\arg\max_a\big[\text{Re}(r_i[m]\,a^\ast)-\frac12\lvert a\rvert^2\big]$, dove $\lvert a\rvert^2=\lVert a\,\phi_i\rVert^2$ è l'energia del segnale candidato, perché l'impulso ha energia unitaria.
 - Termini con $n\neq m$: **ISI**, interferenza da altri intervalli di simbolo. Termini con $n=m$ e $k\neq i$: **ICI**, interferenza da altre sottoportanti. Il termine desiderato è $n=m$, $k=i$; tutti gli altri si annullano se gli impulsi sono ortonormali.
+- Appunti della nuova versione:
+  - In $\phi_k(t-nT_u)$: $\phi_k$ è il fasore, la traslazione di $nT_u$ è la finestra rettangolare; $k$ è l'indice delle sottoportanti, $n$ l'intervallo di simbolo che si sta considerando. In $r_i[m]$: simbolo $m$-esimo sullo stream $i$-esimo; $\phi_i(t-mT_u)$ è la finestra temporale, perché si vuole stimare l'$m$-esimo simbolo trasmesso sull'$i$-esima portante.
+  - Potenzialmente ci sono due fonti di interferenza. L'ISI tra blocchi si chiama spesso **IBI** (*inter-block interference*), perché non si stanno considerando singoli segnali ma interi blocchi.
+  - Nella FDM bastava un'**ortogonalità temporale** ⇒ nell'OFDM serve una **biortogonalità**.
 
 #### Appunti — Due fonti di interferenza · [[ofdm_goldsmith_slides.pdf#page=13|p. 13]]
 - Sulle uscite dello S/P: $d(N)\,d(0)=d_0(1)\,d_0(0)$, $d(N+1)\,d(1)=d_1(1)\,d_1(0)$, …, $d(N-1)$. Il simbolo $d_1(0)$ subisce l'interferenza di simboli dello stesso stream e di fili diversi.
@@ -3474,7 +3485,8 @@ $$\int_{mT_u}^{(m+1)T_u}e^{j2\pi\frac{k}{T_u}t}\,e^{-j2\pi\frac{i}{T_u}t}\,dt=\b
 ![[grafico-l15-appunti-p14-ortogonalita.png|760]]
 *🧩 Ridisegno mio del calcolo degli appunti. A sinistra il disegno delle due finestre: per $n\neq m$ non si sovrappongono e il prodotto è nullo. Al centro, per $n=m$, l'integranda $e^{j2\pi(k-i)t/T_u}$ con $k-i=2$: in $T_u$ entrano periodi interi, le aree blu e rosse si compensano e il prodotto scalare è zero. A destra la «minima variazione di frequenza» degli appunti: con $(f_k-f_i)T_u=2.25$ le aree non si compensano più e resta $\lvert\text{sinc}(2.25)\rvert\approx 0.10$, cioè ICI.*
 
-#### Slide 10 — Ortogonalità delle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=15|p. 15]]
+#### Slide 10 — Ortogonalità delle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=15|p. 15]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=10|p. 10]]
+- Nuova versione: blocchi diversi ($n\neq m$) non si sovrappongono nel tempo, quindi il prodotto scalare è zero; per lo stesso blocco basta considerare $n=m=0$. In $[0,T_u)$ il prodotto $\phi_k(t)\phi_i^\ast(t)$ compie un numero intero $k-i$ di cicli, quindi il suo integrale è zero.
 - Per uno stesso blocco OFDM:
 
 $$\langle\phi_k,\phi_i\rangle=\int_{-\infty}^{+\infty}\phi_k(t)\phi_i^\ast(t)\,dt=\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)t/T_u}dt=\begin{cases}1, & k=i\\[2pt] \dfrac{e^{j2\pi(k-i)}-1}{j2\pi(k-i)}, & k\neq i\end{cases}$$
@@ -3505,7 +3517,9 @@ $$r_i[n]=\int_{-\infty}^{+\infty}r(t)\,\phi_i^\ast(t-nT_u)\,dt$$
 
 ![[ofdm-p17-banco-correlatori.png|560]]
 
-#### Slide 13 — Ricevitore ideale in AWGN: né ISI né ICI · [[ofdm_goldsmith_slides.pdf#page=18|p. 18]]
+#### Slide 13 — Ricevitore ideale in AWGN: né ISI né ICI · [[ofdm_goldsmith_slides.pdf#page=18|p. 18]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=12|p. 12]]
+- Nuova versione: il banco di correlatori e il ricevitore ideale stanno in un'unica slide. Ogni ramo del banco moltiplica $r(t)$ per $\phi_i^\ast(t-nT_u)$ e **integra su $[nT_u,(n+1)T_u)$**, cioè sulla finestra del blocco $n$; l'ipotesi di canale non dispersivo si scrive $h(t)=\delta(t)$.
+- Appunti della nuova versione: errori di sincronizzazione nel **tempo** ⇒ ISI; nella **frequenza** ⇒ ICI.
 - Con $r(t)=x(t)+w(t)$:
 
 $$r_i[n]=\sum_{m\in\mathbb Z}\sum_{k=0}^{N-1}a_k[m]\,\langle\phi_k(t-mT_u),\phi_i(t-nT_u)\rangle+w_i[n]=a_i[n]+w_i[n]$$
@@ -3513,13 +3527,31 @@ $$r_i[n]=\sum_{m\in\mathbb Z}\sum_{k=0}^{N-1}a_k[m]\,\langle\phi_k(t-mT_u),\phi_
 - **Ipotesi:** sincronizzazione ideale di tempo e di frequenza della portante, canale non dispersivo, impulsi di ricezione ortonormali. Per AWGN complesso con PSD bilatera $N_0$: $w_i[n]\sim\mathcal{CN}(0,N_0)$.
 - ISI: interferenza dai blocchi $m\neq n$; ICI: dalle sottoportanti $k\neq i$.
 
-#### Slide 14 — L'ortogonalità semplifica anche il rumore in uscita · [[ofdm_goldsmith_slides.pdf#page=19|p. 19]]
+#### Slide 14 — L'ortogonalità semplifica anche il rumore in uscita · [[ofdm_goldsmith_slides.pdf#page=19|p. 19]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=13|p. 13]]
 - Rumore $w(t)$ gaussiano complesso bianco a media nulla, $E\{w(t)w^\ast(u)\}=N_0\delta(t-u)$; uscita dell'$i$-esimo correlatore $w_i[n]=\int w(t)\phi_i^\ast(t-nT_u)dt$.
 - Media nulla; correlazione mutua (la $\delta$ riduce l'integrale doppio a uno solo)
 
 $$E\{w_i[n]w_k^\ast[m]\}=N_0\int_{-\infty}^{+\infty}\phi_i^\ast(t-nT_u)\,\phi_k(t-mT_u)\,dt=N_0\,\delta_{i-k}\,\delta_{n-m}$$
 
 - I campioni di rumore alle uscite dei correlatori sono incorrelati con la stessa varianza $N_0$; essendo gaussiani, sono anche indipendenti.
+- Nuova versione: essendo gaussiani **circolarmente simmetrici**, sono indipendenti: **ogni sottoportante è un canale AWGN indipendente**.
+- Appunti della nuova versione:
+  - $N_0\,\delta(t-u)$ perché si ragiona in banda base; altrimenti sarebbe $N_0/2$.
+  - $w_i[n]$ è ancora gaussiano perché la trasformazione è affine.
+  - La correlazione è tra intervalli diversi e rami diversi del banco.
+
+#### Appunti — Correlazione del rumore alle uscite · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=14|p. 14]]
+
+$$
+\begin{aligned}
+E\big[w_i(n)\,w_k^\ast(m)\big]&=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\ast(t-nT_u)\,dt\int_{-\infty}^{+\infty}w^\ast(u)\,\phi_k(u-mT_u)\,du\Big]\\
+&=E\Big[\iint w(t)\,w^\ast(u)\,\phi_i^\ast(t-nT_u)\,\phi_k(u-mT_u)\,dt\,du\Big]\\
+&=\iint\underbrace{E\big[w(t)\,w^\ast(u)\big]}_{N_0\,\delta(t-u)}\phi_i^\ast(t-nT_u)\,\phi_k(u-mT_u)\,du\,dt\\
+&=N_0\int_{-\infty}^{+\infty}\phi_i^\ast(t-nT_u)\,\phi_k(t-mT_u)\,dt=N_0\,\delta_{n-m}\,\delta_{i-k}
+\end{aligned}
+$$
+
+- Incorrelate e gaussiane congiuntamente ⇒ **indipendenti**. Sono tutte statisticamente indipendenti, sia rispetto all'indice della portante sia rispetto all'indice della finestra temporale.
 
 ### Spettro del segnale OFDM
 
@@ -3542,13 +3574,35 @@ $$S_{xx}(f)=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}
 
 - La PSD è una somma di sinc² traslate, una per sottoportante. Le sottoportanti ortogonali si sovrappongono in frequenza; con simboli indipendenti le loro PSD semplicemente si sommano.
 
-#### Slide 17 — Esempio: risparmio di banda con la sovrapposizione · [[ofdm_goldsmith_slides.pdf#page=22|p. 22]]
+#### Nuova versione e appunti — La PSD dal richiamo della modulazione lineare · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=15|p. 15]], [[ofdm_goldsmith_slides(new).pdf#page=16|16]]
+- Appunti: si **quantifica il vantaggio** del risparmio di banda rispetto alla FDM.
+- La nuova versione arriva alla stessa formula senza passare per l'autocorrelazione ciclostazionaria. Ogni sottoportante è una modulazione lineare con intervallo di simbolo $T_u$ e impulso $\phi_i(t)$.
+- **Richiamo:** con simboli a media nulla, incorrelati e di energia $E_s$, una modulazione lineare con impulso $p(t)$ e intervallo di simbolo $T$ ha PSD $(E_s/T)\lvert P(f)\rvert^2$.
+- Supponendo i simboli indipendenti anche **tra sottoportanti** (appunti: e tra intervalli di simbolo; si stanno supponendo i.i.d., la varianza non cambia; è ragionevole, perché i bit della sorgente $d(\ell)$ passati per lo S/P continuano a essere indipendenti), le PSD delle $N$ sottoportanti si sommano:
+
+$$S_x(f)=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}^{N-1}\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big]$$
+
+  perché $\phi_i(t)$ è un impulso rettangolare traslato alla frequenza $i/T_u$, cioè $\lvert\Phi_i(f)\rvert^2=T_u\,\text{sinc}^2[T_u(f-i/T_u)]$.
+- La banda è circa $N\Delta f=N/T_u$, a parte i lobi laterali.
+- Appunti di p. 16, il richiamo per un segnale modulato linearmente a singola portante:
+
+$$x(t)=\sum_{m=-\infty}^{+\infty}a(m)\,p(t-mT)\ \Rightarrow\ S_{xx}(f)=\frac1T\,S_{aa}(fT)\,\lvert P(f)\rvert^2,\qquad S_{aa}(\nu)=\mathcal F\{R_{aa}(m)\}\big|_{\nu=fT}$$
+
+  Se $a(m)$ è a media nulla e i.i.d. ⇒ $R_{aa}(m)=\sigma_a^2\,\delta(m)$ ⇒ $S_{xx}(f)=\dfrac{\sigma_a^2}{T}\lvert P(f)\rvert^2$.
+- Poiché $\phi_i(t)=\frac{1}{\sqrt{T_u}}e^{j2\pi\frac{i}{T_u}t}$ per $t\in[0,T_u]$, lo si può scrivere come $\frac{1}{\sqrt{T_u}}\,\text{rect}\Big(\frac{t-T_u/2}{T_u}\Big)e^{j2\pi\frac{i}{T_u}t}$: $\Phi_i(f)=\mathcal F\{\phi_i(t)\}$ è una **sinc traslata** di $i/T_u$ dal fasore.
+
+#### Slide 17 — Esempio: risparmio di banda con la sovrapposizione · [[ofdm_goldsmith_slides.pdf#page=22|p. 22]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=17|p. 17]]
 - $N$ sottocanali con tempo di simbolo $T_u$; per sottocanali illustrativi a coseno rialzato, $\beta$ roll-off ed $\varepsilon$ piccolo margine ai bordi:
 
 $$B_{FDM}\simeq\frac{N(1+\beta+\varepsilon)}{T_u},\qquad B_{overlap}\simeq\frac{N+\beta+\varepsilon}{T_u}\ \ \text{(contributo dei bordi contato una sola volta)}$$
 
 - Per $N=128$, $T_u=0.2$ ms, $\beta=1$, $\varepsilon=0.1$: $B_{FDM}=128\cdot2.1/0.2\ \text{ms}=1.344$ MHz, $B_{overlap}\simeq129.1/0.2\ \text{ms}\simeq0.646$ MHz: la sovrapposizione dimezza circa la banda richiesta.
 - Basato su Goldsmith, cap. 12, esempi 12.2–12.3: confronto illustrativo per il multiportante sovrapposto, non una formula esatta di banda occupata per l'OFDM a finestra rettangolare (che ha lobi laterali sinc).
+- **Nuova versione, senza il margine $\varepsilon$.** FDM con impulsi a coseno rialzato di roll-off $\alpha$: ogni sottocanale richiede $(1+\alpha)/T_u$ e le bande non si sovrappongono (appunti: a questa va aggiunta la **banda di guardia**). Sottocanali sovrapposti a distanza $1/T_u$: solo i due sottocanali esterni aggiungono la loro banda in eccesso.
+
+$$B_{FDM}=\frac{N(1+\alpha)}{T_u},\qquad B_{overlap}\simeq\frac{N+\alpha}{T_u}\simeq\frac{N}{T_u}\quad(N\gg1)$$
+
+- Valori numerici per $N=128$, $T_u=0.2$ ms, $\alpha=1$: $B_{FDM}=128\cdot2/0.2\ \text{ms}=1.28$ MHz, $B_{overlap}\simeq129/0.2\ \text{ms}\simeq0.645$ MHz: la sovrapposizione dimezza circa la banda richiesta (Goldsmith, par. 12.2).
 
 ### Canale dispersivo e prefisso ciclico
 
@@ -3562,6 +3616,15 @@ $$r(t)=\int_0^{T_h}h(\tau)\,x(t-\tau)\,d\tau+w(t)$$
 
 ![[ofdm-p23-canale-dispersivo-isi.png|520]]
 
+#### Nuova versione e appunti — La coda del blocco precedente: ISI e ICI · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=18|p. 18]]
+- Appunti: l'OFDM è stato introdotto come soluzione all'ISI di un **canale fortemente dispersivo**: grazie alla parallelizzazione, con $R=R_b/N$, ogni ramo vede un canale meno ostile (meno dispersivo).
+- $h(\tau)$ è non nulla per $0\le\tau\le T_h$: $T_h$ è la **memoria del canale**.
+- Figura: blocco $n-1$ in $[(n-1)T_u,nT_u)$ e blocco $n$ in $[nT_u,(n+1)T_u)$; la coda ritardata del blocco $n-1$, lunga $T_h$, entra all'inizio del blocco $n$ (appunti: **contaminazione**).
+- La coda del blocco $n-1$, ritardata dal canale, si riversa nel blocco $n$: **ISI tra blocchi**.
+- Inoltre le sottoportanti ritardate non sono più sinusoidi complete su $[nT_u,(n+1)T_u)$: la loro ortogonalità si perde, cioè **ICI**. Il canale dispersivo produce quindi entrambe le interferenze.
+
+![[ofdm-new-p18-coda-blocco-precedente.png|620]]
+
 #### Slide 19 — Intervallo di guardia e prefisso ciclico · [[ofdm_goldsmith_slides.pdf#page=24|p. 24]]
 - Durata complessiva del blocco $T=T_u+T_g$, con $T_g$ **intervallo di guardia**.
 - Una guardia vuota può evitare la sovrapposizione tra blocchi vicini, ma in generale non ripristina l'ortogonalità delle sottoportanti ritardate sull'intera finestra FFT lunga $T_u$.
@@ -3569,13 +3632,18 @@ $$r(t)=\int_0^{T_h}h(\tau)\,x(t-\tau)\,d\tau+w(t)$$
 
 ![[ofdm-p24-prefisso-ciclico.png|520]]
 
-#### Slide 20 — Estensione ciclica a tempo continuo · [[ofdm_goldsmith_slides.pdf#page=25|p. 25]]
+#### Slide 20 — Estensione ciclica a tempo continuo · [[ofdm_goldsmith_slides.pdf#page=25|p. 25]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=20|p. 20]]
 - Blocco utile per $0\le t<T_u$ e sua versione estesa per $-T_g\le t<T_u$:
 
 $$f_n(t)=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi it/T_u},\qquad\tilde f_n(t)=f_n(t\bmod T_u)$$
 
 - La forma d'onda trasmessa è fatta di blocchi estesi distanziati di $T=T_u+T_g$: $x_{cp}(t)=\sum_{n\in\mathbb Z}\tilde f_n(t-nT-T_g)$, e il blocco $n$ occupa $nT\le t<(n+1)T$: il CP in $[nT,nT+T_g)$, la parte utile in $[nT+T_g,(n+1)T)$.
 - **Proprietà chiave:** tutti gli esponenziali delle sottoportanti sono $T_u$-periodici perché $i$ è intero; il prefisso è quindi una vera estensione periodica della forma d'onda utile.
+- Nuova versione: il blocco esteso è $\tilde f_n(t)=f_n(t\bmod T_u)$ per $-T_g\le t<T_u$ e $0$ altrove. Poiché gli esponenziali sono $T_u$-periodici il $\bmod$ si può togliere, e il segnale col CP si scrive con nuovi impulsi $\psi_i$ lunghi $T$:
+
+$$x_{cp}(t)=\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}a_i[n]\,\psi_i(t-nT),\qquad\psi_i(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}\,e^{j2\pi i(t-T_g)/T_u}, & 0\le t<T\\[4pt] 0 & \text{altrove}\end{cases}$$
+
+  Il blocco $n$ occupa $[nT,(n+1)T)$, con il CP in $[nT,nT+T_g)$.
 
 #### Slide 21 — Finestra utile del ricevitore e condizione sul CP · [[ofdm_goldsmith_slides.pdf#page=26|p. 26]]
 - Figura: blocco precedente, CP ($T_g$), intervallo FFT ($T_u$), con l'inizio della finestra FFT alla fine del CP.
@@ -3609,7 +3677,7 @@ $$y_n(u)=\int_0^{T_h}h(\tau)\,f_n\big((u-\tau)\bmod T_u\big)\,d\tau+w_n(u)$$
 - Una sinusoide complessa $e^{j2\pi ft}$ è autofunzione di ogni sistema LTI: $h(t)\ast e^{j2\pi ft}=H(f)\,e^{j2\pi ft}$. Ogni componente sinusoidale è moltiplicata per il numero complesso $H(f)$, che può dipendere dalla sua frequenza (figura: $e^{j2\pi ft}$ → canale LTI $h(t)$ → $H(f)e^{j2\pi ft}$).
 - Grazie al CP, nell'intervallo utile ogni sottoportante è esattamente una tale sinusoide complessa: è la chiave del calcolo seguente.
 
-#### Slide 25 — Calcolo a tempo continuo: perché non resta ICI · [[ofdm_goldsmith_slides.pdf#page=30|p. 30]]
+#### Slide 25 — Calcolo a tempo continuo: perché non resta ICI · [[ofdm_goldsmith_slides.pdf#page=30|p. 30]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=24|p. 24]]
 - Applicando la proprietà a ogni sottoportante dell'estensione periodica:
 
 $$\int_0^{T_h}h(\tau)\,e^{j2\pi k(u-\tau)/T_u}d\tau=H\Big(\frac{k}{T_u}\Big)e^{j2\pi ku/T_u}\quad\Rightarrow\quad y_n(u)=\frac{1}{\sqrt{T_u}}\sum_{k=0}^{N-1}a_k[n]\,H\Big(\frac{k}{T_u}\Big)e^{j2\pi ku/T_u}+w_n(u)$$
@@ -3619,6 +3687,7 @@ $$\int_0^{T_h}h(\tau)\,e^{j2\pi k(u-\tau)/T_u}d\tau=H\Big(\frac{k}{T_u}\Big)e^{j
 $$r_i[n]=\frac{1}{\sqrt{T_u}}\int_0^{T_u}y_n(u)\,e^{-j2\pi iu/T_u}du=\sum_{k=0}^{N-1}a_k[n]\,H\Big(\frac{k}{T_u}\Big)\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du+w_i[n]$$
 
 - Poiché l'ultimo integrale vale $\delta_{k-i}$: $r_i[n]=H(i/T_u)\,a_i[n]+w_i[n]$, **niente ICI**.
+- Nuova versione: nella finestra $\phi_k(u)=e^{j2\pi ku/T_u}/\sqrt{T_u}$, quindi $y_n(u)=\sum_k a_k[n]H(k/T_u)\,\phi_k(u)+w_n(u)$ e il correlatore dà $r_i[n]=\int_0^{T_u}y_n(u)\phi_i^\ast(u)\,du=\sum_k a_k[n]H(k/T_u)\underbrace{\langle\phi_k,\phi_i\rangle}_{\delta_{k-i}}+w_i[n]$. Ogni sottoportante conserva il suo impulso, scalato dal **proprio guadagno** $H(i/T_u)$.
 
 #### Slide 26 — Nota sulla normalizzazione degli impulsi OFDM · [[ofdm_goldsmith_slides.pdf#page=31|p. 31]]
 - Negli appunti a mano della lezione gli impulsi trasmessi e ricevuti possono essere normalizzati sulla durata completa del blocco $T=T_u+T_g$ invece che su quella utile $T_u$.
@@ -3628,7 +3697,8 @@ $$r_i[n]=\frac{T_u}{T}\,H\Big(\frac{i}{T_u}\Big)a_i[n]+w_i[n]$$
 
 - Nella derivazione presente gli impulsi utili hanno energia unitaria su $T_u$ e il fattore vale 1: le due formule differiscono solo per la normalizzazione, non per la proprietà OFDM.
 
-#### Slide 27 — L'equalizzazione in frequenza segue direttamente · [[ofdm_goldsmith_slides.pdf#page=32|p. 32]]
+#### Slide 27 — L'equalizzazione in frequenza segue direttamente · [[ofdm_goldsmith_slides.pdf#page=32|p. 32]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=25|p. 25]]
+- Nuova versione: non serve un equalizzatore nel dominio del tempo, perché il canale con memoria è diventato **$N$ canali piatti in parallelo**.
 - Dopo la rimozione di un CP sufficiente: $r_i[n]=H(i/T_u)a_i[n]+w_i[n]$. Per un coefficiente di canale noto e non nullo, **una sola divisione complessa** compensa il canale sulla sottoportante $i$:
 
 $$\hat a_i[n]=\frac{r_i[n]}{H(i/T_u)}=a_i[n]+\frac{w_i[n]}{H(i/T_u)}$$
@@ -3638,8 +3708,8 @@ $$\hat a_i[n]=\frac{r_i[n]}{H(i/T_u)}=a_i[n]+\frac{w_i[n]}{H(i/T_u)}$$
 
 ### Realizzazione con IFFT e FFT
 
-#### Slide 28 — Il campionamento uniforme rivela la IFFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]]
-- Si campiona l'$n$-esima forma d'onda utile in $u=qT_c$, $q=0,\dots,N-1$, con $T_c=T_u/N$, $f_s=1/T_c=N/T_u$. Dopo un aggiustamento di guadagno costante ($f_n(qT_c)=x_n[q]/\sqrt{T_c}$, perché $e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}$):
+#### Slide 28 — Il campionamento uniforme rivela la IFFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=26|p. 26]]
+- Si campiona l'$n$-esima forma d'onda utile in $u=qT_c$, $q=0,\dots,N-1$, con $T_c=T_u/N$, $f_s=1/T_c=N/T_u=N\Delta f$ (nuova versione: la frequenza di campionamento è $N$ volte la spaziatura). Dopo un aggiustamento di guadagno costante ($f_n(qT_c)=x_n[q]/\sqrt{T_c}$, perché $e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}$):
 
 $$x_n[q]=\frac{1}{\sqrt N}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi iq/N}=\text{IDFT}\{a_i[n]\}[q]$$
 
@@ -3689,7 +3759,7 @@ $$Y[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}\sum_{\ell=0}^{N-1}h[\ell]\,x[(q-\ell)_N
 
 - Con la DFT **non unitaria** su $N$ punti dei tap del canale, $H[k]=\sum_{\ell=0}^{N-1}h[\ell]e^{-j2\pi k\ell/N}$, si ottiene $Y[k]=H[k]X[k]$: il canale non mescola mai valori diversi di $k$.
 
-#### Slide 35 — La relazione ingresso-uscita in frequenza · [[ofdm_goldsmith_slides.pdf#page=40|p. 40]]
+#### Slide 35 — La relazione ingresso-uscita in frequenza · [[ofdm_goldsmith_slides.pdf#page=40|p. 40]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=31|p. 31]]
 - DFT su $N$ punti di $y_n[q]$:
 
 $$Y_n[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}y_n[q]e^{-j2\pi kq/N}=\underbrace{\sum_{\ell=0}^{L_h}h[\ell]e^{-j2\pi k\ell/N}}_{H[k]}\ \underbrace{\frac{1}{\sqrt N}\sum_{p=0}^{N-1}x_n[p]e^{-j2\pi kp/N}}_{a_k[n]}+W_n[k]$$
@@ -3697,6 +3767,7 @@ $$Y_n[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}y_n[q]e^{-j2\pi kq/N}=\underbrace{\sum
 $$Y_n[k]=H[k]\,a_k[n]+W_n[k]$$
 
 - $H[k]$ è la risposta in frequenza del canale campionato in $f_k=k/T_u$: la controparte discreta di $H(k/T_u)$ trovata a tempo continuo.
+- Nuova versione: teorema della convoluzione circolare e relazione in frequenza stanno in un'unica slide, con la sostituzione $p=(q-\ell)\bmod N$ scritta nel passaggio. Con la DFT unitaria, $W_n[k]$ è ancora **bianco**, con la stessa varianza di $w_n[q]$.
 
 ### Equalizzazione, codifica e sistema completo
 
@@ -3725,7 +3796,7 @@ $$H[k]=1+e^{-j2\pi k/16},\qquad\lvert H[k]\rvert^2=4\cos^2\Big(\frac{\pi k}{16}\
 
 ![[ofdm-p43-nullo-spettrale.png|560]]
 
-#### Slide 39 — Equalizzazione a una presa nel dominio della frequenza · [[ofdm_goldsmith_slides.pdf#page=44|p. 44]]
+#### Slide 39 — Equalizzazione a una presa nel dominio della frequenza · [[ofdm_goldsmith_slides.pdf#page=44|p. 44]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=34|p. 34]]
 - Per una sottoportante fissata: $Y[k]=H[k]a[k]+W[k]$.
 - **Zero forcing (ZF):** $\hat a_{ZF}[k]=Y[k]/H[k]$, $H[k]\neq0$. Compensa esattamente il guadagno del canale, ma la varianza del rumore equalizzato è $N_0/\lvert H[k]\rvert^2$.
 - **MMSE lineare** (simboli indipendenti, risposta del canale nota):
@@ -3734,12 +3805,23 @@ $$\hat a_{LMMSE}[k]=\frac{E_sH^\ast[k]}{E_s\lvert H[k]\rvert^2+N_0}\,Y[k]$$
 
   Limita l'amplificazione del rumore al prezzo di una stima lineare polarizzata (per $N_0\to0$ ritorna lo ZF).
 - La rivelazione coerente pratica richiede anche la stima di canale; codifica e interleaving sono importanti vicino alle forti attenuazioni.
+- Nuova versione:
+  - Lo ZF, con varianza del rumore $N_0/\lvert H[k]\rvert^2$, dà un rumore grande quando $\lvert H[k]\rvert$ è piccolo: **noise enhancement**.
+  - Per l'MMSE i simboli hanno energia $E_s$ e sono indipendenti dal rumore. **Alto SNR** ($E_s\lvert H[k]\rvert^2\gg N_0$): l'MMSE si riduce allo ZF. **Basso SNR**: non amplifica il rumore, al prezzo di una stima polarizzata.
+  - In pratica $H[k]$ si stima con **simboli pilota** noti.
 
 #### Slide 40 — Codifica e interleaving sulle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=45|p. 45]]
 - Se $\lvert H[k]\rvert$ è piccolo su alcuni toni, i simboli rivelati lì sono meno affidabili. La codifica di canale introduce ridondanza; un interleaver distribuisce i bit codificati su sottoportanti e blocchi OFDM diversi. Il decodificatore sfrutta i bit ricevuti in modo affidabile per correggere gli errori sui toni ricevuti male: è un motivo semplice per combinare l'OFDM con codifica e interleaving in frequenza.
 - Figura: griglia tempo (orizzontale) – sottoportante $k$ (verticale), i bit codificati sono sparsi sulla griglia. Concetto adattato da Goldsmith, par. 12.3.1; le celle colorate sono uno schema di interleaving, non un codice specifico.
 
 ![[ofdm-p45-interleaving.png|320]]
+
+#### Nuova versione — Una sottoportante debole tocca pochi bit di ogni parola di codice · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=35|p. 35]]
+- Le sottoportanti con $\lvert H[k]\rvert$ piccolo sono inaffidabili: i loro simboli sono probabilmente rivelati in errore.
+- La codifica aggiunge ridondanza; l'interleaver distribuisce i bit codificati di **ogni parola di codice** su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo **pochi bit di ciascuna parola**, che il decodificatore riesce a correggere (Goldsmith, par. 12.3).
+- Figura: griglia tempo – sottoportante $k$; le celle blu sono i bit della parola A, quelle arancioni della parola B, sparse sulla griglia; la riga evidenziata è la sottoportante debole (*weak k*), che contiene un solo bit di A e uno di B.
+
+![[ofdm-new-p35-interleaving-parole-codice.png|300]]
 
 #### Slide 41 — Trasmettitore OFDM completo in banda base · [[ofdm_goldsmith_slides.pdf#page=46|p. 46]]
 - Schema: bit → S/P → mapping QAM/PSK → IFFT su $N$ punti ($N$ campioni) → aggiunta del prefisso ciclico ($P=N+L_{cp}$) → P/S → DAC → $x(t)$.
@@ -3773,6 +3855,14 @@ $$T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=8\ \mu\text{s}>5\ \mu\text{s},\q
 - Con tutti i 128 toni in 16-QAM non codificata il rate lordo è $R_b=128\log_2(16)/136\ \mu\text{s}\simeq3.76$ Mbit/s.
 - Adattato numericamente da Goldsmith, esempio 12.4. Numero di toni dati, codifica, piloti e guardie spettrali possono ridurre il throughput pratico.
 
+#### Nuova versione — Esempio: scelta del prefisso con $L_{cp}=5$ · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=39|p. 39]]
+- **I numeri cambiano rispetto alla prima versione:** si prende il CP più corto ammesso, $L_{cp}=5$ invece di 8.
+- Sistema con $T_c=1\ \mu$s (banda di 1 MHz), memoria del canale $T_h=5\ \mu$s, $N=128$ sottoportanti. CP: $L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5$; si sceglie $L_{cp}=5$.
+
+$$T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=5\ \mu\text{s},\quad T=T_u+T_g=133\ \mu\text{s},\quad\eta_{cp}=\frac{128}{133}\simeq96.2\%$$
+
+- Con tutte le 128 sottoportanti in 16-QAM non codificata (4 bit/simbolo): $R_b=128\cdot4/133\ \mu\text{s}\simeq3.85$ Mbit/s. Senza CP sarebbe $512/128\ \mu\text{s}=4$ Mbit/s: **il CP costa meno del 4%**. Goldsmith, par. 12.4.
+
 #### Slide 45 — L'overhead del CP nel bit rate · [[ofdm_goldsmith_slides.pdf#page=50|p. 50]]
 - Se $N_d$ sottoportanti portano dati, ciascuna con una costellazione $M$-aria, un blocco contiene $N_b=N_d\log_2(M)$ bit non codificati. Un simbolo OFDM trasmesso occupa $T_u+T_g$ secondi:
 
@@ -3780,13 +3870,14 @@ $$R_b=\frac{N_d\log_2(M)}{T_u+T_g}=\frac{N_d\log_2(M)}{T_u}\,\frac{N}{N+L_{cp}}$
 
 - Aggiungere un prefisso riduce il symbol rate del fattore $N/(N+L_{cp})$. Il rate si riduce anche quando alcune portanti sono riservate invece che usate per i dati; il rate netto dipende inoltre dal tasso del codice correttore (se c'è codifica).
 
-#### Slide 46 — IEEE 802.11a: i parametri temporali · [[ofdm_goldsmith_slides.pdf#page=51|p. 51]]
+#### Slide 46 — IEEE 802.11a: i parametri temporali · [[ofdm_goldsmith_slides.pdf#page=51|p. 51]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=40|p. 40]]
 - Canale da 20 MHz e $N=64$ punti di IFFT: $T_c=1/20\ \text{MHz}=0.05\ \mu$s, $\Delta f=20\ \text{MHz}/64=312.5$ kHz; durata utile $T_u=NT_c=3.2\ \mu$s.
 - Un prefisso di $L_{cp}=16$ aggiunge $T_g=16T_c=0.8\ \mu$s; $T=T_u+T_g=4\ \mu$s.
 - Il prefisso è il $16/80=20\%$ dei campioni trasmessi, la frazione di campioni utili $64/80=80\%$.
+- Nuova versione: il CP può assorbire memorie del canale fino a $0.8\ \mu$s (**ambienti indoor**).
 
-#### Slide 47 — IEEE 802.11a: bit rate non codificati · [[ofdm_goldsmith_slides.pdf#page=52|p. 52]]
-- 48 sottoportanti portano dati per simbolo OFDM; con simbolo di $4\ \mu$s:
+#### Slide 47 — IEEE 802.11a: bit rate non codificati · [[ofdm_goldsmith_slides.pdf#page=52|p. 52]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=41|p. 41]]
+- 48 sottoportanti portano dati per simbolo OFDM (nuova versione: delle 64, le altre portano piloti o restano vuote); con simbolo di $4\ \mu$s:
 
 | Modulazione | Bit per portante dati | Bit rate non codificato |
 |---|---|---|
@@ -3795,7 +3886,7 @@ $$R_b=\frac{N_d\log_2(M)}{T_u+T_g}=\frac{N_d\log_2(M)}{T_u}\,\frac{N}{N+L_{cp}}$
 | 16-QAM | 4 | $192/4\ \mu\text{s}=48$ Mbit/s |
 | 64-QAM | 6 | $288/4\ \mu\text{s}=72$ Mbit/s |
 
-- Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s).
+- Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s). Nuova versione: 64-QAM con codice di tasso 3/4 dà $72\cdot3/4=54$ Mbit/s.
 
 #### Slide 48 — Modulazione adattativa: costellazioni diverse su toni diversi · [[ofdm_goldsmith_slides.pdf#page=53|p. 53]]
 - Quando i guadagni $H[k]$ sono noti al trasmettitore, ordine di modulazione o potenza trasmessa possono variare con $k$: i toni deboli possono usare costellazioni robuste (o non portare dati), i toni forti più bit.
@@ -3806,6 +3897,16 @@ $$R_{gross}=\frac1T\sum_{k\in\mathcal D}\log_2M_k\qquad(M_k\ge2)$$
   con $\mathcal D$ insieme dei toni dati attivi. Goldsmith, par. 12.3.4. Il caricamento adattativo richiede informazione sulla qualità del canale al trasmettitore; non è obbligatorio in tutti gli standard OFDM.
 
 ![[ofdm-p53-modulazione-adattativa.png|520]]
+
+#### Nuova versione — Modulazione adattativa su un canale a due prese · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=42|p. 42]]
+- Se il trasmettitore conosce i guadagni $H[k]$, ogni sottoportante può usare una costellazione diversa: più bit dove l'SNR è alto, meno (o nessuno) dove è basso. Serve la conoscenza del canale al trasmettitore, cioè un **feedback** (Goldsmith, par. 12.3).
+- Figura (nuova): canale a due prese $h=[1,\,0.8]$, $N=16$. In alto l'SNR per sottoportante in dB, da circa 19 dB ai bordi a 0 dB in $k=8$; in basso la costellazione scelta con soglie di SNR: 64-QAM (6 bit) per $k=0$–$3$ e $13$–$15$, 16-QAM (4 bit) per $k=4,5,11,12$, QPSK (2 bit) per $k=6,7,9,10$, nessun dato (*off*) in $k=8$.
+
+$$R_b=\frac1T\sum_{k\in\mathcal D}\log_2M_k$$
+
+  con $\mathcal D$ insieme delle sottoportanti dati attive e $M_k$ dimensione della costellazione sulla sottoportante $k$.
+
+![[ofdm-new-p42-modulazione-adattativa.png|560]]
 
 ### Limiti dell'OFDM
 
@@ -3819,10 +3920,11 @@ $$\text{PAPR}=\frac{\max_{0\le t<T_u}\lvert f_n(t)\rvert^2}{\frac{1}{T_u}\int_0^
 
 ![[ofdm-p54-papr.png|520]]
 
-#### Slide 50 — Perché il segnale OFDM può avere picchi grandi · [[ofdm_goldsmith_slides.pdf#page=55|p. 55]]
+#### Slide 50 — Perché il segnale OFDM può avere picchi grandi · [[ofdm_goldsmith_slides.pdf#page=55|p. 55]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=44|p. 44]]
 - IFFT unitaria di $N$ simboli: $x[q]=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}a[k]e^{j2\pi kq/N}$.
 - Se tutti i simboli hanno la stessa fase e $\lvert a[k]\rvert=1$: $x[0]=N/\sqrt N=\sqrt N$, $\lvert x[0]\rvert^2=N$. Poiché la IFFT è unitaria, $\frac1N\sum_{q=0}^{N-1}\lvert x[q]\rvert^2=1$.
 - Il PAPR campionato vale quindi $N$ per questo blocco ($10\log_{10}N$ dB): mostra come sottoportanti allineate producano una grande ampiezza istantanea.
+- Nuova versione: il caso peggiore è quello con tutti i simboli in fase, per esempio $a[k]=1$. Il PAPR vale **12 dB per $N=16$** e **18 dB per $N=64$**. Casi così sono rari, ma il PAPR cresce con il numero di sottoportanti.
 
 #### Slide 51 — Un piccolo errore di frequenza rompe l'ortogonalità · [[ofdm_goldsmith_slides.pdf#page=56|p. 56]]
 - Con un errore di frequenza della portante $\delta f$ al ricevitore, il segnale ricevuto contiene il fattore $e^{j2\pi\delta ft}$. La proiezione dell'$i$-esimo correlatore sulla $k$-esima sottoportante ideale è proporzionale a
@@ -3840,6 +3942,16 @@ $$Y[k]=\underbrace{C_0(\epsilon_f)H[k]a[k]}_{\text{utile}}+\underbrace{\sum_{i\n
   (il fattore campionato è $e^{j2\pi\delta f\,qT_c}=e^{j2\pi\epsilon_fq/N}$; per $\epsilon_f=0$, $C_0=1$ e $C_{m\neq0}=0$).
 - Un errore di timing **dentro** il CP, se la finestra FFT contiene ancora campioni periodici validi, provoca soprattutto una rampa di fase lungo le sottoportanti; errori oltre il CP possono causare ISI e ICI.
 - Lo sviluppo presente assume un canale LTI per tutta la trasmissione considerata.
+
+#### Nuova versione — Sensibilità agli errori di frequenza e di tempo · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=45|p. 45]]
+- Offset di frequenza e di tempo stanno in un'unica slide, senza i coefficienti $C_m(\epsilon_f)$ e con il risultato in forma chiusa.
+- **Offset della portante.** Con un errore $\delta f$ il segnale ricevuto contiene $e^{j2\pi\delta ft}$. Correlando la sottoportante $k$ con la $i$, e posto $\epsilon_f=\delta f\,T_u=\delta f/\Delta f$:
+
+$$\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}\,dt=e^{j\pi(k-i+\epsilon_f)}\,\text{sinc}(k-i+\epsilon_f)$$
+
+- Per $\epsilon_f\neq0$ è diverso da zero anche per $k\neq i$: le sottoportanti non sono più ortogonali (**ICI**), e il termine utile si riduce di $\text{sinc}(\epsilon_f)$.
+- L'offset conta **rispetto a $\Delta f$**: più piccola è la spaziatura, più il sistema è sensibile.
+- **Offset di tempo.** Se la finestra FFT parte un po' in anticipo, ma dentro la parte del CP non toccata dal blocco precedente, i campioni sono ancora periodici: su ogni sottoportante compare solo una **rotazione di fase lineare in $k$**. Errori di tempo più grandi causano ISI e ICI.
 
 #### Slide 53 — Scelta del numero di sottoportanti: compromessi di base · [[ofdm_goldsmith_slides.pdf#page=58|p. 58]]
 - Periodo di campionamento $T_c$ fisso e CP di $L_{cp}=8$ campioni:

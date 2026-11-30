@@ -302,3 +302,11 @@ Verificati i numeri: $\ln2=-1.59$ dB, $R_s\approx15$ Msimboli/s, $\text{SNR}_{re
 ## [2026-11-28] update | ofdm.md — figura 🧩 delle due ortogonalità (tempo δ_{n−m}, frequenza δ_{k−i}, matrice di Gram = identità) | pagine: Goldsmith 11–14
 
 ## [2026-11-28] update | Lezione 15, slide 9 — r_i[m] come uscita del correlatore; l’energia entra nella regola ML (corso-completo, ofdm.md) | pagine: 12
+
+## [2026-11-30] ingest | Signaling over bandlimited channels: OFDM, versione aggiornata (ofdm_goldsmith_slides(new).pdf) | pagine coperte: 1-46
+- nuova versione delle slide della Lezione 15: 44 slide più 2 pagine di soli appunti (p. 14 e 16), slide riscritte e accorpate; confronto pagina per pagina con la prima versione (58 pagine)
+- tolto nella nuova versione: nota sulla normalizzazione su $T$, autocorrelazione ciclostazionaria, modello discreto con $C_m(\epsilon_f)$; gli appunti della prima versione restano citati da ofdm_goldsmith_slides.pdf
+- aggiunto: cicli delle sottoportanti (figura), IBI, FDM ortogonalità temporale vs OFDM biortogonalità, errori di sincronizzazione tempo ⇒ ISI e frequenza ⇒ ICI, rumore circolarmente simmetrico e calcolo a mano della correlazione, PSD dal richiamo della modulazione lineare (appunti p. 16), banda senza margine (1.28 MHz e 0.645 MHz), ICI dal canale dispersivo, impulsi $\psi_i$ col CP, $W_n[k]$ bianco, MMSE ad alto e basso SNR e piloti, interleaving per parole di codice, CP con $L_{cp}=5$ (133 µs, 96.2%, 3.85 Mbit/s), 802.11a indoor e 54 Mbit/s, modulazione adattativa con $h=[1,0.8]$, PAPR 12 e 18 dB, offset in forma chiusa
+- [[corso-completo]] Lezione 15: aggiunte nelle sezioni esistenti (titoli con «nuova versione») e 8 sezioni nuove, numerazione della prima versione mantenuta con tabella di corrispondenza; derivazioni 🧩 in [[ofdm]], [[prefisso-ciclico]], [[equalizzazione-ofdm]], [[limiti-dell-ofdm]]; casi 1b e 4b in [[dimensionamento-ofdm]]; [[ieee-802-11a]], [[ofdm-con-fft]], [[signaling-ofdm]], [[lezioni]], [[index]]
+- 4 figure ritagliate in `raw/assets/ofdm-new-p*.png` (p. 8, 18, 35, 42)
+

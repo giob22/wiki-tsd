@@ -161,6 +161,14 @@ Le pagine sotto sono quelle del PDF, non i numeri delle slide; la corrispondenza
 7. [[fft]] — FFT e IFFT come algoritmi veloci per DFT e IDFT ([[ofdm_goldsmith_slides.pdf#page=33|p. 33]], [[ofdm_goldsmith_slides.pdf#page=34|34]]).
 8. [[dimensionamento-ofdm]] — esercizi: banda con sovrapposizione, CP di Goldsmith, 802.11a, scelta di $N$, nullo spettrale ([[ofdm_goldsmith_slides.pdf#page=22|p. 22]], [[ofdm_goldsmith_slides.pdf#page=43|43]], [[ofdm_goldsmith_slides.pdf#page=49|49]], [[ofdm_goldsmith_slides.pdf#page=51|51]], [[ofdm_goldsmith_slides.pdf#page=52|52]], [[ofdm_goldsmith_slides.pdf#page=58|58]]).
 
+**Nuova versione:** [[ofdm_goldsmith_slides(new).pdf]] (aggiornata il 30/11: 44 slide più 2 pagine di soli appunti, p. 14 e 16). Le aggiunte, per pagina del wiki:
+
+1. [[ofdm]] — simbolo lungo e poca memoria, ramo FDM come modulazione lineare, bande di guardia ([[ofdm_goldsmith_slides(new).pdf#page=2|p. 2]], [[ofdm_goldsmith_slides(new).pdf#page=4|4]], [[ofdm_goldsmith_slides(new).pdf#page=5|5]]); cicli delle sottoportanti, IBI, FDM con ortogonalità temporale e OFDM con biortogonalità, errori di sincronizzazione ([[ofdm_goldsmith_slides(new).pdf#page=7|p. 7]]–[[ofdm_goldsmith_slides(new).pdf#page=10|10]], [[ofdm_goldsmith_slides(new).pdf#page=12|12]]); rumore circolarmente simmetrico e calcolo a mano della correlazione ([[ofdm_goldsmith_slides(new).pdf#page=13|p. 13]], [[ofdm_goldsmith_slides(new).pdf#page=14|14]]); PSD dal richiamo della modulazione lineare, banda senza margine ([[ofdm_goldsmith_slides(new).pdf#page=15|p. 15]]–[[ofdm_goldsmith_slides(new).pdf#page=17|17]]).
+2. [[prefisso-ciclico]] — ISI e ICI dalla coda del blocco precedente, impulsi $\psi_i$ col CP ([[ofdm_goldsmith_slides(new).pdf#page=18|p. 18]]–[[ofdm_goldsmith_slides(new).pdf#page=20|20]]); rumore bianco dopo la DFT ([[ofdm_goldsmith_slides(new).pdf#page=31|p. 31]]).
+3. [[equalizzazione-ofdm]] — MMSE ad alto e basso SNR, piloti, interleaving per parole di codice ([[ofdm_goldsmith_slides(new).pdf#page=34|p. 34]], [[ofdm_goldsmith_slides(new).pdf#page=35|35]]); modulazione adattativa con $h=[1,0.8]$ ([[ofdm_goldsmith_slides(new).pdf#page=42|p. 42]]).
+4. [[limiti-dell-ofdm]] — PAPR di 12 e 18 dB, offset di frequenza in forma chiusa, offset di tempo ([[ofdm_goldsmith_slides(new).pdf#page=44|p. 44]], [[ofdm_goldsmith_slides(new).pdf#page=45|45]]).
+5. [[ieee-802-11a]] e [[dimensionamento-ofdm]] — CP con $L_{cp}=5$, indoor, 54 Mbit/s ([[ofdm_goldsmith_slides(new).pdf#page=39|p. 39]]–[[ofdm_goldsmith_slides(new).pdf#page=41|41]]).
+
 ## Approfondimenti (non lezioni, non d'esame)
 
 ### Note di G. Gelli — Modulazione multiportante, sistemi OFDM e DMT

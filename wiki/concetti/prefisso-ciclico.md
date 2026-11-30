@@ -61,6 +61,26 @@ I contributi di $a_i[n-1]$ spariscono: **niente ISI tra blocchi**. Il CP deve co
 **Sanity check:** se fosse $T_g<T_h$, per $u$ piccolo e $\tau$ vicino a $T_h$ si avrebbe $t-\tau<nT$, cioè un campione del blocco $n-1$ dentro la finestra: è esattamente l'ISI della figura di slide 18.
 **Ipotesi:** canale LTI causale di durata $T_h$; finestra FFT che inizia esattamente a $nT+T_g$.
 
+### Derivazione — Il segnale col CP scritto con nuovi impulsi $\psi_i$ · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=20|p. 20]]
+
+**Fonte:** nuova versione, slide 18, risultato dato. Il blocco esteso è $\tilde f_n(t)=f_n(t\bmod T_u)$ per $-T_g\le t<T_u$ e $0$ altrove, e $x_{cp}(t)=\sum_n\tilde f_n(t-nT-T_g)$. La slide toglie il $\bmod$ e riscrive $x_{cp}$ come una modulazione lineare con impulsi $\psi_i$ lunghi $T$.
+
+> 🧩 Derivazione mia: i passaggi tra le due scritture.
+
+$$
+\begin{aligned}
+\tilde f_n(t-nT-T_g)&=f_n\big((t-nT-T_g)\bmod T_u\big) && \text{per } nT\le t<(n+1)T\text{: argomento in }[-T_g,T_u)\\
+&=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi i\,[(t-nT-T_g)\bmod T_u]/T_u} && \text{definizione di } f_n\\
+&=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi i(t-nT-T_g)/T_u} && i\text{ intero: } e^{j2\pi i(s+T_u)/T_u}=e^{j2\pi is/T_u}\text{, il mod si toglie}\\
+&=\sum_{i=0}^{N-1}a_i[n]\,\psi_i(t-nT) && \psi_i(s)=\tfrac{1}{\sqrt{T_u}}e^{j2\pi i(s-T_g)/T_u},\ 0\le s<T\\
+x_{cp}(t)&=\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}a_i[n]\,\psi_i(t-nT) && \text{somma sui blocchi}
+\end{aligned}
+$$
+
+**Sanity check:** per $T_g=0$ si ha $T=T_u$ e $\psi_i=\phi_i$: si ritrova il segnale senza CP. Nella parte utile, $s=T_g+u$ con $0\le u<T_u$, vale $\psi_i(T_g+u)=e^{j2\pi iu/T_u}/\sqrt{T_u}=\phi_i(u)$: il ricevitore, che tiene solo la finestra utile, vede proprio gli impulsi $\phi_i$.
+**Che cosa dice:** con il CP ogni sottoportante è ancora una modulazione lineare, con un impulso **più lungo** ($T$ invece di $T_u$) che contiene un pezzo di sinusoide in più all'inizio. L'energia di $\psi_i$ è $T/T_u>1$: è l'energia spesa nel prefisso.
+**Ipotesi:** indici $i$ interi, cioè sottoportanti $T_u$-periodiche.
+
 ### Derivazione — Perché sparisce anche l'ICI (tempo continuo) · [[ofdm_goldsmith_slides.pdf#page=29|p. 29]], [[ofdm_goldsmith_slides.pdf#page=30|30]]
 
 **Fonte:** slide 24–25. **Si parte da:** l'esponenziale complesso è autofunzione di un sistema LTI, $h(t)\ast e^{j2\pi ft}=H(f)e^{j2\pi ft}$, e dall'espressione di $y_n(u)$ appena trovata.
@@ -83,7 +103,7 @@ Grazie al CP, nell'intervallo utile ogni sottoportante è **esattamente** una si
 
 ### Derivazione — Nota sulla normalizzazione degli impulsi · [[ofdm_goldsmith_slides.pdf#page=31|p. 31]]
 
-**Fonte:** slide 26. Negli appunti a mano della lezione gli impulsi possono essere normalizzati sulla durata **completa** del blocco $T=T_u+T_g$ invece che su $T_u$. Con ampiezza $1/\sqrt T$ in trasmissione e in ricezione:
+**Fonte:** slide 26 della prima versione; la nuova versione delle slide la toglie. Negli appunti a mano della lezione gli impulsi possono essere normalizzati sulla durata **completa** del blocco $T=T_u+T_g$ invece che su $T_u$. Con ampiezza $1/\sqrt T$ in trasmissione e in ricezione:
 
 $$
 \begin{aligned}
@@ -136,6 +156,25 @@ Il passaggio chiave è il terzo: l'esponenziale ha periodo $N$ in $q$, quindi $q
 **Sanity check:** $H[k]$ è la risposta in frequenza del canale campionato in $f_k=k/T_u$: la controparte discreta di $H(k/T_u)$ trovata a tempo continuo. Il canale non mescola mai valori diversi di $k$.
 **Ipotesi:** $L_{cp}\ge L_h$, $L_h<N$, canale LTI, sincronizzazione ideale.
 
+### Derivazione — Il rumore dopo la DFT resta bianco · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=31|p. 31]]
+
+**Fonte:** nuova versione, slide 29: «con la DFT unitaria, $W_n[k]$ è ancora bianco con la stessa varianza di $w_n[q]$», senza passaggi.
+**Si parte da:** campioni di rumore $\mathbf w_n=[w_n[0],\dots,w_n[N-1]]^T$ bianchi, $E\{\mathbf w_n\mathbf w_n^H\}=\sigma_w^2\mathbf I_N$, e dalla DFT unitaria $\mathbf W_n=\mathbf F_N\mathbf w_n$ con $\mathbf F_N\mathbf F_N^H=\mathbf I_N$ ([[ofdm-con-fft]]).
+
+> 🧩 Derivazione mia.
+
+$$
+\begin{aligned}
+E\{\mathbf W_n\mathbf W_n^H\}&=E\{\mathbf F_N\mathbf w_n\mathbf w_n^H\mathbf F_N^H\} && \mathbf W_n^H=\mathbf w_n^H\mathbf F_N^H\\
+&=\mathbf F_N\,E\{\mathbf w_n\mathbf w_n^H\}\,\mathbf F_N^H && \mathbf F_N \text{ è deterministica}\\
+&=\sigma_w^2\,\mathbf F_N\mathbf F_N^H=\sigma_w^2\,\mathbf I_N && \text{DFT unitaria}
+\end{aligned}
+$$
+
+La covarianza è ancora diagonale con lo stesso valore: le $W_n[k]$ sono incorrelate tra loro e hanno la stessa varianza delle $w_n[q]$. Sono anche gaussiane, perché combinazioni lineari di gaussiane.
+**Sanity check:** è la versione discreta della slide 13 (rumore alle uscite del banco di correlatori, $E\{w_iw_k^\ast\}=N_0\delta_{i-k}$): la FFT fa la stessa proiezione su una base ortonormale.
+**Ipotesi:** DFT **unitaria** (con $1/\sqrt N$). Senza normalizzazione la covarianza diventerebbe $N\sigma_w^2\mathbf I_N$: ancora bianca, ma con varianza $N$ volte più grande.
+
 ### Derivazione — Prezzo del CP e bit rate · [[ofdm_goldsmith_slides.pdf#page=48|p. 48]], [[ofdm_goldsmith_slides.pdf#page=49|49]], [[ofdm_goldsmith_slides.pdf#page=50|50]]
 
 **Fonte:** slide 43–45. **Si parte da:** $N$ campioni utili richiedono $P=N+L_{cp}$ campioni trasmessi.
@@ -153,6 +192,8 @@ $T_u=128\ \mu$s, $T_g=8\ \mu$s $>5\ \mu$s, $T=136\ \mu$s, $\eta_{cp}=128/136\app
 **Sanity check:** senza CP sarebbe $512/128\ \mu\text{s}=4$ Mbit/s; il CP toglie il $5.9\%$, cioè $L_{cp}/P=8/136$.
 **Ipotesi:** il rate netto si riduce ancora per portanti riservate (pilota, guardie spettrali) e per il tasso del codice correttore.
 
+**Nuova versione** (la stessa derivazione con i numeri della nuova slide 37): il prefisso più corto ammesso, $L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5$, quindi $L_{cp}=5$. Il caso è svolto in [[dimensionamento-ofdm]]: $T=133\ \mu$s, $\eta_{cp}\approx96.2\%$, $R_b\approx3.85$ Mbit/s, e il CP costa meno del 4%.
+
 L'overhead del CP è **in tempo e in energia trasmessa**, non nel numero di sottoportanti che portano informazione.
 
 ## Spiegazione · [[ofdm_goldsmith_slides.pdf#page=23|p. 23]], [[ofdm_goldsmith_slides.pdf#page=24|24]], [[ofdm_goldsmith_slides.pdf#page=26|26]], [[ofdm_goldsmith_slides.pdf#page=29|29]], [[ofdm_goldsmith_slides.pdf#page=38|38]], [[ofdm_goldsmith_slides.pdf#page=48|48]]
@@ -161,6 +202,17 @@ L'overhead del CP è **in tempo e in energia trasmessa**, non nel numero di sott
 - **Perché non basta una guardia vuota.** La guardia vuota risolve la sovrapposizione tra blocchi, ma il ritardato del blocco corrente resta troncato sulla finestra di $T_u$ secondi: l'ICI rimane.
 - **Perché la copia della coda funziona.** Le sottoportanti hanno periodo $T_u$ (l'indice $i$ è intero), quindi il prefisso è una vera estensione periodica. Qualunque ritardo $\tau\le T_g$ fa entrare nella finestra la coda copiata, che è la continuazione esatta della sinusoide: nella finestra si vede sempre un periodo intero di ogni sottoportante, e il canale la moltiplica soltanto per $H(k/T_u)$.
 - **A tempo discreto** lo stesso fatto si chiama convoluzione circolare, e la DFT diagonalizza la convoluzione circolare: il sistema diventa $N$ canali scalari indipendenti ([[equalizzazione-ofdm]]).
+
+### La coda del blocco precedente nella nuova versione · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=18|p. 18]], [[ofdm_goldsmith_slides(new).pdf#page=19|19]]
+
+La nuova slide 16 rende esplicito che il canale dispersivo produce **due** danni distinti, e gli appunti ricordano da dove si era partiti.
+
+- **Da dove si era partiti** (appunti): l'OFDM era la soluzione all'ISI di un canale fortemente dispersivo. Grazie alla parallelizzazione ogni ramo va a $R=R_b/N$ e vede un canale meno ostile. Ma «meno ostile» non vuol dire innocuo: una memoria $T_h$ resta, ed è il motivo del CP.
+- **Danno 1, ISI (IBI) tra blocchi.** La coda del blocco $n-1$, ritardata di $T_h$, entra all'inizio del blocco $n$ (figura: la «contaminazione» degli appunti).
+- **Danno 2, ICI.** Le sottoportanti ritardate non sono più sinusoidi **complete** su $[nT_u,(n+1)T_u)$. Il prodotto con un'altra sottoportante non fa più un numero intero di cicli su tutta la finestra, quindi l'ortogonalità si perde.
+- **La guardia vuota cura solo il danno 1** (nuova slide 17): i blocchi non si sovrappongono più, ma dentro la finestra le sottoportanti ritardate restano troncate. Il CP cura entrambi.
+
+![[ofdm-new-p18-coda-blocco-precedente.png|620]]
 
 > 🎯 Esame: spiegare a parole e con la condizione $T_g\ge T_h$ perché il CP elimina l'ISI e l'ICI; scrivere $Y_n[k]=H[k]a_k[n]+W_n[k]$ e dire quanto costa il CP ($\eta_{cp}$).
 
@@ -179,8 +231,8 @@ Il CP è ciò che rende l'OFDM robusto ai canali dispersivi senza un equalizzato
 
 > 📚 Approfondimento (non d'esame): [[multiportante-ofdm-dmt-gelli]] — tempi di guardia e prefisso ciclico ricavati con il blocco normalizzato su $T$, da cui il fattore $T_u/T$ della slide 26.
 
-## Fonti · [[ofdm_goldsmith_slides.pdf#page=23|p. 23]]–[[ofdm_goldsmith_slides.pdf#page=32|32]], [[ofdm_goldsmith_slides.pdf#page=36|36]]–[[ofdm_goldsmith_slides.pdf#page=40|40]], [[ofdm_goldsmith_slides.pdf#page=48|48]]–[[ofdm_goldsmith_slides.pdf#page=50|50]]
+## Fonti · [[ofdm_goldsmith_slides.pdf#page=23|p. 23]]–[[ofdm_goldsmith_slides.pdf#page=32|32]], [[ofdm_goldsmith_slides.pdf#page=36|36]]–[[ofdm_goldsmith_slides.pdf#page=40|40]], [[ofdm_goldsmith_slides.pdf#page=48|48]]–[[ofdm_goldsmith_slides.pdf#page=50|50]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=18|p. 18]]–[[ofdm_goldsmith_slides(new).pdf#page=20|20]], [[ofdm_goldsmith_slides(new).pdf#page=31|31]], [[ofdm_goldsmith_slides(new).pdf#page=39|39]]
 
-- [[signaling-ofdm]] — Lezione 15, slide 18–27, 31–35, 43–45.
+- [[signaling-ofdm]] — Lezione 15, slide 18–27, 31–35, 43–45; nuova versione, slide 16–18, 29, 37.
 
-_Aggiornato: 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_
+_Aggiornato: 2026-11-30 — nuova versione delle slide: impulsi $\psi_i$ col CP, rumore bianco dopo la DFT, ISI e ICI dalla coda del blocco precedente, esempio con $L_{cp}=5$; 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_

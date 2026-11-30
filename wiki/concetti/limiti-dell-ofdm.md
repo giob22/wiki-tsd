@@ -29,7 +29,7 @@ Simboli: $\delta f$ errore di frequenza della portante al ricevitore [Hz]; $\Del
 
 ## Derivazioni
 
-### Derivazione — PAPR nel caso peggiore · [[ofdm_goldsmith_slides.pdf#page=55|p. 55]]
+### Derivazione — PAPR nel caso peggiore · [[ofdm_goldsmith_slides.pdf#page=55|p. 55]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=44|p. 44]]
 
 **Fonte:** slide 50. **Si parte da:** IFFT unitaria $x[q]=\frac{1}{\sqrt N}\sum_ka[k]e^{j2\pi kq/N}$ e simboli tutti con la stessa fase e $\lvert a[k]\rvert=1$ (per esempio $a[k]=1$).
 
@@ -42,7 +42,7 @@ x[0]&=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}a[k]=\frac{N}{\sqrt N}=\sqrt N && q=0:\ \
 \end{aligned}
 $$
 
-**Numeri:** $N=16$ → $12$ dB; $N=64$ → $18$ dB (🧩). La figura della slide 49, un blocco con $N=16$ simboli QPSK casuali, ha un picco di $8.0$ dB: un blocco tipico sta sotto il caso peggiore.
+**Numeri:** $N=16$ → $10\log_{10}16=12.0$ dB; $N=64$ → $10\log_{10}64=18.1$ dB. Nella prima versione erano un conto mio; la nuova versione li scrive nella slide 42, aggiungendo che casi così sono rari ma che il PAPR cresce con il numero di sottoportanti. La figura della slide 49, un blocco con $N=16$ simboli QPSK casuali, ha un picco di $8.0$ dB: un blocco tipico sta sotto il caso peggiore.
 **Sanity check:** con tutti i simboli in fase gli $N$ fasori si sommano in ampiezza ($N$ volte), mentre la potenza media cresce solo come $N$: il rapporto è $N$.
 **Ipotesi:** PAPR **campionato** (sui soli $N$ campioni); il segnale continuo può avere picchi tra un campione e l'altro.
 
@@ -63,9 +63,32 @@ $$
 
 La sinc si annulla solo se $\nu T_u$ è un intero non nullo: per $k\neq i$ e $\epsilon_f$ non intero l'integrale è diverso da zero, quindi la variabile di decisione $i$ contiene contributi delle altre sottoportanti (**ICI**); e per $k=i$ vale $\text{sinc}(\epsilon_f)<1$, cioè si perde anche segnale utile.
 
+### Derivazione — L'offset in forma chiusa e quanta ICI produce · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=45|p. 45]]
+
+**Fonte:** nuova versione, slide 43. Scrive il risultato in forma chiusa, $\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}dt=e^{j\pi(k-i+\epsilon_f)}\,\text{sinc}(k-i+\epsilon_f)$ con $\epsilon_f=\delta f\,T_u=\delta f/\Delta f$, e aggiunge due frasi: il termine utile si riduce di $\text{sinc}(\epsilon_f)$; l'offset conta **rispetto a $\Delta f$**, quindi più piccola è la spaziatura più il sistema è sensibile. Prende il posto del modello con i $C_m(\epsilon_f)$ della prima versione.
+
+> 🧩 Derivazione mia: la forma chiusa e la potenza che finisce in ICI.
+
+$$
+\begin{aligned}
+x&=k-i+\epsilon_f && \text{distanza normalizzata vista dal correlatore } i\\
+\frac{1}{T_u}\int_0^{T_u}e^{j2\pi xt/T_u}dt&=\frac{e^{j2\pi x}-1}{j2\pi x} && \text{primitiva dell'esponenziale}\\
+&=e^{j\pi x}\,\frac{e^{j\pi x}-e^{-j\pi x}}{2j\,\pi x}=e^{j\pi x}\,\frac{\sin(\pi x)}{\pi x}=e^{j\pi x}\,\text{sinc}(x) && \text{raccolgo } e^{j\pi x}\text{, Eulero}\\
+k=i:\quad\lvert\cdot\rvert&=\text{sinc}(\epsilon_f) && \text{termine utile ridotto}\\
+k-i=\ell\neq0:\quad\lvert\text{sinc}(\ell+\epsilon_f)\rvert&=\frac{\lvert\sin(\pi\epsilon_f)\rvert}{\pi\lvert\ell+\epsilon_f\rvert}\approx\frac{\lvert\epsilon_f\rvert}{\lvert\ell\rvert} && \sin(\pi\ell+\theta)=\pm\sin\theta,\ \lvert\epsilon_f\rvert\ll1\\
+\sum_{\ell\neq0}\text{sinc}^2(\ell+\epsilon_f)&=1-\text{sinc}^2(\epsilon_f)\approx\frac{(\pi\epsilon_f)^2}{3} && \textstyle\sum_{\ell\in\mathbb Z}\text{sinc}^2(\ell+\epsilon)=1,\ \text{sinc}(\epsilon)\approx1-\frac{(\pi\epsilon)^2}{6}
+\end{aligned}
+$$
+
+La penultima riga dice che la sottoportante vicina ($\ell=\pm1$) riceve un'ampiezza di circa $\epsilon_f$: lo zero della sinc è un punto, e spostarsi di poco dà subito un residuo **proporzionale** allo spostamento. L'ultima riga somma tutte le sottoportanti: la potenza non si perde, si sposta dal termine utile alle altre. È la versione a tempo continuo del $\sum_m\lvert C_m\rvert^2=1$ della derivazione seguente.
+
+**Numeri:** $\epsilon_f=0.05$ → ICI $=1-\text{sinc}^2(0.05)=0.0082$, rapporto utile/ICI $\approx0.992/0.0082\approx121$, cioè $\approx20.8$ dB; $\epsilon_f=0.1$ → ICI $=0.032$, rapporto $\approx0.968/0.032\approx30$, cioè $\approx14.8$ dB, come nel grafico qui sotto.
+**Perché «rispetto a $\Delta f$».** Gli oscillatori sbagliano in proporzione alla **portante** (10–100 ppm, Lezione 13), mentre $\epsilon_f$ divide per la **spaziatura**, che è molto più piccola. Esempio numerico mio, con la spaziatura $\Delta f=312.5$ kHz di [[ieee-802-11a]] e una portante scelta per esempio a 2.4 GHz: un errore di 20 ppm vale $\delta f=20\cdot10^{-6}\cdot2.4\cdot10^9=48$ kHz, cioè $\epsilon_f=48/312.5\approx0.15$. Lo 0.002% della portante diventa il 15% della spaziatura.
+**Ipotesi:** offset costante sul blocco; integrale su una finestra completa di $T_u$.
+
 ### Derivazione — Modello discreto con offset: i coefficienti $C_m(\epsilon_f)$ · [[ofdm_goldsmith_slides.pdf#page=57|p. 57]]
 
-**Fonte:** slide 52, risultato dato. **Si parte da:** campioni utili senza rumore $y[q]=\frac{1}{\sqrt N}\sum_iH[i]a[i]e^{j2\pi iq/N}$ (canale diagonale, CP sufficiente) moltiplicati per l'offset campionato.
+**Fonte:** slide 52 della prima versione, risultato dato; la nuova versione toglie questo modello e tiene solo la forma chiusa della derivazione precedente. **Si parte da:** campioni utili senza rumore $y[q]=\frac{1}{\sqrt N}\sum_iH[i]a[i]e^{j2\pi iq/N}$ (canale diagonale, CP sufficiente) moltiplicati per l'offset campionato.
 
 $$
 \begin{aligned}
@@ -83,9 +106,9 @@ $$
 
 *🧩 A sinistra la frazione di potenza che resta sulla sottoportante, $\lvert C_0(\epsilon_f)\rvert^2$, e quella che finisce in ICI, $1-\lvert C_0(\epsilon_f)\rvert^2$, per $N=64$; a destra il loro rapporto in dB (script `output/grafici/genera_grafici_lezione15.py`). Con un offset del 10% della spaziatura ($\epsilon_f=0.1$) il rapporto segnale/ICI è già sceso a circa 15 dB, per quanto basso sia il rumore: è un pavimento dovuto all'interferenza.*
 
-### Derivazione — Offset di tempo dentro il CP: rampa di fase · [[ofdm_goldsmith_slides.pdf#page=57|p. 57]]
+### Derivazione — Offset di tempo dentro il CP: rampa di fase · [[ofdm_goldsmith_slides.pdf#page=57|p. 57]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=45|p. 45]]
 
-**Fonte:** slide 52, affermazione senza calcolo. **Si parte da:** finestra FFT anticipata di $d$ campioni, con $0<d\le L_{cp}-L_h$ (la finestra contiene ancora solo campioni periodici validi del blocco $n$).
+**Fonte:** slide 52, affermazione senza calcolo. La nuova versione (slide 43) precisa la condizione: la finestra FFT parte un po' **in anticipo**, ma dentro la parte del CP **non toccata dal blocco precedente**. Allora i campioni sono ancora periodici e compare solo una rotazione di fase lineare in $k$; errori di tempo più grandi causano ISI e ICI. **Si parte da:** finestra FFT anticipata di $d$ campioni, con $0<d\le L_{cp}-L_h$ (la finestra contiene ancora solo campioni periodici validi del blocco $n$).
 
 $$
 \begin{aligned}
@@ -131,8 +154,8 @@ Sono il rovescio della medaglia dell'ortogonalità esatta: l'OFDM elimina ISI e 
 
 > 📚 Approfondimento (non d'esame): [[multiportante-ofdm-dmt-gelli]] — fattore di cresta e distribuzione gaussiana dell'ampiezza del segnale multiportante, sensibilità a sincronismo e Doppler.
 
-## Fonti · [[ofdm_goldsmith_slides.pdf#page=54|p. 54]]–[[ofdm_goldsmith_slides.pdf#page=58|58]]
+## Fonti · [[ofdm_goldsmith_slides.pdf#page=54|p. 54]]–[[ofdm_goldsmith_slides.pdf#page=58|58]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=43|p. 43]]–[[ofdm_goldsmith_slides(new).pdf#page=46|46]]
 
-- [[signaling-ofdm]] — Lezione 15, slide 49–53.
+- [[signaling-ofdm]] — Lezione 15, slide 49–53; nuova versione, slide 41–44.
 
-_Aggiornato: 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_
+_Aggiornato: 2026-11-30 — nuova versione delle slide: offset di frequenza in forma chiusa con l'ICI totale, PAPR di 12 e 18 dB, condizione sull'offset di tempo; 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_
