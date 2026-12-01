@@ -55,6 +55,10 @@ La docente ha caricato una versione aggiornata, `ofdm_goldsmith_slides(new).pdf`
 16. PAPR nel caso peggiore: 12 dB per $N=16$, 18 dB per $N=64$ (slide 42).
 17. Offset di frequenza in forma chiusa $e^{j\pi(k-i+\epsilon_f)}\text{sinc}(k-i+\epsilon_f)$, termine utile ridotto di $\text{sinc}(\epsilon_f)$; offset di tempo innocuo solo nella parte del CP non toccata dal blocco precedente (slide 43).
 
+## Terza versione delle slide (1/12) · new2 [[ofdm_goldsmith_slides(new2).pdf#page=1|p. 1]]–[[ofdm_goldsmith_slides(new2).pdf#page=44|44]]
+
+`ofdm_goldsmith_slides(new2).pdf`: 44 pagine, le stesse 44 slide della nuova versione **senza appunti a mano** (mancano anche le due pagine di soli appunti, p. 14 e 16). Corrispondenza: p. 1–13 = p. 1–13, p. 14 = p. 15, p. 15–44 = p. 17–46 della nuova versione. Confrontata pagina per pagina, sia sul testo sia pixel per pixel: nessuna aggiunta né correzione, solo la codifica dei simboli e il testo delle figure, ora leggibili come testo. Non c'è niente da aggiungere al wiki; gli appunti della lezione restano citati da `ofdm_goldsmith_slides(new).pdf`.
+
 ## Concetti introdotti
 
 - [[ofdm]]
@@ -88,4 +92,4 @@ La docente ha caricato una versione aggiornata, `ofdm_goldsmith_slides(new).pdf`
 - Perché l'OFDM è sensibile agli offset di frequenza? Che effetto ha un errore di timing dentro il CP?
 - Come si sceglie il numero di sottoportanti?
 
-_Aggiornato: 2026-11-30 — sezione sulla nuova versione delle slide (ofdm_goldsmith_slides(new).pdf); 2026-11-27 — creazione (ingest di ofdm_goldsmith_slides.pdf, Lezione 15)_
+_Aggiornato: 2026-12-01 — terza versione (new2): identica alla nuova senza appunti; 2026-11-30 — sezione sulla nuova versione delle slide (ofdm_goldsmith_slides(new).pdf); 2026-11-27 — creazione (ingest di ofdm_goldsmith_slides.pdf, Lezione 15)_

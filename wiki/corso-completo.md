@@ -3361,6 +3361,8 @@ $$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+V_{L+1}(\sigma_{L+1},\
 
 *Nuova versione: ofdm_goldsmith_slides(new).pdf, aggiornata dalla docente il 30/11. Sono 44 slide con appunti a lezione più 2 pagine di soli appunti (p. 14 e 16), 46 pagine in tutto. Corrispondenza: slide 1–13 = p. 1–13, slide 14 = p. 15, slide 15–44 = p. 17–46. Le slide sono state riscritte e accorpate: le sezioni qui sotto seguono ancora la numerazione della prima versione, e dove la nuova aggiunge qualcosa il titolo cita anche la sua pagina («nuova versione»). Corrispondenza tra le due versioni: slide 2–11 → 2–11; 12–13 → 12; 14 → 13; 15–16 → 14; 17–25 → 15–22; 27–30 → 23–26; 31–32 → 27; 33 → 28; 34–35 → 29; 36 → 30; 37–38 → 31; 39 → 32; 40–42 → 33–35; 43 e 45 → 36; 44 → 37; 46–50 → 38–42; 51–52 → 43; 53 → 44. Tolte nella nuova versione: la slide 26 (nota sulla normalizzazione), il modello discreto con i coefficienti $C_m(\epsilon_f)$ della slide 52 e l'autocorrelazione ciclostazionaria della slide 15, sostituita dal richiamo alla PSD di una modulazione lineare.*
 
+*Terza versione: ofdm_goldsmith_slides(new2).pdf, caricata il 1/12. Sono le stesse 44 slide della nuova versione, pagina per pagina (p. 1–13 = p. 1–13, p. 14 = p. 15, p. 15–44 = p. 17–46 della nuova versione), senza gli appunti a mano e senza le due pagine di soli appunti. Il confronto pixel per pixel non trova nulla in più: il contenuto è già tutto qui sotto, e gli appunti restano citati dalla nuova versione.*
+
 ### Trasmissione multiportante
 
 #### Slide 1 — Titolo · [[ofdm_goldsmith_slides.pdf#page=1|p. 1]]

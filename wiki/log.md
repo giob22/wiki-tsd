@@ -310,3 +310,7 @@ Verificati i numeri: $\ln2=-1.59$ dB, $R_s\approx15$ Msimboli/s, $\text{SNR}_{re
 - [[corso-completo]] Lezione 15: aggiunte nelle sezioni esistenti (titoli con «nuova versione») e 8 sezioni nuove, numerazione della prima versione mantenuta con tabella di corrispondenza; derivazioni 🧩 in [[ofdm]], [[prefisso-ciclico]], [[equalizzazione-ofdm]], [[limiti-dell-ofdm]]; casi 1b e 4b in [[dimensionamento-ofdm]]; [[ieee-802-11a]], [[ofdm-con-fft]], [[signaling-ofdm]], [[lezioni]], [[index]]
 - 4 figure ritagliate in `raw/assets/ofdm-new-p*.png` (p. 8, 18, 35, 42)
 
+## [2026-12-01] ingest | Signaling over bandlimited channels: OFDM, terza versione (ofdm_goldsmith_slides(new2).pdf) | pagine coperte: 1-44
+- 44 pagine = le 44 slide della versione (new) senza appunti a mano e senza le pagine di soli appunti 14 e 16; confronto del testo pagina per pagina e pixel per pixel: nessun inchiostro presente solo in (new2), differenze solo di codifica dei simboli e testo delle figure ora estraibile
+- nessun contenuto nuovo: la Lezione 15 contiene già tutto il materiale delle tre versioni; registrata in [[corso-completo]] (intestazione), [[signaling-ofdm]], [[lezioni]], [[index]]
+
