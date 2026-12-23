@@ -44,8 +44,8 @@
 <h4 id="come-scegliere-la-modulazione">Come scegliere la modulazione</h4>
 <ul>
 <li>Uno schema di modulazione è il procedimento con cui una sequenza numerica di bit viene convertita in un segnale analogico a tempo continuo. La scelta è un <strong>compromesso</strong> tra complessità, efficienza di potenza ed efficienza di banda (appunti: i segnali dell'esempio sono tutti segnali PAM).</li>
-<li>A bit rate costante, le forme d'onda con <span class="math inline">M=8</span> richiedono meno banda di quelle con <span class="math inline">M=2</span> perché l'impulso dura di più: <strong>aumentare <span class="math inline">M</span> riduce in generale l'occupazione di banda</strong> (appunti: <span class="math inline">M=2</span>, un simbolo per bit, durata <span class="math inline">T=T_s</span>; <span class="math inline">M=8</span>, un simbolo ogni 3 bit, durata <span class="math inline">3T_s</span>; durata e banda sono inversamente proporzionali).</li>
-<li>Se il budget di potenza è fisso al variare di <span class="math inline">M</span>, con il rumore il demodulatore distingue peggio i segnali quando <span class="math inline">M</span> è grande, perché i livelli sono più vicini (appunti: con <span class="math inline">M=2</span> si distinguono 2 livelli lontani, con <span class="math inline">M=8</span> otto livelli vicini): <strong>compromesso potenza-banda</strong>. Appunti: aumentare <span class="math inline">M</span> fa risparmiare banda (efficienza di banda), ma rende il segnale più fragile al rumore (efficienza di potenza): per mantenere la stessa affidabilità serve più potenza.</li>
+<li><strong>Perché la 8-PAM occupa meno banda.</strong> A parità di bit al secondo, la 2-PAM trasmette un bit per simbolo e la 8-PAM ne trasmette tre. La 8-PAM può quindi inviare un simbolo ogni tre intervalli di bit. I suoi impulsi rettangolari durano tre volte di più e il lobo principale dello spettro è largo un terzo.</li>
+<li><strong>Perché risparmiare banda può costare potenza.</strong> Alla stessa potenza media i livelli della 8-PAM sono più vicini tra loro. Il rumore può spostare più facilmente il campione oltre la soglia del livello adiacente. Se la 8-PAM supera il tasso d'errore ammesso, si possono distanziare i livelli aumentando la potenza. Se il budget lo impedisce e la 2-PAM rispetta il tasso d'errore, tra i due schemi bisogna scegliere la 2-PAM e usare più banda.</li>
 <li><strong>Complessità.</strong> I salti bruschi del segnale fanno occupare più banda. Per smussarli, il modulatore può ricordare il simbolo precedente e usarlo per scegliere come raggiungere il nuovo livello. Il segnale occupa meno banda, ma il modulatore deve conservare e usare più informazioni. Il raccordo può avvenire nello stesso intervallo <span class="math inline">T</span>.</li>
 <li>Appunti a lezione, sulla banda occupata. Per una modulazione lineare la densità spettrale di potenza del segnale è</li>
 </ul>
@@ -53,7 +53,7 @@
 <ul>
 <li>Se <span class="math inline">p(t)</span> è un rettangolo di durata <span class="math inline">T</span>, allora <span class="math inline">|P(f)|^2\propto\text{sinc}^2(fT)</span>. Lo schizzo mostra un lobo principale con il primo zero in <span class="math inline">f=1/T</span>, seguito da lobi laterali piccoli.</li>
 <li>Quindi la banda è dell'ordine di <span class="math inline">1/T</span>: simboli più lunghi (cioè <span class="math inline">M</span> più grande) occupano meno banda.</li>
-<li>C'è un compromesso tra potenza del segnale e banda, perché il budget di potenza è limitato. Nota riquadrata: fissare il budget significa fissare un intervallo sull'asse delle ascisse (🧩 sulla pagina l'unico asse delle ascisse è quello delle frequenze dello schizzo, quindi la nota lega il budget a un intervallo di frequenze, cioè alla banda).</li>
+<li><strong>Come leggere la nota sulle ascisse.</strong> Sul grafico dello spettro, l'intervallo orizzontale descrive la banda in Hz e l'area sotto l'intera curva <span class="math inline">S_{xx}(f)</span> misura la potenza media in W. La stessa potenza può distribuirsi su fasce di frequenza diverse. Il budget di potenza agisce sulla banda attraverso la scelta dello schema: fissati il bit rate e il tasso d'errore ammesso, può escludere uno schema che occupa meno banda. Vedi Banda e potenza nello spettro.</li>
 </ul>
 <h3 id="rappresentazione-discreta-e-spazio-dei-segnali">Rappresentazione discreta e spazio dei segnali</h3>
 <h4 id="rappresentazione-discreta-dei-segnali-1-2">Rappresentazione discreta dei segnali (1/2)</h4>
@@ -181,10 +181,22 @@
 <p class="nota">Apri una voce per leggere la spiegazione in parole semplici e le dimostrazioni svolte riga per riga (🧩 = passaggio ricostruito da me).</p>
 <details class="conc"><summary><span class="n">Principi di modulazione</span></summary><div class="cb"><h4 id="principi-di-modulazione-spiegazione">Spiegazione</h4>
 <p>Il modulatore è il punto in cui i bit diventano segnale. Prima i bit vengono <strong>raggruppati</strong>: con <span class="math inline">h</span> bit per simbolo si ha un alfabeto di <span class="math inline">M=2^h</span> simboli, e ne parte uno ogni <span class="math inline">T=hT_b</span> secondi. Poi ogni simbolo diventa una <strong>forma d'onda</strong>. Il bit rate che entra è «raw»: conta anche i bit di ridondanza della codifica di canale e quelli di protocollo.</p>
-<p><strong>Banda e potenza.</strong> Nella PAM dell'esempio, a parità di bit rate, più bit per simbolo vuol dire simboli più lunghi e uno spettro più stretto. A potenza fissa, però, più livelli stanno più vicini e il ricevitore li confonde più facilmente. Per mantenere la stessa affidabilità serve più potenza.</p>
 <p><strong>Complessità.</strong> Immagina due livelli, basso e alto. Con gli impulsi rettangolari, passare da basso ad alto fa fare un salto al segnale. Con la memoria, il modulatore ricorda il livello precedente e può far salire il segnale gradualmente. Se era già alto, lo lascia alto. Smussare i salti fa risparmiare banda anche con lo stesso numero di livelli. Il costo è che il modulatore deve ricordare il livello precedente e calcolare il raccordo.</p>
 <blockquote class="co esame"><p>🎯 Esame: struttura del modulatore (mapper e generatore), bit rate e baud rate con la relazione <span class="math inline">R_s=R_b/\log_2M</span>, modulazione con e senza memoria, compromesso potenza-banda-complessità con l'esempio <span class="math inline">M=2,4,8</span>.</p>
 </blockquote>
+<h4 id="principi-di-modulazione-banda-e-potenza-nello-spettro">Banda e potenza nello spettro</h4>
+<p>Immagina due spettri rettangolari. Il primo è largo <strong>100 Hz</strong> e alto <strong>0,01 W/Hz</strong>. Il secondo è largo <strong>1.000 Hz</strong> e alto <strong>0,001 W/Hz</strong>. Entrambi hanno un'area di <strong>1 W</strong>. Quindi un segnale può occupare più frequenze e avere la stessa potenza, se distribuisce meno potenza per hertz.</p>
+<p>Sul grafico, il <strong>budget di banda</strong> riguarda la larghezza disponibile sull'asse delle frequenze. Il <strong>budget di potenza</strong> riguarda la massima area sotto l'intera curva della densità spettrale. Da quell'area, da sola, non puoi ricavare una larghezza.</p>
+<h4 id="principi-di-modulazione-dove-nasce-il-compromesso-tra-2-pam-e-8-pam">Dove nasce il compromesso tra 2-PAM e 8-PAM</h4>
+<p>Supponiamo di voler inviare <strong>lo stesso numero di bit al secondo</strong>, sullo <strong>stesso canale</strong>, rispettando <strong>lo stesso tasso massimo di errori</strong>.</p>
+<ol>
+<li><strong>La 8-PAM usa meno banda.</strong> La 2-PAM invia un bit per simbolo, mentre la 8-PAM ne invia tre. La 8-PAM può quindi usare impulsi tre volte più lunghi. Con gli impulsi rettangolari della lezione, il lobo principale della 8-PAM è largo un terzo di quello della 2-PAM.</li>
+<li><strong>Alla stessa potenza, la 8-PAM è più sensibile al rumore.</strong> Per far stare tutti gli otto livelli nello stesso budget di potenza media devi ridurre la distanza tra livelli vicini. Basta quindi uno spostamento più piccolo per superare una soglia di decisione. Puoi distanziare i livelli aumentando tutte le ampiezze, ma così cresce la potenza media.</li>
+<li><strong>Il budget decide se puoi permetterti lo schema più stretto.</strong> Se la 8-PAM fa troppi errori alla potenza disponibile e la 2-PAM rispetta invece il limite, scegli la 2-PAM e accetti una banda più larga.</li>
+</ol>
+<p>Ecco il legame con la nota sulle ascisse. <strong>Il budget di potenza può escludere uno schema più stretto perché, a quella potenza, commette troppi errori.</strong> È la banda dello schema scelto che poi leggi sulle ascisse.</p>
+<img class="zoom" src="img/grafico-l8-banda-potenza.png" alt="" loading="lazy">
+<p><em>🧩 Spettri PAM con impulsi rettangolari e simboli indipendenti a media nulla, dalla forma <span class="math inline">\mathrm{sinc}^2(fT)</span> degli appunti. A sinistra, stessa larghezza del lobo principale e potenze diverse. A destra, stessa potenza e larghezze diverse. I lobi laterali oltre i primi zeri contribuiscono all'area totale.</em></p>
 <h4 id="principi-di-modulazione-perche-importa">Perché importa</h4>
 <p>Tutte le lezioni successive scelgono costellazioni (PAM, PSK, QAM, FSK) e ne misurano banda e probabilità d'errore: il compromesso potenza-banda introdotto qui diventa quantitativo con l'efficienza spettrale e l'efficienza in potenza (parametri globali modulazioni).</p>
 <h4 class="sub">Dimostrazioni passo-passo</h4><details class="der"><summary>Derivazione — Baud rate</summary>
@@ -203,7 +215,7 @@ R_s&amp;=\frac1T=\frac{1}{hT_b}=\frac{R_b}{h}=\frac{R_b}{\log_2M} &amp;&amp; h=\
 \begin{aligned}
 B_{\text{primo zero}}&amp;\approx\frac1T=\frac{1}{T_b\log_2M} &amp;&amp; \text{la banda si riduce di } \log_2M\\
 \overline{s^2}&amp;=\frac1M\sum_{i=1}^M\big[(2i-1-M)A\big]^2=\frac{(M^2-1)A^2}{3} &amp;&amp; \text{valor quadratico medio dei livelli equiprobabili}\\
-d_{min}&amp;=2A &amp;&amp; \text{distanza tra livelli adiacenti, fissa}
+d_{min}&amp;=2A &amp;&amp; \text{distanza tra livelli adiacenti}
 \end{aligned}
 </div><p>A potenza media fissata, <span class="math inline">A^2=3\,\overline{s^2}/(M^2-1)</span>: con più livelli la distanza tra quelli adiacenti si riduce come <span class="math inline">1/\sqrt{M^2-1}</span> e il rumore li confonde più facilmente. È il <strong>compromesso potenza-banda</strong>.</p>
 </details>
