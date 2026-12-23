@@ -3,7 +3,7 @@
 ## Overview
 - [[overview]] — panoramica del corso, programma, copertura
 - [[lezioni]] — elenco lezioni con gli argomenti in ordine di PDF
-- [[corso-completo]] — il corso in un unico file schematico, lezioni 1–7 nell'ordine delle slide (solo contenuto dei PDF; PDF di studio con `output/crea_pdf.py`)
+- [[corso-completo]] — il corso in un unico file schematico, lezioni 1–16 nell'ordine delle slide (solo contenuto dei PDF; PDF di studio con `output/crea_pdf.py`)
 - [[mie-considerazioni]] — ragionamenti personali salvati durante lo studio, non detti a lezione (pagina separata anche sul sito)
 
 ## Concetti
@@ -89,13 +89,17 @@
 - [[limite-di-shannon]] — frontiera $E_b/N_0\ge(2^{\eta_B}-1)/\eta_B$, limite $-1.59$ dB, regioni limitate in banda e in potenza (alta)
 - [[link-budget]] — rumore $kT_0FW$, sensibilità, Friis, path loss massimo (media)
 
+**Codifica di canale**
+- [[codici-a-blocchi]] — distanza, matrici, sindrome e decisioni hard e soft
+- [[decodifica-di-sequenza]] — trellis, Viterbi e interleaving
+
 ## Entità
 - [[ripetitore-rigenerativo]] — dispositivo
 - [[g711]] — standard ITU-T PCM voce
 - [[legge-mu]] — algoritmo di compressione (µ = 255)
 - [[legge-a]] — algoritmo di compressione (A = 87.6)
 - [[algoritmo-lloyd-max]] — quantizzatore ottimo MMSE
-- [[algoritmo-di-viterbi]] — cammino ottimo in un traliccio (ACS), usato per la MLSE
+- [[algoritmo-di-viterbi]] — cammino ottimo in un traliccio (ACS), usato per la MLSE e per la decodifica convoluzionale
 - [[ieee-802-11a]] — standard Wi-Fi OFDM: $N=64$, $L_{cp}=16$, 48 portanti dati, 12–72 Mbit/s non codificati
 - [[fft]] — algoritmo veloce per DFT/IDFT, $O(N\log N)$: il cuore dell'OFDM
 
@@ -107,16 +111,18 @@
 - [[processi-aleatori]] — random_processes.pdf, pp. 1–46 (41 slide + 5 pagine di appunti a mano)
 - [[laboratorio-conversione-ad]] — scripts/09_28_2006: AD_conversion.m + 3 figure (laboratorio, non d'esame)
 - [[rappresentazione-processi-passa-banda]] — Rappresentazione_Rice_processi.pdf, pp. 1–25 (13 slide + 12 pagine di appunti a mano)
-- [[principles-of-modulation]] — goodnotes/Modulazione.pdf, pp. 1–39 (23 slide + 16 pagine di appunti)
-- [[elementi-teoria-rivelazione]] — goodnotes/Detection.pdf, pp. 1–18 (dispense + 8 pagine di appunti)
-- [[appunti-lezione-28-ottobre]] — goodnotes/Lezione 10-28.pdf, pp. 1–4
-- [[appunti-lezione-2-novembre]] — goodnotes/Lezione 11-2.pdf, pp. 1–3
-- [[parametri-globali-e-capacita]] — Confronto_new.pdf, pp. 1–33 (slide con note a mano)
-- [[parameter-estimation-synchronization]] — goodnotes/Synchro_Kay_example (1).pdf, pp. 1–36, e goodnotes/11-9.pdf, pp. 1–2
-- [[signaling-bandlimited-channels]] — signaling_bandlimited_channel_NEW.pdf, pp. 1–61 (versione aggiornata del 23/11), con gli appunti di goodnotes/signaling_bandlimited_channel.pdf (versione precedente, 47 pagine)
-- [[signaling-ofdm]] — ofdm_goldsmith_slides.pdf, pp. 1–58 (53 slide della Lezione 15 con appunti, più 5 pagine di soli appunti); nuova versione ofdm_goldsmith_slides(new).pdf, pp. 1–46 (44 slide più 2 pagine di soli appunti, aggiornata il 30/11): sezione con cosa è stato tolto e aggiunto; terza versione ofdm_goldsmith_slides(new2).pdf, pp. 1–44, identica alla nuova senza appunti
+- [[principles-of-modulation]] — 07 - Modulazione.pdf, pp. 1–39
+- [[elementi-teoria-rivelazione]] — 08 - Detection.pdf, pp. 1–18
+- [[appunti-lezione-28-ottobre]] — 08 - Detection.pdf, pp. 19–22
+- [[appunti-lezione-2-novembre]] — 08 - Detection.pdf, pp. 23–24
+- [[parametri-globali-e-capacita]] — 09 - Confronto new.pdf, pp. 1–35
+- [[parameter-estimation-synchronization]] — 10 - Synchro_Kay_example.pdf, pp. 1–47
+- [[signaling-bandlimited-channels]] — 11 - signaling_bandlimited_channel_NEW.pdf, pp. 1–85
+- [[signaling-ofdm]] — 12 - ofdm_goldsmith_slides.pdf, pp. 1–72
 - [[note-gelli-multiportante]] — Note 2001 Gelli G.pdf, pp. 1–24 (dispensa di G. Gelli, **approfondimento, non d'esame**)
 - [[appunti-sparsi-lezioni]] — goodnotes/Lezioni.pdf, pp. 1–3 (DFT, ripasso di Rice)
+
+- [[codifica-canale]] — 13 - Codifica_canale.pdf, pp. 1–62
 
 ## Approfondimenti (non materia d'esame)
 Letture facoltative fornite a lezione, tenute separate dalle pagine d'esame (cartella `wiki/approfondimenti/`, pagina «Approfondimenti» sul sito).
@@ -139,6 +145,8 @@ Esperimenti Matlab per vedere la teoria all'opera; un macroblocco per pagina.
 - [[link-budget-wlan]] — bit rate, sensibilità e portata di un collegamento WLAN (media)
 - [[dimensionamento-ofdm]] — spaziatura, prefisso, efficienza e bit rate di un sistema OFDM; 802.11a (bassa)
 
+- [[esempi-codifica-canale]] — parità, divisione binaria e Viterbi HDD
+
 ## Esame
 _nessun materiale ancora — lancia `prepara esame`_
 
@@ -156,3 +164,5 @@ Grafici 🧩 della Lezione 15 — script `genera_grafici_lezione15.py`: ricevito
 
 Copie GoodNotes di tutti i PDF delle lezioni (versioni annotate più recenti, tranne Intercorso.pdf) in `raw/goodnotes/`: i file già presenti in `raw/` hanno il suffisso « (GoodNotes)»; la cartella `matlab/` contiene gli script del laboratorio.
 Ambiente Python per rigenerarli: venv in `C:\Users\giova\.venvs\wiki-tsd` (fuori da OneDrive e dalla repo).
+
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso_

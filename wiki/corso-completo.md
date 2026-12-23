@@ -15,14 +15,15 @@ Testo unico di studio del corso (LM Ingegneria Informatica, UNINA, D. Darsena; t
 | 5 | [[#Lezione 5 — Laboratorio Matlab: conversione A/D e D/A (28/09)\|Laboratorio Matlab: conversione A/D e D/A]] | AD_conversion.m + figure |
 | 6 | [[#Lezione 6 — Processi aleatori\|Processi aleatori]] | random_processes.pdf (+ random_processes_v2.pdf) |
 | 7 | [[#Lezione 7 — Rappresentazione dei processi passa-banda\|Rappresentazione dei processi passa-banda]] | Rappresentazione_Rice_processi.pdf |
-| 8 | [[#Lezione 8 — Principi di modulazione\|Principi di modulazione]] | Modulazione.pdf |
-| 9 | [[#Lezione 9 — Elementi di teoria della rivelazione\|Elementi di teoria della rivelazione]] | Detection.pdf |
-| 10 | [[#Lezione 10 — Prestazioni delle modulazioni binarie e della QPSK\|Prestazioni delle modulazioni binarie e della QPSK]] | Lezione 10-28.pdf |
-| 11 | [[#Lezione 11 — Union bound e approssimazione dei primi vicini\|Union bound e approssimazione dei primi vicini]] | Lezione 11-2.pdf |
-| 12 | [[#Lezione 12 — Parametri globali delle modulazioni e capacità di canale\|Parametri globali delle modulazioni e capacità di canale]] | Confronto_new.pdf |
-| 13 | [[#Lezione 13 — Stima dei parametri per la sincronizzazione\|Stima dei parametri per la sincronizzazione]] | 11-9.pdf, Synchro_Kay_example (1).pdf |
-| 14 | [[#Lezione 14 — Segnalazione su canali a banda limitata\|Segnalazione su canali a banda limitata]] | signaling_bandlimited_channel.pdf |
-| 15 | [[#Lezione 15 — Segnalazione su canali a banda limitata: OFDM\|Segnalazione su canali a banda limitata: OFDM]] | ofdm_goldsmith_slides.pdf |
+| 8 | [[#Lezione 8 — Principi di modulazione\|Principi di modulazione]] | 07 - Modulazione.pdf |
+| 9 | [[#Lezione 9 — Elementi di teoria della rivelazione\|Elementi di teoria della rivelazione]] | 08 - Detection.pdf |
+| 10 | [[#Lezione 10 — Prestazioni delle modulazioni binarie e della QPSK\|Prestazioni delle modulazioni binarie e della QPSK]] | 08 - Detection.pdf |
+| 11 | [[#Lezione 11 — Union bound e approssimazione dei primi vicini\|Union bound e approssimazione dei primi vicini]] | 08 - Detection.pdf |
+| 12 | [[#Lezione 12 — Parametri globali delle modulazioni e capacità di canale\|Parametri globali delle modulazioni e capacità di canale]] | 09 - Confronto new.pdf |
+| 13 | [[#Lezione 13 — Stima dei parametri per la sincronizzazione\|Stima dei parametri per la sincronizzazione]] | 10 - Synchro_Kay_example.pdf |
+| 14 | [[#Lezione 14 — Segnalazione su canali a banda limitata\|Segnalazione su canali a banda limitata]] | 11 - signaling_bandlimited_channel_NEW.pdf |
+| 15 | [[#Lezione 15 — Segnalazione su canali a banda limitata: OFDM\|Segnalazione su canali a banda limitata: OFDM]] | 12 - ofdm_goldsmith_slides.pdf |
+| 16 | [[#Lezione 16 — Codifica di canale\|Codifica di canale]] | 13 - Codifica_canale.pdf |
 
 
 
@@ -1811,16 +1812,16 @@ $$S_{w_cw_c}(f) = S_{w_sw_s}(f) = \frac{N_0}{2} \quad \text{per } |f| < \frac W2
 
 ## Lezione 8 — Principi di modulazione
 
-*Fonte: Modulazione.pdf (copia GoodNotes in `raw/goodnotes/`, 39 pagine: le 23 slide «Principles of modulation» più 16 pagine di appunti a lezione alle p. 3, 5, 9–11, 13, 15, 17–19, 21, 22, 24, 25, 27, 32). Corrispondenza: slide 1–2 = p. 1–2, 3 = p. 4, 4–6 = p. 6–8, 7 = p. 12, 8 = p. 14, 9 = p. 16, 10 = p. 20, 11 = p. 23, 12 = p. 26, 13–17 = p. 28–31 e 33, 18–23 = p. 34–39. Le equazioni (1)–(4) sono quelle delle slide.*
+### Modulazione digitale · [[07 - Modulazione.pdf#page=1|p. 1]]
 
 ### Il modulatore digitale
 
-#### Slide 2 e appunti — Struttura del modulatore · [[Modulazione.pdf#page=2|p. 2]], [[Modulazione.pdf#page=3|3]]
+#### Slide 2 e appunti — Struttura del modulatore · [[07 - Modulazione.pdf#page=2|p. 2]]–[[07 - Modulazione.pdf#page=3|p. 3]]
 - Il **modulatore digitale** è composto da due stadi in cascata: il **mapper**, che converte la sequenza di bit in ingresso in simboli, e il **generatore di forme d'onda**, che associa a ciascun simbolo una forma d'onda da inviare sul canale (schema: dal codificatore di canale, bit $b_k$ → mapper → simboli $\xi_k$ → generatore → segnali $s(t;\xi_k)$ → al canale).
 - Una sequenza di bit $\{b_k\}$ con **bit rate** $R_b=1/T_b$ (bit/s) alimenta il mapper: è la velocità con cui i bit alimentano il modulatore.
 - Il bit rate così definito conta tutti i bit trasferiti fisicamente, cioè sia quelli d'informazione sia quelli di ridondanza (codifica di canale) o di protocollo: è un **raw bit rate**.
 
-#### Slide 3 e appunti — Simboli, baud rate, memoria · [[Modulazione.pdf#page=4|p. 4]], [[Modulazione.pdf#page=5|5]]
+#### Slide 3 e appunti — Simboli, baud rate, memoria · [[07 - Modulazione.pdf#page=4|p. 4]]–[[07 - Modulazione.pdf#page=5|p. 5]]
 - Il mapper raggruppa i bit in blocchi $\xi_k\triangleq[b_k,b_{k+1},\dots,b_{k+h-1}]$ di lunghezza $h$, detti **simboli di sorgente** o **messaggi**. Ogni simbolo assume uno degli $M=2^h$ valori dell'insieme $\mathcal M=\{m_i\}_{i=1}^M$, ciascuno con probabilità $P(m_i)$. (Appunti: con $h=1$ il mapper non fa nulla.)
 - Il mapper emette un simbolo ogni $T=hT_b$ secondi (**periodo di simbolo**), quindi il
 
@@ -1832,14 +1833,14 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 
 ### Un esempio e il compromesso potenza-banda
 
-#### Slide 4–5 — Esempio di Benedetto-Biglieri · [[Modulazione.pdf#page=6|p. 6]], [[Modulazione.pdf#page=7|7]]
+#### Slide 4–5 — Esempio di Benedetto-Biglieri · [[07 - Modulazione.pdf#page=6|p. 6]]–[[07 - Modulazione.pdf#page=7|p. 7]]
 - Il modulatore usa $M$ segnali $\{s_i(t)\}_{i=1}^M$ di durata $T=hT_s$ ($T_s$ tempo di bit). Per $M=2$: $s_1=+A$, $s_2=-A$ su $[0,T_s)$; per $M=4$: $-3A,-A,+A,+3A$ su $[0,2T_s)$; per $M=8$: $s_i=(2i-9)A$, $i=1,\dots,8$, su $[0,3T_s)$. Ogni segnale dura $hT_s$: a parità di rate della sorgente, la durata è proporzionale a $h$ (appunti: è la distanza tra un simbolo e il successivo).
 - La figura mostra la stessa sequenza binaria $1\,0\,0\,1\,0\,1\,1\,1\,1\,0\,0\,0$ trasmessa con $M=2$ ($T=T_s$), $M=4$ ($T=2T_s$, livelli $\pm A,\pm3A$) e $M=8$ ($T=3T_s$, livelli da $-7A$ a $+7A$). Appunti: l'ampiezza $+A$ ha ripercussione diretta sull'SNR; schizzi di segnale in banda base (canale) e in banda passante (up → canale → down).
 - Mapping della figura: $M=4$: 10 → $+3A$, 11 → $+A$, 01 → $-A$, 00 → $-3A$; $M=8$: 111 → $+7A$, 101 → $+5A$, 100 → $+3A$, 110 → $+A$, 010 → $-A$, 011 → $-3A$, 001 → $-5A$, 000 → $-7A$.
 
 > ⚠️ Errore nella figura, riga con $M=8$: la sequenza si divide in 100, 101, 111, 000, quindi i livelli dovrebbero essere $+3A,+5A,+7A,-7A$. Nella figura il terzo simbolo (111) è disegnato a $-A$, che secondo la tabella accanto corrisponde a 010. Le righe con $M=2$ e $M=4$ sono corrette.
 
-#### Slide 6 e appunti — Come scegliere la modulazione · [[Modulazione.pdf#page=8|p. 8]]–[[Modulazione.pdf#page=11|11]]
+#### Slide 6 e appunti — Come scegliere la modulazione · [[07 - Modulazione.pdf#page=8|p. 8]]–[[07 - Modulazione.pdf#page=11|p. 11]]
 - Uno schema di modulazione è il procedimento con cui una sequenza numerica di bit viene convertita in un segnale analogico a tempo continuo. La scelta è un **compromesso** tra complessità, efficienza di potenza ed efficienza di banda (appunti: i segnali dell'esempio sono tutti segnali PAM).
 - A bit rate costante, le forme d'onda con $M=8$ richiedono meno banda di quelle con $M=2$ perché l'impulso dura di più: **aumentare $M$ riduce in generale l'occupazione di banda** (appunti: $M=2$, un simbolo per bit, durata $T=T_s$; $M=8$, un simbolo ogni 3 bit, durata $3T_s$; durata e banda sono inversamente proporzionali).
 - Se il budget di potenza è fisso al variare di $M$, con il rumore il demodulatore distingue peggio i segnali quando $M$ è grande, perché i livelli sono più vicini (appunti: con $M=2$ si distinguono 2 livelli lontani, con $M=8$ otto livelli vicini): **compromesso potenza-banda**. Appunti (p. 10): aumentare $M$ fa risparmiare banda (efficienza di banda), ma rende il segnale più fragile al rumore (efficienza di potenza): per mantenere la stessa affidabilità serve più potenza.
@@ -1855,12 +1856,12 @@ $$S_{xx}(f)=\frac1T\,S_{aa}(fT)\,|P(f)|^2$$
 
 ### Rappresentazione discreta e spazio dei segnali
 
-#### Slide 7 e appunti — Rappresentazione discreta dei segnali (1/2) · [[Modulazione.pdf#page=12|p. 12]], [[Modulazione.pdf#page=13|13]]
+#### Slide 7 e appunti — Rappresentazione discreta dei segnali (1/2) · [[07 - Modulazione.pdf#page=12|p. 12]]–[[07 - Modulazione.pdf#page=13|p. 13]]
 - Nella forma più semplice il modulatore mappa ogni messaggio su un insieme di $M$ forme d'onda $\mathcal S=\{s_i(t)\}_{i=1}^M$ trasmesse in sequenza (appunti: ogni simbolo è mappato su una singola forma d'onda dell'insieme). Esiste una grande varietà di schemi di modulazione digitale, cioè di regole di mapping.
 - Lavorare con funzioni del tempo è analiticamente e computazionalmente complesso: conviene associare a ogni $s_i(t)$ una **rappresentazione discreta**, una sequenza $s_i(\ell)$ raccolta nel vettore $\mathbf s_i$. Così la comunicazione si descrive in uno **spazio vettoriale** di dimensione finita o infinita numerabile, e l'analisi si riduce a operazioni geometriche tra vettori.
 - Se il segnale è a banda limitata si prendono i campioni equispaziati (teorema del campionamento di Nyquist); per segnali periodici, i coefficienti della serie di Fourier.
 
-#### Slide 8 e appunti — Rappresentazione discreta (2/2) · [[Modulazione.pdf#page=14|p. 14]], [[Modulazione.pdf#page=15|15]]
+#### Slide 8 e appunti — Rappresentazione discreta (2/2) · [[07 - Modulazione.pdf#page=14|p. 14]]–[[07 - Modulazione.pdf#page=15|p. 15]]
 - Canale passa-banda idealmente limitato $f_c-W/2\le f\le f_c+W/2$: presa $f_c$ come riferimento, equivale a un canale complesso in banda base su $[-W/2,W/2]$ (appunti: l'inviluppo complesso). Il progetto del modulatore diventa la scelta di forme d'onda complesse in banda base limitate a $[-W/2,W/2]$, indipendentemente da $f_c$.
 - Per il teorema del campionamento $s_i(t)$ è determinata dai campioni $s_i(\ell/W)$ presi a frequenza $W$, e si ricostruisce con
 
@@ -1868,14 +1869,14 @@ $$s_i(t)=\sum_{\ell=-\infty}^{+\infty}s_i\Big(\frac{\ell}{W}\Big)\,p\Big(t-\frac
 
 - Appunti: $s_i(\ell/W)$ è la $\ell$-esima componente discreta associata alla $i$-esima forma d'onda; con la somma da $-\infty$ a $+\infty$ bisogna associare infinite componenti.
 
-#### Slide 9 e appunti — Gradi di libertà della modulazione · [[Modulazione.pdf#page=16|p. 16]]–[[Modulazione.pdf#page=19|19]]
+#### Slide 9 e appunti — Gradi di libertà della modulazione · [[07 - Modulazione.pdf#page=16|p. 16]]–[[07 - Modulazione.pdf#page=19|p. 19]]
 - Basta specificare i campioni $s_i(\ell/W)$, ma su tutto l'asse dei tempi il vettore dei campioni ha dimensione infinita.
 - Nessun segnale limitato nel tempo è limitato in banda: $x_{T_0}(t)=x(t)\,\text{rect}(t/T_0)\Leftrightarrow X_{T_0}(f)=X(f)\ast T_0\,\text{sinc}(fT_0)$ (appunti: i segnali desiderati sono a banda limitata perché il canale si comporta come un filtro passa-banda; troncandoli nel tempo, la convoluzione con la sinc allarga la banda).
 - Se però i segnali occupano un intervallo $T_0$ abbastanza lungo da considerarli approssimativamente a banda limitata, il modulatore deve specificare circa $WT_0$ campioni complessi: l'insieme dei segnali sta in un sottospazio complesso di dimensione $WT_0$, cioè reale di dimensione $2WT_0$ (appunti: ogni valore complesso porta 2 gradi di libertà reali).
 - Il massimo numero di dimensioni dello spazio dei segnali complessi (**gradi di libertà**) è il prodotto tempo-banda $D=WT_0$; in pratica il numero effettivo è minore, per vincoli implementativi.
 - Appunti (p. 18–19): l'obiettivo è rappresentare una forma d'onda con un numero finito di valori senza perdere informazione. Usare tutti i $D$ campioni è ridondante se si usano solo $M$ forme d'onda: $D$ sono i gradi di libertà offerti dal canale, $n\le M\le D$ quelli usati davvero, perché le $M$ forme d'onda stanno in un sottospazio di dimensione $n$ (alcune possono essere combinazioni lineari delle altre). Con una base ortonormale di quel sottospazio ogni $s_i(t)$ diventa un vettore di $n$ componenti: si lavora nello spazio di dimensione minima. Riquadro riassuntivo negli appunti: Nyquist e $D$ servono a giustificare che il problema continuo si può ridurre a un numero finito di valori (dimostrano che l'approssimazione è fattibile); lo sviluppo su base ortonormale con $n$ componenti è la rappresentazione compatta usata in pratica dal ricevitore per calcolare le distanze euclidee e decidere sui simboli trasmessi.
 
-#### Slide 10 e appunti — Descrizione nello spazio dei segnali · [[Modulazione.pdf#page=20|p. 20]]–[[Modulazione.pdf#page=22|22]]
+#### Slide 10 e appunti — Descrizione nello spazio dei segnali · [[07 - Modulazione.pdf#page=20|p. 20]]–[[07 - Modulazione.pdf#page=22|p. 22]]
 - L'insieme $\mathcal S$ sta in uno spazio di dimensione finita: si lavora con i vettori $\mathbf s_i$. Sia $n\le M$ la dimensione dello spazio generato. Ogni segnale si rappresenta con $\mathbf s_i=[s_i(1),\dots,s_i(n)]^T$ rispetto a una **base ortonormale** $\psi_1(t),\dots,\psi_n(t)$:
 
 $$\langle\psi_k(t),\psi_\ell(t)\rangle=\delta_{k\ell},\qquad s_i(t)=\sum_{\ell=1}^{n}s_i(\ell)\,\psi_\ell(t),\qquad s_i(\ell)=\langle s_i(t),\psi_\ell(t)\rangle=\int_{\mathcal T}s_i(t)\,\psi_\ell^\ast(t)\,dt$$
@@ -1886,7 +1887,7 @@ $$\langle\psi_k(t),\psi_\ell(t)\rangle=\delta_{k\ell},\qquad s_i(t)=\sum_{\ell=1
 
 ### Modulazione lineare
 
-#### Slide 11 e appunti — Modulazione lineare · [[Modulazione.pdf#page=23|p. 23]]–[[Modulazione.pdf#page=25|25]]
+#### Slide 11 e appunti — Modulazione lineare · [[07 - Modulazione.pdf#page=23|p. 23]]–[[07 - Modulazione.pdf#page=25|p. 25]]
 - Ci si concentra sul caso più generale dei sistemi passa-banda: l'informazione è codificata in una forma d'onda complessa in banda base (l'inviluppo). I sistemi reali in banda base sono un caso particolare (appunti: prima si era trattato il caso particolare con componente in quadratura nulla).
 - Segnale modulato linearmente in banda base complessa:
 
@@ -1895,11 +1896,11 @@ $$s(t)=\sum_{k=-\infty}^{+\infty}\xi_k\,g_{TX}(t-kT)$$
   con $T$ periodo di simbolo, $\{\xi_k\}$ simboli trasmessi a rate $1/T$ con valori in un alfabeto fisso (**costellazione**), $g_{TX}(t)$ forma d'onda deterministica in banda base.
 - Appunti: i simboli si modellano come una sequenza di v.a. i.i.d.; la costellazione è fissata quando si fissa $h$. Lo spazio dei segnali complessi ha dimensione 2 (parte reale in fase, parte immaginaria in quadratura); con simboli reali il canale può essere un passa-basso o un passa-banda con filtro simmetrico rispetto a $f_c$, e la dimensione è 1.
 
-#### Slide 12 e appunti — Codici di linea in banda base · [[Modulazione.pdf#page=26|p. 26]], [[Modulazione.pdf#page=27|27]]
+#### Slide 12 e appunti — Codici di linea in banda base · [[07 - Modulazione.pdf#page=26|p. 26]]–[[07 - Modulazione.pdf#page=27|p. 27]]
 - Se il canale fisico è in banda base, $s(t)$ è trasmesso direttamente e deve essere **reale**. I metodi per mappare bit in forme d'onda analogiche reali sono i **codici di linea**.
 - Sorgente che emette bit $b_k\in\{0,1\}$ a rate $R_b=1/T_b$ con $p=P(b_k=1)$, $q=P(b_k=0)$, $p+q=1$ (processo di Bernoulli), bit statisticamente indipendenti e identicamente distribuiti.
 
-#### Slide 13–14 — NRZ e RZ · [[Modulazione.pdf#page=28|p. 28]], [[Modulazione.pdf#page=29|29]]
+#### Slide 13–14 — NRZ e RZ · [[07 - Modulazione.pdf#page=28|p. 28]]–[[07 - Modulazione.pdf#page=29|p. 29]]
 - **NRZ**: $\xi_k=(-1)^{b_k}\in\{-1,1\}$ ($R_b=R_s=1/T$), $g_{TX}(t)=A\,\text{rect}\big(\frac{t-0.5T}{T}\big)$:
 
 $$s(t)=A\sum_{k}\xi_k\,\text{rect}\Big(\frac{t-0.5T-kT}{T}\Big)$$
@@ -1909,14 +1910,14 @@ $$s(t)=A\sum_{k}\xi_k\,\text{rect}\Big(\frac{t-0.5T-kT}{T}\Big)$$
 
 ### Modulazione lineare passa-banda
 
-#### Slide 15 — I/Q e conversione · [[Modulazione.pdf#page=30|p. 30]]
+#### Slide 15 — I/Q e conversione · [[07 - Modulazione.pdf#page=30|p. 30]]
 - In passa-banda i simboli possono essere complessi: si rappresentano su un piano (**modulazione bidimensionale**). Con $g_{TX}(t)$ reale (appunti: forma d'onda deterministica in banda base):
 
 $$s_c(t)=\sum_k\text{Re}(\xi_k)\,g_{TX}(t-kT)\quad(1)\qquad s_s(t)=\sum_k\text{Im}(\xi_k)\,g_{TX}(t-kT)\quad(2)$$
 
 - L'inviluppo $s(t)=s_c(t)+js_s(t)$ si porta in banda passante con l'upconverter ($\sqrt2\cos2\pi f_ct$, $-\sqrt2\sin2\pi f_ct$, somma) prima di trasmetterlo sul canale fisico; il downconverter (moltiplicatori e passa-basso) restituisce $s_c(t)$, che contiene la parte reale dei simboli, e $s_s(t)$, che ne contiene la parte immaginaria.
 
-#### Slide 16 e appunti — PSK · [[Modulazione.pdf#page=31|p. 31]], [[Modulazione.pdf#page=32|32]]
+#### Slide 16 e appunti — PSK · [[07 - Modulazione.pdf#page=31|p. 31]]–[[07 - Modulazione.pdf#page=32|p. 32]]
 - **Phase shift keying**: si sceglie $\arg(\xi_k)$ in una costellazione a modulo costante, $\xi_k=e^{j\Phi_k}$, con $\Phi_k\in\big\{\frac{2\pi}{M}(i-1)+\Phi\big\}_{i=1}^M$ ($\Phi$ fase costante arbitraria, $R_b=\log_2M/T$). Appunti: l'informazione è contenuta nella fase; $\Phi_k$ è un processo aleatorio discreto a tempo discreto; modulazione a modulo costante, ogni simbolo ha modulo unitario.
 - Costellazioni per $M=4$ (QPSK) e $M=8$. Componenti:
 
@@ -1925,7 +1926,7 @@ $$s_c(t)=A\sum_k\cos(\Phi_k)\,g_{TX}(t-kT)\quad(3)\qquad s_s(t)=A\sum_k\sin(\Phi
   con $A$ fattore di ampiezza (appunti: permette di gestire la potenza del segnale).
 - Appunti (p. 32): **mapping di Gray**: a simboli a distanza minima si assegnano sequenze di bit che differiscono per un solo bit (QPSK: 00, 01, 11, 10 in giro sul cerchio). Così l'errore più probabile del ricevitore (scambiare un simbolo con un vicino) costa un solo bit. Il problema della PSK: il modulo è costante, quindi aumentando $M$ la costellazione si affolla e la distanza tra simboli diminuisce; per allontanarli bisogna aumentare la potenza.
 
-#### Slide 17–18 — QAM e PAM · [[Modulazione.pdf#page=33|p. 33]], [[Modulazione.pdf#page=34|34]]
+#### Slide 17–18 — QAM e PAM · [[07 - Modulazione.pdf#page=33|p. 33]]–[[07 - Modulazione.pdf#page=34|p. 34]]
 - **QAM**: variano sia $|\xi_k|$ sia $\arg(\xi_k)$; di solito la costellazione è una griglia di $M$ punti regolarmente spaziati (figura: QPSK, 8-PSK e 16-QAM). Appunti: i punti si dispongono su un piano; in tutte queste costellazioni la successione dei simboli ha media nulla, se ogni simbolo è equiprobabile.
 - **PAM**: se $\xi_k$ è reale la QAM diventa modulazione d'ampiezza, con livelli equispaziati
 
@@ -1933,7 +1934,7 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 
   Figura per $d=2$: $M=4$ con livelli $-3,-1,1,3$ (Gray 00, 10, 11, 01) e $M=8$ con livelli da $-7$ a $7$ (000, 001, 101, 100, 110, 111, 011, 010). La PAM è **unidimensionale** (appunti: si suppone un canale in banda base).
 
-#### Slide 19 — Scelte di progetto · [[Modulazione.pdf#page=35|p. 35]]
+#### Slide 19 — Scelte di progetto · [[07 - Modulazione.pdf#page=35|p. 35]]
 - Nei sistemi modulati linearmente si scelgono: la forma dell'impulso $g_{TX}(t)$, il symbol rate $R_s=1/T$, la costellazione, il mapping bit-simboli. Symbol rate e forma dell'impulso dipendono soprattutto dalla banda disponibile; il resto si vedrà nelle lezioni successive.
 - Appunti:
   - $g_{TX}(t)$ determina lo spettro e la banda occupata dal segnale sul canale;
@@ -1944,7 +1945,7 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 
 ### Occupazione spettrale e modulazione ortogonale
 
-#### Slide 20–21 — Occupazione spettrale · [[Modulazione.pdf#page=36|p. 36]], [[Modulazione.pdf#page=37|37]]
+#### Slide 20–21 — Occupazione spettrale · [[07 - Modulazione.pdf#page=36|p. 36]]–[[07 - Modulazione.pdf#page=37|p. 37]]
 - Con $\xi_k$ i.i.d. a media nulla e valore quadratico medio $E[|\xi_k|^2]$ (appunti: $=\sigma_\xi^2$), la PSD di $s(t)=\sum_k\xi_kg_{TX}(t-kT)$ è
 
 $$S_{ss}(f)=\frac{E[|\xi_k|^2]}{T}\,|G_{TX}(f)|^2$$
@@ -1952,7 +1953,7 @@ $$S_{ss}(f)=\frac{E[|\xi_k|^2]}{T}\,|G_{TX}(f)|^2$$
   con $G_{TX}(f)$ trasformata dell'impulso (figura: PSD per impulso rettangolare in funzione di $fT$, lobo principale tra $-1$ e $1$). Appunti: in generale $E[\xi_k\xi_{k-m}^\ast]=\sigma_\xi^2\delta(m)+|\mu_\xi|^2$, che con media nulla dà la formula.
 - Con simboli i.i.d. la forma della PSD è determinata solo dallo spettro dell'impulso. Per un processo la banda si definisce sulla PSD; si usa la banda **bilatera** dell'inviluppo complesso, che coincide con la banda monolatera fisica del segnale passa-banda.
 
-#### Slide 22–23 — Modulazione ortogonale · [[Modulazione.pdf#page=38|p. 38]], [[Modulazione.pdf#page=39|39]]
+#### Slide 22–23 — Modulazione ortogonale · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 - Nella modulazione ortogonale lo spazio dei segnali ha dimensione $n=M$ ($R_b=\log_2M/T$). Esempio classico: **FSK**, modulazione **non lineare** (appunti: l'informazione si trova nella frequenza; lo schema va bene solo in banda base):
 
 $$s_i(t)=e^{j2\pi f_it}g_{TX}(t),\qquad i=1,\dots,M$$
@@ -1974,17 +1975,17 @@ $$s(t)=A\sum_{k}e^{j2\pi\frac{b_k}{2T}(t-kT)}\,g_{TX}(t-kT)$$
 
 ## Lezione 9 — Elementi di teoria della rivelazione
 
-*Fonte: Detection.pdf (copia GoodNotes in `raw/goodnotes/`, 18 pagine): le 10 pagine di dispense della docente «Elementi di teoria della rivelazione» sono p. 1 e p. 10–18; le p. 2–9 sono appunti a lezione che ne svolgono i passaggi. Le equazioni (I.1)–(IV.2) sono quelle delle dispense.*
+### Dispensa e appunti · [[08 - Detection.pdf#page=1|p. 1]]
 
 ### Modulazione on-off e problema della rivelazione
 
-#### Dispense p. 1 e appunti — Modello · [[Detection.pdf#page=1|p. 1]], [[Detection.pdf#page=2|2]]
+#### Dispense p. 1 e appunti — Modello · [[08 - Detection.pdf#page=1|p. 1]], [[08 - Detection.pdf#page=2|2]]
 - Sorgente di bit $\{b_k\}$ a rate $R_b=1/T_b$; il mapper associa $0\to m_0$, $1\to m_1$ ($h=1$, quindi $R_s=R_b$). Il simbolo $\xi_k$ è una v.a. (i.i.d.) con valori in $\mathcal M=\{m_0,m_1\}$, $M=2$, $p=P(m_1)$, $q=P(m_0)$, $p+q=1$.
 - Il generatore associa segnali a energia finita: $m_0\to s_0(t)=0$ e $m_1\to s_1(t)=s(t)$ per $t\in(kT_b,(k+1)T_b)$ (**modulazione on-off**, senza memoria).
 - Segnalazione in AWGN: $r(t)=s(t;\xi_k)+n(t)$ (I.1), con $n(t)$ rumore termico gaussiano, WSS, a media nulla, indipendente dal segnale, $R_{nn}(\tau)=\frac{N_0}{2}\delta(\tau)$, $S_{nn}(f)=\frac{N_0}{2}$. Un segnale a media nulla con acf impulsiva si dice **bianco**.
 - Il rumore bianco ha potenza infinita, ma il modello è comodo ricordando che ogni ricevitore filtra a banda limitata. Per un ricevitore ideale $N_0=kT_0$, con $T_0=290$ K e $k=1.38\cdot10^{-23}$ J/K (costante di Boltzmann).
 
-#### Dispense p. 2 e appunti — Ipotesi e base ortonormale · [[Detection.pdf#page=10|p. 10]], [[Detection.pdf#page=2|p. 2]], [[Detection.pdf#page=3|3]]
+#### Dispense p. 2 e appunti — Ipotesi e base ortonormale · [[08 - Detection.pdf#page=10|p. 10]], [[08 - Detection.pdf#page=2|p. 2]], [[08 - Detection.pdf#page=3|3]]
 - Si deve decidere quale tra $s_0(t)$ e $s_1(t)$ è stato trasmesso osservando $r(t)$ in $(0,T_b)$: **rivelazione simbolo a simbolo**. Ipotesi $H_0=\{$trasmesso «0»$\}$, $H_1=\{$trasmesso «1»$\}$:
 
 $$H_0:\ r(t)=n(t)\qquad H_1:\ r(t)=s(t)+n(t),\qquad t\in(0,T_b)\tag{I.2}$$
@@ -1992,7 +1993,7 @@ $$H_0:\ r(t)=n(t)\qquad H_1:\ r(t)=s(t)+n(t),\qquad t\in(0,T_b)\tag{I.2}$$
   Sotto $H_0$ $r(t)$ è gaussiano a media nulla con acf $\frac{N_0}{2}\delta(\tau)$; sotto $H_1$ gaussiano a media $s(t)$ con autocovarianza $\frac{N_0}{2}\delta(\tau)$.
 - Si proietta $r(t)$ su una base ortonormale completa $\{\psi_i(t)\}_{i=1}^{+\infty}$ in $(0,T_b)$, $\langle\psi_i,\psi_j\rangle=\delta_{ij}$, con prima funzione $\psi_1(t)=s(t)/\lVert s(t)\rVert$, $\lVert s\rVert^2=E_s$. Il segnale diventa $(\sqrt{E_s},0,0,\dots)$, il rumore $(n_1,n_2,\dots)$ con $n_i=\langle n(t),\psi_i(t)\rangle$. Appunti: il rumore non si rappresenta in dimensione finita (ha banda infinita, la sua energia è distribuita su tutto lo spettro); $r_1=\langle s+n,\psi_1\rangle=\sqrt{E_s}+n_1$, cioè l'ampiezza energetica del segnale lungo la prima dimensione. (Rimando delle dispense: Benedetto-Biglieri per una trattazione rigorosa dell'espansione dei processi.)
 
-#### Dispense p. 3 e appunti — Proiezioni del rumore e test di ipotesi · [[Detection.pdf#page=11|p. 11]], [[Detection.pdf#page=3|p. 3]]
+#### Dispense p. 3 e appunti — Proiezioni del rumore e test di ipotesi · [[08 - Detection.pdf#page=11|p. 11]], [[08 - Detection.pdf#page=3|p. 3]]
 - Le proiezioni $n_i$ sono v.a. congiuntamente gaussiane, a media nulla e incorrelate:
 
 $$E[n_i]=\int_0^{T_b}E[n(t)]\psi_i(t)\,dt=0,\qquad E[n_in_j]=\iint\frac{N_0}{2}\delta(t-u)\psi_i(t)\psi_j(u)\,dt\,du=\frac{N_0}{2}\delta_{ij}$$
@@ -2003,7 +2004,7 @@ $$E[n_i]=\int_0^{T_b}E[n(t)]\psi_i(t)\,dt=0,\qquad E[n_in_j]=\iint\frac{N_0}{2}\
 
 ### Criterio MAP, irrilevanza, filtro adattato
 
-#### Dispense p. 4 e appunti — Criterio MAP e teorema di irrilevanza · [[Detection.pdf#page=12|p. 12]], [[Detection.pdf#page=4|p. 4]], [[Detection.pdf#page=5|5]]
+#### Dispense p. 4 e appunti — Criterio MAP e teorema di irrilevanza · [[08 - Detection.pdf#page=12|p. 12]], [[08 - Detection.pdf#page=4|p. 4]], [[08 - Detection.pdf#page=5|5]]
 - Probabilità d'errore:
 
 $$P(e)=p\int_{Z_0}f_{\mathbf r_N|H_1}d\mathbf r_N+q\int_{Z_1}f_{\mathbf r_N|H_0}d\mathbf r_N=p-\int_{Z_1}\big[p\,f_{\mathbf r_N|H_1}-q\,f_{\mathbf r_N|H_0}\big]d\mathbf r_N\tag{I.3}$$
@@ -2017,7 +2018,7 @@ $$\frac{f_{\mathbf r_N|H_1}(\mathbf r_N)}{f_{\mathbf r_N|H_0}(\mathbf r_N)}\ \un
 
 $$\Lambda(r)=\exp\Big\{-\frac{1}{N_0}\big(E_s-2r\sqrt{E_s}\big)\Big\}\tag{I.8}$$
 
-#### Dispense p. 5 e appunti — Log-verosimiglianza, ML, filtro adattato · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=5|p. 5]]
+#### Dispense p. 5 e appunti — Log-verosimiglianza, ML, filtro adattato · [[08 - Detection.pdf#page=13|p. 13]], [[08 - Detection.pdf#page=5|p. 5]]
 - Log-verosimiglianza:
 
 $$\lambda(r)\triangleq\ln\Lambda(r)=\frac{2}{N_0}\sqrt{E_s}\,r-\frac{E_s}{N_0}=\frac{2}{N_0}\int_0^{T_b}r(t)s(t)\,dt-\frac{1}{N_0}\int_0^{T_b}s^2(t)\,dt\tag{I.9}$$
@@ -2032,7 +2033,7 @@ $$r=\int_0^{T_b}r(t)\psi_1(t)\,dt=\frac{1}{\sqrt{E_s}}\int_0^{T_b}r(t)s(t)\,dt=\
 
 ### Modulazione M-aria
 
-#### Dispense p. 5–6 e appunti — Generalizzazione · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=14|14]], [[Detection.pdf#page=6|p. 6]], [[Detection.pdf#page=7|7]]
+#### Dispense p. 5–6 e appunti — Generalizzazione · [[08 - Detection.pdf#page=13|p. 13]], [[08 - Detection.pdf#page=14|14]], [[08 - Detection.pdf#page=6|p. 6]], [[08 - Detection.pdf#page=7|7]]
 - $M=2^h$ messaggi $m_k$, forme d'onda $s_k(t)$ su $[0,T]$, $T=hT_b$, probabilità $p_k$. Ipotesi $H_k=\{$trasmesso $m_k\}$. La base $\{\psi_i\}$ ha le prime $L\le M$ funzioni che sono una base dello spazio dei segnali, costruita con la procedura di **Gram-Schmidt** (appunti: $\psi_1=s_1/\lVert s_1\rVert$, poi si sottraggono le proiezioni sulle funzioni già trovate e si normalizza; fuori dallo spazio dei segnali restano solo componenti di rumore).
 
 $$H_k:\ \mathbf r_N=\mathbf s^{(k)}_N+\mathbf n_N\tag{II.1}$$
@@ -2044,7 +2045,7 @@ $$r_i=\begin{cases}s^{(k)}_i+n_i&i=1,\dots,L\\ n_i&i=L+1,\dots,N\end{cases}\tag{
 
 $$\Lambda_k(\mathbf r)=\exp\Big\{\frac{2}{N_0}\mathbf r^T\mathbf s^{(k)}-\frac{1}{N_0}(\mathbf s^{(k)})^T\mathbf s^{(k)}\Big\}\tag{II.9}$$
 
-#### Dispense p. 7 e appunti — Correlatore e filtro adattato · [[Detection.pdf#page=15|p. 15]], [[Detection.pdf#page=7|p. 7]], [[Detection.pdf#page=8|8]]
+#### Dispense p. 7 e appunti — Correlatore e filtro adattato · [[08 - Detection.pdf#page=15|p. 15]], [[08 - Detection.pdf#page=7|p. 7]], [[08 - Detection.pdf#page=8|8]]
 - Log-verosimiglianza (il fattore $2/N_0$ si toglie: è una costante comune):
 
 $$\lambda_k(\mathbf r)=\mathbf r^T\mathbf s^{(k)}-\frac12(\mathbf s^{(k)})^T\mathbf s^{(k)}\tag{II.10}$$
@@ -2055,7 +2056,7 @@ $$\lambda_k(\mathbf r)=\int_0^Tr(t)s_k(t)\,dt-\frac12\int_0^Ts_k^2(t)\,dt=\langl
 
 ### Segnali passa-banda e interpretazione geometrica
 
-#### Dispense p. 8 e appunti — Estensione ai segnali passa-banda · [[Detection.pdf#page=16|p. 16]], [[Detection.pdf#page=8|p. 8]]
+#### Dispense p. 8 e appunti — Estensione ai segnali passa-banda · [[08 - Detection.pdf#page=16|p. 16]], [[08 - Detection.pdf#page=8|p. 8]]
 - Segnali reali passa-banda $s_{p,k}(t)$, ricevuto $r_p(t)$, rumore $n_p(t)$ con PSD $N_0/2$. Dopo la downconversion, con inviluppi $\tilde s_k(t)$ e $\tilde r(t)$:
 
 $$H_k:\ r_p(t)=s_{p,k}(t)+n_p(t)\quad\longrightarrow\quad H_k:\ \tilde r(t)=\tilde s_k(t)+\tilde n(t)$$
@@ -2067,7 +2068,7 @@ $$\langle r_p(t),s_{p,k}(t)\rangle-\frac12E_{s,k}=\text{Re}(\langle\tilde r(t),\
 
   usando che l'energia dell'inviluppo è uguale a quella del segnale passa-banda (lezione su Rice).
 
-#### Dispense p. 8–10 e appunti — Demodulatore a minima distanza e regioni di Voronoi · [[Detection.pdf#page=16|p. 16]]–[[Detection.pdf#page=18|18]], [[Detection.pdf#page=9|p. 9]]
+#### Dispense p. 8–10 e appunti — Demodulatore a minima distanza e regioni di Voronoi · [[08 - Detection.pdf#page=16|p. 16]]–[[08 - Detection.pdf#page=18|18]], [[08 - Detection.pdf#page=9|p. 9]]
 - Le proiezioni $\mathbf r$, $\mathbf s^{(k)}$, $\mathbf n$ sulle $L$ funzioni di base sono punti di uno spazio euclideo $L$-dimensionale. Completando il quadrato:
 
 $$\lambda_k(\mathbf r)=-\frac12\int_0^T[r(t)-s_k(t)]^2dt+\frac12\int_0^Tr^2(t)\,dt$$
@@ -2082,9 +2083,9 @@ $$\lambda_k(\mathbf r)=-\frac12\int_0^T[r(t)-s_k(t)]^2dt+\frac12\int_0^Tr^2(t)\,
 
 ## Lezione 10 — Prestazioni delle modulazioni binarie e della QPSK
 
-*Fonte: Lezione 10-28.pdf (appunti a lezione del 28/10, 4 pagine, in `raw/goodnotes/`).*
+### Appunti del 28 ottobre · [[08 - Detection.pdf#page=19|p. 19]]
 
-### Segnalazione on-off · [[Lezione 10-28.pdf#page=1|p. 1]]
+### Segnalazione on-off · [[08 - Detection.pdf#page=19|p. 19]]
 - Con la base $\psi(t)=s(t)/\sqrt{E_s}$, $E_s=\int_0^Ts^2(t)\,dt$ (energia della forma d'onda), $s(t)=\sqrt{E_s}\,\psi(t)$ e $\lambda(r)=\frac{2\sqrt{E_s}}{N_0}r-\frac{E_s}{N_0}$, con $r=\langle r(t),\psi(t)\rangle$.
 - Ipotesi equiprobabili ($p=q=\frac12$), demodulatore ML: $\lambda(r)\gtrless0\iff r\ \underset{H_0}{\overset{H_1}{\gtrless}}\ \frac{\sqrt{E_s}}{2}$, una soglia puramente geometrica che non richiede $N_0$. Schema: correlatore con $\psi(t)$ (o filtro adattato $h(t)=\psi(T_b-t)$ campionato in $T_b$) e comparatore a soglia $\sqrt{E_s}/2$.
 - Lo spazio dei segnali coincide con quello degli osservabili (una dimensione): $Z_0$ a sinistra della soglia, $Z_1$ a destra; la partizione minimizza $P(e)$ e il demodulatore decide a minima distanza.
@@ -2096,7 +2097,7 @@ $$P(e)=\tfrac12\big[P(e|H_0)+P(e|H_1)\big],\qquad P(e|H_0)=P\Big(n>\frac{\sqrt{E
 - Schizzo: $P(e)$ in scala logaritmica decresce con $E_s/N_0$ in dB. In questo caso la BER (bit error rate) coincide con $P(e)$; la BER è un rate «raw» perché conta tutti i bit, non solo quelli d'informazione.
 - Per stimare una probabilità con il metodo Monte Carlo servono circa $n=100/p$ prove: per $p\approx10^{-4}$, $10^6$ prove.
 
-### Segnalazione antipodale e ortogonale · [[Lezione 10-28.pdf#page=2|p. 2]]
+### Segnalazione antipodale e ortogonale · [[08 - Detection.pdf#page=20|p. 20]]
 - **Antipodale** (due punti agli estremi opposti di un diametro): $s_1(t)=A\,\text{rect}\big(\frac{t-T_b/2}{T_b}\big)$, $s_2(t)=-s_1(t)$, simboli equiprobabili; segnali equienergetici, $E_s=A^2T_b$; base $\psi=s_1/\sqrt{E_s}$.
 - Per segnali equienergetici si toglie $\frac12E_s$ dalla log-verosimiglianza: $\lambda_k=\int_0^Tr(t)s_k(t)\,dt$. Con $s^{(1)}=\sqrt{E_s}$, $s^{(2)}=-\sqrt{E_s}$: $\lambda_1\gtrless\lambda_2\iff r\gtrless0$ (comparatore a soglia 0).
 - $P(e)=P(e|H_2)=P(-\sqrt{E_s}+n>0)=P(n>\sqrt{E_s})=\frac12\text{erfc}\big(\sqrt{E_s/N_0}\big)$.
@@ -2105,7 +2106,7 @@ $$P(e)=\tfrac12\big[P(e|H_0)+P(e|H_1)\big],\qquad P(e|H_0)=P\Big(n>\frac{\sqrt{E
 - **Ortogonale binaria**: $\mathbf s_1=(\sqrt{E_s},0)$, $\mathbf s_2=(0,\sqrt{E_s})$, $d=\sqrt{2E_s}$, regioni congruenti separate dalla bisettrice: $P(e)=\frac12\text{erfc}\big(\sqrt{E_s/(2N_0)}\big)$.
 - **Invarianza**: $P(e)$ non cambia per traslazioni e rotazioni della costellazione (stessa $d$). Cambia invece l'energia media $E_s=\sum_ip_i\lVert\mathbf s_i\rVert^2$ (con simboli equiprobabili $\frac1M\sum_i\lVert\mathbf s_i\rVert^2$), minima quando $\sum_i\mathbf s_i=0$ (baricentro nell'origine): una costellazione spostata non si sceglierebbe mai, perché richiede più energia. Vale anche per la FSK: due costellazioni con la stessa forma hanno la stessa $P(e)$ ma medie diverse.
 
-### Modulazione binaria generica · [[Lezione 10-28.pdf#page=3|p. 3]]
+### Modulazione binaria generica · [[08 - Detection.pdf#page=21|p. 21]]
 - Distanza tra due segnali e **coefficiente di correlazione**:
 
 $$d^2=E_{s_1}+E_{s_2}-2\int_0^{T_b}s_1(t)s_2(t)\,dt,\qquad\rho\triangleq\frac{\langle s_1,s_2\rangle}{\lVert s_1\rVert\lVert s_2\rVert}\ \Rightarrow\ d^2=E_{s_1}+E_{s_2}-2\rho\sqrt{E_{s_1}E_{s_2}}$$
@@ -2114,7 +2115,7 @@ $$P(e)=\frac12\text{erfc}\Big(\frac{d}{2\sqrt{N_0}}\Big)=\frac12\text{erfc}\Big(
 
 - Segnali equienergetici: $P(e)=\frac12\text{erfc}\big(\sqrt{E_s(1-\rho)/(2N_0)}\big)$. Antipodale $\rho=-1$: $\frac12\text{erfc}\sqrt{E_s/N_0}$ (sfrutta meglio l'energia: la $P(e)$ scende più rapidamente all'aumentare di $E_s$); ortogonale $\rho=0$: $\frac12\text{erfc}\sqrt{E_s/(2N_0)}$; on-off (non equienergetica, $E_{s_1}=0$, $E_{s_2}=E_s$): $\frac12\text{erfc}\big(\frac12\sqrt{E_s/N_0}\big)$.
 
-### QPSK · [[Lezione 10-28.pdf#page=3|p. 3]], [[Lezione 10-28.pdf#page=4|4]]
+### QPSK · [[08 - Detection.pdf#page=21|p. 21]]–[[08 - Detection.pdf#page=22|p. 22]]
 - M-PSK: $\xi=e^{j\phi}$, $\phi\in\{\frac{2\pi}{M}(i-1)+\phi_0\}$. QPSK, $M=4$: $\phi\in\{\frac\pi4,\frac34\pi,\frac54\pi,\frac74\pi\}$. La probabilità d'errore $P(e)$ è sul **simbolo**, non sul bit (come nella modulazione binaria). La $P(e)$ è **invariante per rotazioni della costellazione** (figura degli appunti: la stessa costellazione con i punti sugli assi e ruotata con i punti sulle diagonali): la fase $\phi_0$ si sceglie liberamente e si prende $\phi_0=\frac\pi4$.
 
 > 🧩 Perché la $P(e)$ non cambia: in AWGN dipende solo dalle distanze tra i punti, e una rotazione le lascia uguali, come le regioni di decisione; il rumore gaussiano bianco ha la stessa varianza $N_0/2$ in ogni direzione, quindi ruotato resta uguale. Anche l'energia media $E_s$ non cambia, perché i punti restano alla stessa distanza dall'origine. Con $\phi_0=\frac\pi4$ c'è un punto per quadrante e la decisione si fa sui soli segni di $z_1$ e $z_2$ (vedi sotto).
@@ -2163,9 +2164,9 @@ $$P(e)=\text{erfc}\Big(\sqrt{\frac{E_s}{2N_0}}\Big)-\frac14\text{erfc}^2\Big(\sq
 
 ## Lezione 11 — Union bound e approssimazione dei primi vicini
 
-*Fonte: Lezione 11-2.pdf (appunti a lezione del 2/11, 3 pagine in `raw/goodnotes/`; p. 1 è la copertina del quaderno).*
+### Appunti del 2 novembre · [[08 - Detection.pdf#page=23|p. 23]]
 
-### Union bound · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Union bound · [[08 - Detection.pdf#page=23|p. 23]]
 - Per schemi più complessi la $P(e)$ esatta è difficile: si ricorre ad approssimazioni e allo **union bound**.
 - Regola ML: si decide $H_k$ se $\lambda_k(\mathbf r)=\int_0^Tr(t)s_k(t)\,dt-\frac12E_{s,k}$ è massima (caso non equienergetico); in termini geometrici $\lambda_k=\mathbf r^T\mathbf s^{(k)}-\frac12E_k$ e si decide $H_k$ se $\mathbf r\in Z_k=\{\mathbf r:\lambda_k(\mathbf r)>\lambda_i(\mathbf r),\ \forall i\neq k\}$.
 - Probabilità d'errore sotto $H_k$, con eventi non mutuamente esclusivi e $P(A\cup B)\le P(A)+P(B)$:
@@ -2176,17 +2177,17 @@ $$P(e|H_k)=P\Big(\bigcup_{i\neq k}\{\lambda_i(\mathbf r)>\lambda_k(\mathbf r)\}\
 
 $$P(e)=\frac1M\sum_{k=1}^MP(e|H_k)\le\frac{1}{2M}\sum_{k=1}^M\sum_{i\neq k}\text{erfc}\Big(\frac{d_{ik}}{2\sqrt{N_0}}\Big)$$
 
-### Approssimazione dei primi vicini · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Approssimazione dei primi vicini · [[08 - Detection.pdf#page=23|p. 23]]
 - **Nearest neighbors approximation**: $P(e)\approx\frac{\bar N_{d_{min}}}{2}\text{erfc}\big(\frac{d_{min}}{2\sqrt{N_0}}\big)$, con $d_{min}$ distanza minima della costellazione e $\bar N_{d_{min}}=\frac1M\sum_iN_{d_{min}}(i)$ numero medio di vicini a distanza minima.
 
-### Esempio: 16-QAM · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Esempio: 16-QAM · [[08 - Detection.pdf#page=23|p. 23]]
 - Per il calcolo esatto: $P(e)=1-\frac1M\sum_kP(c|H_k)$, con tre tipi di regioni congruenti (interne, di bordo, d'angolo); per un punto interno $P(c|H_k)=\big[P(-\frac d2<n<\frac d2)\big]^2$. Si dovrebbe calcolare per i tre tipi e poi mediare.
 - Con i primi vicini: $d_{min}=d$, $\bar N_{d_{min}}=\frac{1}{16}(4\cdot4+8\cdot3+4\cdot2)=3$, quindi $P(e)\approx\frac32\text{erfc}\big(\frac{d}{2\sqrt{N_0}}\big)$.
 - In termini di energia per bit: $E_s=\frac{1}{16}\big(4\cdot\frac{d^2}{2}+8\cdot\frac{5d^2}{2}+4\cdot\frac{9d^2}{2}\big)=\frac52d^2=E_b\log_2M=4E_b$, quindi $d^2=\frac85E_b$ e
 
 $$P(e)\approx\frac32\,\text{erfc}\Big(\sqrt{\frac25\frac{E_b}{N_0}}\Big)$$
 
-### Esempio: modulazione ortogonale · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Esempio: modulazione ortogonale · [[08 - Detection.pdf#page=23|p. 23]]
 - Con $M=3$ segnali $\mathbf s_1=(\frac{d}{\sqrt2},0,0)$, $\mathbf s_2=(0,\frac{d}{\sqrt2},0)$, $\mathbf s_3=(0,0,\frac{d}{\sqrt2})$ tutte le distanze valgono $d$; lo union bound dà
 
 $$P(e)\le\frac{1}{2M}\sum_k\sum_{i\neq k}\text{erfc}\Big(\frac{d}{2\sqrt{N_0}}\Big)=\frac{M-1}{2}\text{erfc}\Big(\frac{d}{2\sqrt{N_0}}\Big)$$
@@ -2197,7 +2198,7 @@ $$P(e)\le\frac{M-1}{2}\text{erfc}\Big(\sqrt{\frac{E_b\log_2M}{2N_0}}\Big)$$
 
   Se $M$ aumenta con $E_b$ fisso, $P(e)$ diminuisce; se invece è fisso $E_s$, $P(e)$ aumenta con $M$.
 
-### Note finali · [[Lezione 11-2.pdf#page=3|p. 3]]
+### Note finali · [[08 - Detection.pdf#page=24|p. 24]]
 - Rimandi a figure da vedere: la $P(e)$ in funzione del contrasto di energia, e perché a basso SNR i vicini più lontani diventano rilevanti (a basso SNR l'approssimazione dei primi vicini è poco affidabile; ad alto SNR contano solo i punti a distanza minima).
 
 ---
@@ -2206,9 +2207,9 @@ $$P(e)\le\frac{M-1}{2}\text{erfc}\Big(\sqrt{\frac{E_b\log_2M}{2N_0}}\Big)$$
 
 ## Lezione 12 — Parametri globali delle modulazioni e capacità di canale
 
-*Fonte: Confronto_new.pdf («Global parameters for memoryless modulation and channel capacity», a.a. 2026-27), 33 slide, slide N = p. N, con note a mano della docente a p. 8, 19, 21, 23, 25, 30. Appunti presi a lezione nella copia annotata Confronto new.pdf (35 pagine: slide 1–4 = p. 1–4, pagina di appunti p. 5, slide 5–13 = p. 6–14, pagina di appunti p. 15, slide 14–33 = p. 16–35). Le equazioni (1)–(6) sono quelle delle slide di questa lezione.*
+### Confronto fra modulazioni · [[09 - Confronto new.pdf#page=1|p. 1]]
 
-### Obiettivi e introduzione · slide [[Confronto_new.pdf#page=2|p. 2]], [[Confronto_new.pdf#page=3|3]] · appunti [[Confronto new.pdf#page=3|p. 3]]
+### Obiettivi e introduzione · [[09 - Confronto new.pdf#page=2|p. 2]]–[[09 - Confronto new.pdf#page=3|p. 3]]
 - Obiettivi: introdurre **informazione mutua** e **capacità di canale** come limiti teorici fondamentali; definire i **parametri globali** con cui si confrontano gli schemi di modulazione (efficienza spettrale, efficienza in potenza, rapporto $E_b/N_0$); confrontare le modulazioni reali con il **limite di Shannon**; mostrare come questi concetti entrano nel **link budget** di un collegamento reale.
 - La domanda di velocità sempre maggiori rende importante sapere qual è la **massima velocità di trasmissione** ottenibile su un canale.
 - La **capacità di canale** (Shannon) è la massima velocità per cui si può ottenere una probabilità d'errore piccola a piacere. È definita **senza vincoli** di complessità o di ritardo. Per il canale AWGN ha un'espressione in forma chiusa particolarmente semplice.
@@ -2222,7 +2223,7 @@ $$P(e)\le\frac{M-1}{2}\text{erfc}\Big(\sqrt{\frac{E_b\log_2M}{2N_0}}\Big)$$
 
 ### Informazione mutua e capacità
 
-#### Slide 4 — Informazione mutua · slide [[Confronto_new.pdf#page=4|p. 4]] · appunti [[Confronto new.pdf#page=4|p. 4]]
+#### Slide 4 — Informazione mutua · [[09 - Confronto new.pdf#page=4|p. 4]]
 - Per un canale **senza memoria** con ingresso aleatorio $X$ e uscita $Y$:
 
 $$I(X;Y)=\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)\,p(y)}$$
@@ -2230,13 +2231,13 @@ $$I(X;Y)=\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)\,p(y)}$$
 - Misura quanta informazione l'osservazione di $Y$ fornisce su $X$. È **simmetrica**, $I(X;Y)=I(Y;X)$; se $X$ e $Y$ sono indipendenti, $I(X;Y)=0$. Si misura in **bit**.
 - Appunti a lezione: il canale è il **meccanismo che associa aleatoriamente $X$ a $Y$** (effetto del canale): è un modello di canale discreto senza memoria e $p(x,y)$ è la DF congiunta. Il logaritmo in base 2 fa misurare l'informazione mutua in **bit**; con il logaritmo naturale si misura in **nat**. La domanda guida: «osservando $Y$, quanta informazione ho su cosa ho trasmesso ($X$)?»; la risposta è l'informazione mutua. Con $X$ e $Y$ indipendenti, osservare l'uscita non dà alcuna informazione su cosa è stato trasmesso.
 
-#### Appunti — Dimostrazione di $I=H(Y)-H(Y\mid X)$ · appunti [[Confronto new.pdf#page=5|p. 5]]
+#### Appunti — Dimostrazione di $I=H(Y)-H(Y\mid X)$ · [[09 - Confronto new.pdf#page=5|p. 5]]
 - Pagina di appunti a lezione tra le slide 4 e 5: da $p(y\mid x)=\frac{p(x,y)}{p(x)}$ si ha $\frac{p(x,y)}{p(x)p(y)}=\frac{p(y\mid x)}{p(y)}$, quindi
 $$I(X;Y)=\sum_x\sum_y p(x,y)\log_2p(y\mid x)-\sum_x\sum_y p(x,y)\log_2p(y)$$
   Il primo termine è $-H(Y\mid X)$ (entropia condizionale); nel secondo $\sum_xp(x,y)=p(y)$ e resta $-\sum_yp(y)\log_2p(y)=H(Y)$, l'entropia di $Y$.
 - **Entropia**: $H(Y)=\sum_yp(y)\log_2\frac{1}{p(y)}$, media dell'**autoinformazione** $\log_2\frac{1}{p(y)}$, che cresce al diminuire della probabilità; è la misura dell'informazione associata alla variabile aleatoria (Shannon).
 
-#### Slide 5 — Informazione mutua ed entropia · slide [[Confronto_new.pdf#page=5|p. 5]] · appunti [[Confronto new.pdf#page=6|p. 6]]
+#### Slide 5 — Informazione mutua ed entropia · [[09 - Confronto new.pdf#page=6|p. 6]]
 - Usando $p(x,y)=p(y\mid x)\,p(x)$:
 
 $$I(X;Y)=H(Y)-H(Y\mid X)=H(X)-H(X\mid Y)$$
@@ -2245,7 +2246,7 @@ $$I(X;Y)=H(Y)-H(Y\mid X)=H(X)-H(X\mid Y)$$
 - **Interpretazione:** l'informazione mutua è la riduzione media di incertezza ottenuta osservando l'uscita del canale.
 - Appunti a lezione: l'entropia è una misura dell'**incertezza media**; se $X$ e $Y$ sono statisticamente indipendenti, osservare l'uscita del canale è inutile.
 
-#### Slide 6 — Capacità di canale · slide [[Confronto_new.pdf#page=6|p. 6]] · appunti [[Confronto new.pdf#page=7|p. 7]]
+#### Slide 6 — Capacità di canale · [[09 - Confronto new.pdf#page=7|p. 7]]
 
 $$C=\max_{p(x)}I(X;Y)$$
 
@@ -2253,7 +2254,7 @@ $$C=\max_{p(x)}I(X;Y)$$
 - **Interpretazione operativa:** la capacità è la massima velocità teoricamente ottenibile con probabilità d'errore piccola a piacere.
 - Appunti a lezione: la capacità è il massimo rate che il canale può sostenere con $P(e)$ arbitrariamente piccola; a seconda dello schema di modulazione e dell'energia a disposizione si sceglie il rate di trasmissione, agendo sul compromesso con l'energia.
 
-#### Slide 7 — Secondo teorema di Shannon · slide [[Confronto_new.pdf#page=7|p. 7]] · appunti [[Confronto new.pdf#page=8|p. 8]]
+#### Slide 7 — Secondo teorema di Shannon · [[09 - Confronto new.pdf#page=8|p. 8]]
 - Sia $R_b$ il bit rate all'ingresso del canale.
   - Se $R_b<C$, **esistono** tecniche di trasmissione che rendono la probabilità d'errore piccola a piacere.
   - Se $R_b>C$, **non** è possibile ottenere una probabilità d'errore piccola a piacere.
@@ -2262,7 +2263,7 @@ $$C=\max_{p(x)}I(X;Y)$$
 
 ### Capacità del canale AWGN
 
-#### Slide 8 — Capacità del canale AWGN · slide [[Confronto_new.pdf#page=8|p. 8]] · appunti [[Confronto new.pdf#page=9|p. 9]]
+#### Slide 8 — Capacità del canale AWGN · [[09 - Confronto new.pdf#page=9|p. 9]]
 - Canale AWGN: $y[i]=x[i]+n[i]$, con $n[i]$ processo gaussiano bianco. Con banda disponibile $W$, potenza media trasmessa $P$ e densità spettrale di rumore $N_0$, il rapporto segnale-rumore è
 
 $$\gamma=\frac{P}{N_0W}$$
@@ -2274,7 +2275,7 @@ $$C=W\log_2(1+\gamma)\qquad[\text{bit/s}]$$
 - Nota a mano (in rosso): **«questo risultato non va dimostrato»**.
 - Appunti a lezione: «abbiamo fatto la demodulazione, manca la decisione»: $y[i]$ è l'uscita del demodulatore nell'$i$-esimo intervallo di tempo ($i\in\mathbb Z$) e $n[i]$ è il rumore AWGN.
 
-#### Slide 9 — Interpretazione della capacità AWGN · slide [[Confronto_new.pdf#page=9|p. 9]] · appunti [[Confronto new.pdf#page=10|p. 10]]
+#### Slide 9 — Interpretazione della capacità AWGN · [[09 - Confronto new.pdf#page=10|p. 10]]
 - La capacità cresce **linearmente** con la banda $W$ e **logaritmicamente** con l'SNR $\gamma$.
 - Capacità per unità di banda: $\dfrac CW=\log_2(1+\gamma)$ [bit/s/Hz].
 - Per aumenti significativi di capacità è spesso più efficace aumentare la banda che aumentare soltanto la potenza.
@@ -2282,13 +2283,13 @@ $$C=W\log_2(1+\gamma)\qquad[\text{bit/s}]$$
 
 ### Banda dei segnali digitali
 
-#### Slide 10 — Banda dei segnali digitali · slide [[Confronto_new.pdf#page=10|p. 10]] · appunti [[Confronto new.pdf#page=11|p. 11]]
+#### Slide 10 — Banda dei segnali digitali · [[09 - Confronto new.pdf#page=11|p. 11]]
 - Ogni schema di modulazione usa le risorse disponibili (**potenza, banda, complessità**) per ottenere una probabilità d'errore prefissata.
 - Con spettro a supporto finito la banda sarebbe la larghezza del supporto; ma per modulazioni con forme d'onda di **durata finita** la PSD si estende da $-\infty$ a $+\infty$.
 - Esistono varie definizioni di banda (es. *null-to-null*, banda che contiene una frazione prefissata della potenza). Poiché il confronto prescinde dai segnali effettivi e guarda alle caratteristiche **geometriche delle costellazioni**, conviene una definizione «astratta» di banda.
 - Appunti a lezione: tra le risorse c'è la complessità computazionale; il problema non è tanto l'elaborazione in sé quanto il **ritardo** dovuto a tutti i dati da elaborare.
 
-#### Slide 11 — Banda di Shannon · slide [[Confronto_new.pdf#page=11|p. 11]] · appunti [[Confronto new.pdf#page=12|p. 12]]
+#### Slide 11 — Banda di Shannon · [[09 - Confronto new.pdf#page=12|p. 12]]
 - La dimensionalità di un insieme di segnali di durata $T$ e banda monolatera $W$ è $N=2WT$ (prodotto tempo-banda). Si definisce la **banda di Shannon**
 
 $$W=\frac{N}{2T}$$
@@ -2300,7 +2301,7 @@ $$W=\frac{N}{2T}$$
 
 ### Potenza, energia per bit ed efficienze
 
-#### Slide 12 — Potenza media ed energia per bit · slide [[Confronto_new.pdf#page=12|p. 12]] · appunti [[Confronto new.pdf#page=13|p. 13]]
+#### Slide 12 — Potenza media ed energia per bit · [[09 - Confronto new.pdf#page=13|p. 13]]
 - Potenza media spesa dal modulatore:
 
 $$P=\frac ET\tag{1}$$
@@ -2317,7 +2318,7 @@ $$P=\frac{E_b\log_2M}{T}=E_b\,R_b\tag{3}$$
   con $R_b$ bit rate.
 - Appunti a lezione: $E$ è l'energia media della costellazione, $E_b$ l'energia media per bit.
 
-#### Slide 13–14 — SNR ed efficienza spettrale · slide [[Confronto_new.pdf#page=13|p. 13]], [[Confronto_new.pdf#page=14|14]] · appunti [[Confronto new.pdf#page=14|p. 14]], [[Confronto new.pdf#page=16|16]]
+#### Slide 13–14 — SNR ed efficienza spettrale · [[09 - Confronto new.pdf#page=14|p. 14]]–[[09 - Confronto new.pdf#page=16|p. 16]]
 - L'SNR è il rapporto tra potenza media del segnale e potenza media del rumore:
 
 $$\text{SNR}\triangleq\frac{P}{N_0W}=\frac{E_b}{N_0}\,\frac{R_b}{W}$$
@@ -2332,11 +2333,11 @@ $$\eta_B=\frac{2\log_2M}{N}$$
 - Esempio: $R_b=9.6$ kbit/s e $W=4.8$ kHz danno $\eta_B=2$ bit/s/Hz.
 - Appunti a lezione: nell'SNR, $E_b/N_0$ è il contributo dell'**energia** e $R_b/W$ quello dell'**efficienza spettrale** (o in banda).
 
-#### Appunti — Rumore in banda e rumore bianco · appunti [[Confronto new.pdf#page=15|p. 15]]
+#### Appunti — Rumore in banda e rumore bianco · [[09 - Confronto new.pdf#page=15|p. 15]]
 - Pagina di appunti a lezione dopo la slide 13: la PSD del rumore $S_n(f)$ disegnata come due rettangoli di altezza $N_0/2$ attorno a $\pm f_c$ (rumore in banda), e il rumore bianco con PSD piatta $N_0/2$ su tutte le frequenze, «utilizzato per facilitarci nei calcoli», che ha funzione di autocorrelazione impulsiva.
 - Domanda annotata: è il canale che fa da filtro, oppure bisogna aggiungerne uno al ricevitore? (La slide 13 risponde: $W$ è la banda del **filtro di ricezione**, che limita il rumore lasciando indistorto il segnale.)
 
-#### Slide 15–16 — Efficienza in potenza · slide [[Confronto_new.pdf#page=15|p. 15]], [[Confronto_new.pdf#page=16|16]] · appunti [[Confronto new.pdf#page=18|p. 18]]
+#### Slide 15–16 — Efficienza in potenza · [[09 - Confronto new.pdf#page=17|p. 17]]–[[09 - Confronto new.pdf#page=18|p. 18]]
 
 $$\eta_P\triangleq\frac{d_{min}^2}{4E_b}\tag{4}$$
 
@@ -2347,7 +2348,7 @@ $$\eta_P\triangleq\frac{d_{min}^2}{4E_b}\tag{4}$$
   - **Ortogonale binaria**: $\mathbf s_1=(A,0)$, $\mathbf s_2=(0,A)$; $d_{min}=\sqrt2A$, $E=E_b=A^2\Rightarrow\eta_P=\frac12$.
 - Appunti a lezione: l'antipodale **utilizza meglio l'energia a disposizione**.
 
-#### Slide 17 — Probabilità d'errore e ruolo di $\eta_P$ · slide [[Confronto_new.pdf#page=17|p. 17]] · appunti [[Confronto new.pdf#page=19|p. 19]]
+#### Slide 17 — Probabilità d'errore e ruolo di $\eta_P$ · [[09 - Confronto new.pdf#page=19|p. 19]]
 - Per SNR moderatamente grandi la probabilità d'errore di simbolo è approssimata da (vedi dispense)
 
 $$P(e)\approx\frac{\bar N_{d_{min}}}{2}\,\text{erfc}\Big(\frac{d_{min}}{2\sqrt{N_0}}\Big)\tag{5}$$
@@ -2361,11 +2362,11 @@ $$P(e)\approx\frac{\bar N_{d_{min}}}{2}\,\text{erfc}\Big(\sqrt{\eta_P\frac{E_b}{
 
 ### Confronto tra modulazioni
 
-#### Slide 18 — Parametri globali · [[Confronto_new.pdf#page=18|p. 18]]
+#### Slide 18 — Parametri globali · [[09 - Confronto new.pdf#page=20|p. 20]]
 - Una modulazione si valuta in termini di probabilità d'errore $P(e)$, rapporto $E_b/N_0$ ed efficienza spettrale $\eta_B$. Per basse probabilità d'errore conviene ragionare su $\eta_P$ e $\eta_B$.
 - **Compromesso fondamentale:** in generale non si possono massimizzare insieme l'efficienza energetica e quella spettrale.
 
-#### Slide 19 — Compromesso energia-banda · slide [[Confronto_new.pdf#page=19|p. 19]] · appunti [[Confronto new.pdf#page=21|p. 21]]
+#### Slide 19 — Compromesso energia-banda · [[09 - Confronto new.pdf#page=21|p. 21]]
 
 | Modulazione | $N$ | $\eta_B$ | $\eta_P$ |
 |---|---|---|---|
@@ -2385,14 +2386,14 @@ $$P(e)\approx\frac{\bar N_{d_{min}}}{2}\,\text{erfc}\Big(\sqrt{\eta_P\frac{E_b}{
 
 ### Il limite di Shannon
 
-#### Slide 20 — Dai parametri globali al limite di Shannon · slide [[Confronto_new.pdf#page=20|p. 20]] · appunti [[Confronto new.pdf#page=22|p. 22]]
+#### Slide 20 — Dai parametri globali al limite di Shannon · [[09 - Confronto new.pdf#page=22|p. 22]]
 - Per il canale AWGN: $\eta_B=R_b/W$, $\gamma=P/(N_0W)$, $\gamma=\frac{E_b}{N_0}\eta_B$.
 - Dalla capacità $C=W\log_2(1+\gamma)$ e dalla condizione necessaria $R_b\le C$ segue $\eta_B\le\log_2(1+\gamma)$. Sostituendo $\gamma=\eta_BE_b/N_0$:
 
 $$\eta_B\le\log_2\Big(1+\eta_B\frac{E_b}{N_0}\Big)\qquad\Longleftrightarrow\qquad\frac{E_b}{N_0}\ge\frac{2^{\eta_B}-1}{\eta_B}$$
 - Appunti a lezione: la frontiera è un altro modo di scrivere la condizione del secondo teorema di Shannon.
 
-#### Slide 21 — Frontiera di Shannon · slide [[Confronto_new.pdf#page=21|p. 21]] · appunti [[Confronto new.pdf#page=23|p. 23]]
+#### Slide 21 — Frontiera di Shannon · [[09 - Confronto new.pdf#page=23|p. 23]]
 - La relazione $E_b/N_0\ge(2^{\eta_B}-1)/\eta_B$ definisce la **frontiera di Shannon** nel piano $(\eta_B,E_b/N_0)$: per ogni $\eta_B$ dà il minimo $E_b/N_0$ compatibile con probabilità d'errore piccola a piacere. Ogni sistema reale deve operare **sopra** questa curva.
 - Nel limite di efficienza spettrale molto bassa:
 
@@ -2404,12 +2405,12 @@ $$\lim_{\eta_B\to0}\frac{2^{\eta_B}-1}{\eta_B}=\ln2\qquad\Longrightarrow\qquad\B
 ![[grafico-l12-ber-limite-shannon.png|620]]
 *🧩 Ricostruzione dello schizzo: in ascissa $E_b/N_0$ in dB, in ordinata la probabilità d'errore sul bit $P_b(e)$ in scala logaritmica. Le curve sono quelle della segnalazione ortogonale coerente con $M$ crescente: al crescere di $M$ scendono più ripide e si spostano a sinistra, ma non superano mai la verticale tratteggiata a $\ln2=-1.59$ dB, a cui tendono per $M\to\infty$.*
 
-#### Slide 22 — Interpretazione fisica del limite · [[Confronto_new.pdf#page=22|p. 22]]
+#### Slide 22 — Interpretazione fisica del limite · [[09 - Confronto new.pdf#page=24|p. 24]]
 - Al crescere dell'efficienza spettrale $\eta_B$ cresce anche il minimo $E_b/N_0$ richiesto.
 - In un sistema **limitato in potenza** si può usare banda per ridurre l'energia richiesta per bit; in un sistema **limitato in banda** si sceglie un'efficienza spettrale più alta, al costo di una potenza richiesta maggiore.
 - Le curve BER delle modulazioni descrivono le prestazioni pratiche; la capacità di Shannon è il riferimento teorico assoluto.
 
-#### Slide 23 — Compromessi nella scelta della modulazione · slide [[Confronto_new.pdf#page=23|p. 23]] · appunti [[Confronto new.pdf#page=25|p. 25]]
+#### Slide 23 — Compromessi nella scelta della modulazione · [[09 - Confronto new.pdf#page=25|p. 25]]
 
 ![[confronto-p23-efficienza-banda-potenza.png|560]]
 *Piano efficienza spettrale – $E_b/N_0$ a $P_b(e)=10^{-5}$, con $W$ banda di Shannon: curva di capacità di Shannon (asintoto verticale a $-1.6$ dB), linea orizzontale a $\eta_B=1$ che separa la regione limitata in banda (sopra) da quella limitata in potenza (sotto); punti per PAM, PSK coerente, QAM, PSK differenziale, FSK coerente e FSK incoerente, con il valore di $M$ accanto.*
@@ -2422,7 +2423,7 @@ $$\lim_{\eta_B\to0}\frac{2^{\eta_B}-1}{\eta_B}=\ln2\qquad\Longrightarrow\qquad\B
 
 ### Link budget
 
-#### Slide 24 — Elementi di un link budget · [[Confronto_new.pdf#page=24|p. 24]], [[Confronto_new.pdf#page=28|28]]–[[Confronto_new.pdf#page=31|31]]
+#### Slide 24 — Elementi di un link budget · [[09 - Confronto new.pdf#page=26|p. 26]]–[[09 - Confronto new.pdf#page=33|p. 33]]
 - Il progetto di un collegamento richiede: bit rate, banda disponibile, modulazione e codifica, potenza trasmessa, distanza desiderata.
 - Procedura tipica:
   1. dati $R_b$ e la costellazione, si ricava il symbol rate $R_s$;
@@ -2441,7 +2442,7 @@ $$\lim_{\eta_B\to0}\frac{2^{\eta_B}-1}{\eta_B}=\ln2\qquad\Longrightarrow\qquad\B
 >   5. il rumore del ricevitore vale $-95$ dBm, quindi la sensibilità è $-95+12=-83$ dBm.
 > - Con la sensibilità e la potenza trasmessa, le slide 26–27 danno quanta attenuazione si può tollerare (87 dB), e quindi la distanza (circa 107 m). I conti completi sono in [[link-budget-wlan]].
 
-#### Slide 25 — Potenza di rumore e sensibilità · slide [[Confronto_new.pdf#page=25|p. 25]] · appunti [[Confronto new.pdf#page=27|p. 27]]
+#### Slide 25 — Potenza di rumore e sensibilità · [[09 - Confronto new.pdf#page=27|p. 27]]
 - Data la cifra di rumore $F$ del ricevitore (in dB), la potenza di rumore è
 
 $$P_n=N_0W=kT_0\,10^{F/10}\,W$$
@@ -2453,7 +2454,7 @@ $$P^{\text{dBm}}_{rx,min}=10\log_{10}\Big(\frac{P_{rx,min}}{1\ \text{mW}}\Big)$$
 - Note a mano: $k$ è la costante di **Boltzmann**; $10^{F/10}$ è la «figura di rumorosità»; la formula «deriva da considerazioni quantistiche»; il dBm è «normalizzato rispetto al milliwatt», $P_0=1$ mW.
 - Appunti a lezione: $k$ costante di Boltzmann; $F$ cifra di rumore, misura della rumorosità del ricevitore.
 
-#### Slide 26 — Equazione di Friis e path loss · slide [[Confronto_new.pdf#page=26|p. 26]] · appunti [[Confronto new.pdf#page=28|p. 28]]
+#### Slide 26 — Equazione di Friis e path loss · [[09 - Confronto new.pdf#page=28|p. 28]]
 - Per un collegamento **LOS** (*Line Of Sight*, in visibilità diretta) ideale la potenza ricevuta è
 
 $$P_{rx}=P_{tx}\,G_{tx}\,G_{rx}\,\frac{\lambda^2}{(4\pi R)^2}$$
@@ -2467,7 +2468,7 @@ $$P_{rx}=P_{tx}\,G_{tx}\,G_{rx}\,\frac{\lambda^2}{(4\pi R)^2}$$
 >
 > Il caso opposto è il collegamento **NLOS** (*Non Line Of Sight*): un ostacolo blocca il percorso diretto e il segnale arriva solo per riflessioni e diffrazioni, su più cammini. È il canale «aperto» degli appunti. In quel caso l'attenuazione di solito cresce più in fretta di $R^2$, quindi la portata calcolata con Friis (i circa 107 m dell'esempio WLAN) è un valore **ottimistico**: in parte lo copre il margine di 20 dB.
 
-#### Slide 27 — Link budget in scala logaritmica · slide [[Confronto_new.pdf#page=26|p. 26]], [[Confronto_new.pdf#page=27|27]] · appunti [[Confronto new.pdf#page=29|p. 29]]
+#### Slide 27 — Link budget in scala logaritmica · [[09 - Confronto new.pdf#page=28|p. 28]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 - Massimo path loss ammissibile:
 
 $$L_{path,\text{dB}}=P_{tx,\text{dBm}}-P_{rx,min,\text{dBm}}+G_{tx,\text{dBi}}+G_{rx,\text{dBi}}-L_{margin,\text{dB}}$$
@@ -2491,11 +2492,11 @@ $$L_{path,\text{dB}}=P_{tx,\text{dBm}}-P_{rx,min,\text{dBm}}+G_{tx,\text{dBi}}+G
 
 ### Esempio: collegamento WLAN a 5 GHz
 
-#### Slide 28–29 — Dati e bit rate · [[Confronto_new.pdf#page=28|p. 28]], [[Confronto_new.pdf#page=29|29]]
+#### Slide 28–29 — Dati e bit rate · [[09 - Confronto new.pdf#page=30|p. 30]]–[[09 - Confronto new.pdf#page=31|p. 31]]
 - Dati: portante 5 GHz; banda del canale 20 MHz; modulazione QPSK; eccesso di banda $a=0.33$; cifra di rumore $F=6$ dB. Si chiedono: (1) il bit rate; (2) la sensibilità per BER $=10^{-6}$; (3) la portata con $P_{tx}=100$ mW, $G_{tx}=G_{rx}=2$ dBi, margine 20 dB.
 - Symbol rate: $R_s=\dfrac{W}{1+a}=\dfrac{20}{1.33}\approx15$ Msimboli/s. QPSK: $\log_2M=2$, quindi $R_b=R_s\log_2M=30$ Mbit/s.
 
-#### Slide 30 — Sensibilità del ricevitore · [[Confronto_new.pdf#page=30|p. 30]]
+#### Slide 30 — Sensibilità del ricevitore · [[09 - Confronto new.pdf#page=32|p. 32]]
 - QPSK con codifica di Gray: $\text{BER}=Q\big(\sqrt{2E_b/N_0}\big)$. Nota a mano: $Q(x)=\frac12\text{erfc}\big(\frac{x}{\sqrt2}\big)$.
 - Per BER $=10^{-6}$ serve circa $(E_b/N_0)_{req}\approx10.2$ dB. Quindi
 
@@ -2505,15 +2506,15 @@ $$\text{SNR}_{req,\text{dB}}=\Big(\frac{E_b}{N_0}\Big)_{req,\text{dB}}+10\log_{1
 
 > ⚠️ Con la formula esatta, $Q(\sqrt{2E_b/N_0})=10^{-6}$ dà $\sqrt{2E_b/N_0}\approx4.75$, cioè $E_b/N_0\approx11.3\approx10.5$ dB, non 10.2 dB. Con 10.5 dB si avrebbe $\text{SNR}_{req}\approx12.3$ dB e una sensibilità di circa $-82.7$ dBm: i risultati dell'esempio cambiano di pochi decimi di dB. Il conto è in [[link-budget-wlan]].
 
-#### Slide 31 — Path loss ammissibile e portata · [[Confronto_new.pdf#page=31|p. 31]]
+#### Slide 31 — Path loss ammissibile e portata · [[09 - Confronto new.pdf#page=33|p. 33]]
 - $P_{tx}=100$ mW $=20$ dBm. Path loss massimo: $L_{path,\text{dB}}=20-(-83)+2+2-20=87$ dB.
 - Invertendo la formula del path loss in spazio libero si ottiene una portata di circa $R\approx107$ m.
 
-#### Slide 32 — Osservazione finale sull'esempio · [[Confronto_new.pdf#page=32|p. 32]]
+#### Slide 32 — Osservazione finale sull'esempio · [[09 - Confronto new.pdf#page=34|p. 34]]
 - Con costellazioni più dense (16-QAM, 64-QAM) nella stessa banda: l'efficienza spettrale e il bit rate aumentano; l'$E_b/N_0$ richiesto per la stessa BER aumenta; la sensibilità peggiora; la portata diminuisce.
 - Il progetto di un collegamento nasce sempre da un compromesso tra velocità, affidabilità, banda, energia e copertura.
 
-### Messaggio conclusivo · [[Confronto_new.pdf#page=33|p. 33]]
+### Messaggio conclusivo · [[09 - Confronto new.pdf#page=35|p. 35]]
 - I parametri globali permettono di confrontare sistemi reali in termini di efficienza energetica e spettrale.
 - La capacità di Shannon è il limite teorico fondamentale che lega bit rate, banda e SNR; il confronto con la frontiera di Shannon misura quanto una soluzione pratica è vicina all'ottimo.
 - Il link budget traduce questi requisiti teorici in potenze, sensibilità e portata di un collegamento reale.
@@ -2524,18 +2525,18 @@ $$\text{SNR}_{req,\text{dB}}=\Big(\frac{E_b}{N_0}\Big)_{req,\text{dB}}+10\log_{1
 
 ## Lezione 13 — Stima dei parametri per la sincronizzazione
 
-*Fonte: 11-9.pdf (appunti del 9/11, 2 pagine: p. 1 copertina, p. 2 appunti) e Synchro_Kay_example (1).pdf (36 pagine: le 33 slide «Parameter estimation for synchronization» più 3 pagine di appunti a lezione alle p. 4, 7, 17), entrambi in `raw/goodnotes/`. Corrispondenza: slide 1–3 = p. 1–3, slide 4–5 = p. 5–6, slide 6–14 = p. 8–16, slide 15–33 = p. 18–36. Le equazioni (1)–(15) sono quelle delle slide.*
+### Sincronizzazione e appunti del 9 novembre · [[10 - Synchro_Kay_example.pdf#page=1|p. 1]]
 
 ### Il problema della sincronizzazione
 
-#### Appunti — Perché serve sincronizzare · [[11-9.pdf#page=2|p. 2]]
+#### Appunti — Perché serve sincronizzare · [[10 - Synchro_Kay_example.pdf#page=2|p. 2]]
 - Finora si è supposto che trasmettitore e ricevitore siano perfettamente sincronizzati: in pratica l'ipotesi non è sempre vera, e il ricevitore deve riuscire ad agganciarsi al segnale in ingresso.
 - Al ricevitore arriva $y_p(t)=A\,u_p(t-\tau)+n_p(t)$, dove $n_p(t)$ è la versione passa-banda del rumore termico.
 - Poiché $f_c\tau\gg1$, anche piccoli sfasamenti provocano errori non trascurabili.
 - Si suppone che l'oscillatore locale (LO) del ricevitore sia a $f_c-\Delta f$, per vedere l'effetto del non perfetto accordo tra i due oscillatori. Con il ritardo le due componenti si accoppiano: $y_I$ dipende da $v_I$ e $v_Q$ anche dopo il filtro, e non si riesce più a disaccoppiare le componenti I e Q del segnale. Il ritardo compare sia in $\theta$ sia in $\tau$.
 - L'effetto della non sincronizzazione è il termine $2\pi\Delta f\,t$, che **dipende dal tempo**.
 
-#### Slide 2 e appunti — Effetto di ritardo e offset dell'LO (1/2) · [[Synchro_Kay_example (1).pdf#page=2|p. 2]]
+#### Slide 2 e appunti — Effetto di ritardo e offset dell'LO (1/2) · [[10 - Synchro_Kay_example.pdf#page=3|p. 3]]
 - Segnale in banda base complessa: $u(t)=\sum_nb(n)\,g_{TX}(t-nT)$, con $\{b(n)\}_n$ sequenza dei simboli d'informazione, $g_{TX}(t)$ impulso di trasmissione e $T$ periodo di simbolo.
 - $u(t)$ è portato in banda passante da un LO alla frequenza portante $f_c$: $u_p(t)=\sqrt2\,\text{Re}(u(t)\,e^{j2\pi f_ct})$.
 - Il canale è modellato come un sistema **non dispersivo**, che causa solo una scalatura d'ampiezza e un ritardo (appunti: non deforma la forma d'onda, al più ne cambia ampiezza e ritardo):
@@ -2544,7 +2545,7 @@ $$y_p(t)=A\,u_p(t-\tau)+n_p(t)$$
 
   con $A$ e $\tau$ ampiezza e ritardo incogniti e $n_p(t)$ rumore passa-banda.
 
-#### Slide 3 e appunti — Effetto di ritardo e offset dell'LO (2/2) · [[Synchro_Kay_example (1).pdf#page=3|p. 3]], [[Synchro_Kay_example (1).pdf#page=4|4]]
+#### Slide 3 e appunti — Effetto di ritardo e offset dell'LO (2/2) · [[10 - Synchro_Kay_example.pdf#page=4|p. 4]]–[[10 - Synchro_Kay_example.pdf#page=5|p. 5]]
 - Il segnale ritardato è
 
 $$u_p(t-\tau)=\sqrt2\,\text{Re}\big(u(t-\tau)\,e^{j2\pi f_c(t-\tau)}\big)=\sqrt2\,\text{Re}\big(u(t-\tau)\,e^{j\theta}e^{j2\pi f_ct}\big),\qquad\theta=-2\pi f_c\tau\bmod2\pi$$
@@ -2555,11 +2556,11 @@ $$u_p(t-\tau)=\sqrt2\,\text{Re}\big(u(t-\tau)\,e^{j2\pi f_c(t-\tau)}\big)=\sqrt2
 $$y(t)=A\,e^{j(2\pi\Delta ft+\theta)}\,u(t-\tau)+n(t)=A\,e^{j(2\pi\Delta ft+\theta)}\sum_nb(n)\,g_{TX}(t-nT-\tau)+n(t)\tag{1}$$
 
   con $n(t)$ WGN complesso. Appunti: $\Delta f$ è l'offset (mismatch) di frequenza, e produce una rotazione residua.
-- Appunti p. 4: il ritardo compare due volte nella (1), in $\theta$ e nell'argomento dell'impulso. Il motivo è che il segnale trasmesso è $u_p(t)=\sqrt2\,\text{Re}\{u(t)e^{j2\pi f_ct}\}$: quando il canale ritarda il segnale, il ritardo agisce sia sull'inviluppo sia sull'esponenziale, $u_p(t-\tau)=\sqrt2\,\text{Re}\{u(t-\tau)e^{j2\pi f_c(t-\tau)}\}$.
+- Appunti: il ritardo compare due volte nella (1), in $\theta$ e nell'argomento dell'impulso. Il motivo è che il segnale trasmesso è $u_p(t)=\sqrt2\,\text{Re}\{u(t)e^{j2\pi f_ct}\}$: quando il canale ritarda il segnale, il ritardo agisce sia sull'inviluppo sia sull'esponenziale, $u_p(t-\tau)=\sqrt2\,\text{Re}\{u(t-\tau)e^{j2\pi f_c(t-\tau)}\}$.
 
 ### Il modello in banda base complessa
 
-#### Slide 4 e appunti — Derivazione del modello (1/4) · [[Synchro_Kay_example (1).pdf#page=5|p. 5]]
+#### Slide 4 e appunti — Derivazione del modello (1/4) · [[10 - Synchro_Kay_example.pdf#page=6|p. 6]]
 - Il segnale ricevuto è $y_p(t)=\sqrt2A\,\text{Re}\{u(t-\tau)e^{j(\omega_ct+\theta)}\}+n_p(t)$, con $\omega_c=2\pi f_c$ e $\theta=-2\pi f_c\tau$.
 - Si pone $v(t)\triangleq A\,u(t-\tau)e^{j\theta}=v_I(t)+jv_Q(t)$ (appunti: l'inviluppo complesso ritardato, sfasato e scalato, cioè il segnale utile che arriva al ricevitore). Sviluppando la parte reale:
 
@@ -2569,7 +2570,7 @@ $$y_p(t)=\sqrt2\,[v_I(t)\cos(\omega_ct)-v_Q(t)\sin(\omega_ct)]+n_p(t)$$
 
 $$I_{mix}(t)=\sqrt2\,y_p(t)\cos(\omega_{LO}t),\qquad Q_{mix}(t)=-\sqrt2\,y_p(t)\sin(\omega_{LO}t)$$
 
-#### Slide 5 e appunti — Derivazione del modello (2/4): ramo in fase · [[Synchro_Kay_example (1).pdf#page=6|p. 6]], [[Synchro_Kay_example (1).pdf#page=7|7]]
+#### Slide 5 e appunti — Derivazione del modello (2/4): ramo in fase · [[10 - Synchro_Kay_example.pdf#page=7|p. 7]]–[[10 - Synchro_Kay_example.pdf#page=8|p. 8]]
 - Si moltiplica $y_p$ per $\sqrt2\cos(\omega_{LO}t)$ trascurando per ora il rumore:
 
 $$I_{mix,s}(t)=2v_I(t)\cos(\omega_ct)\cos(\omega_{LO}t)-2v_Q(t)\sin(\omega_ct)\cos(\omega_{LO}t)$$
@@ -2583,16 +2584,16 @@ $$I_{mix,s}(t)=v_I(t)\big[\cos\varphi(t)+\cos((\omega_c+\omega_{LO})t)\big]-v_Q(
 
 $$y_I(t)=v_I(t)\cos\varphi(t)-v_Q(t)\sin\varphi(t)+n_I(t),\qquad n_I(t)=\text{LPF}\{\sqrt2\,n_p(t)\cos(\omega_{LO}t)\}$$
 
-- Appunti p. 7: $y_I$ è la componente in fase dell'inviluppo complesso del segnale ricevuto rispetto a $f_c-\Delta f$, e dipende sia dalla componente in fase sia da quella in quadratura dell'inviluppo dello stesso segnale rispetto a $f_c$. Un segnale passa-banda può avere più inviluppi complessi, a seconda della $f_c$ che si considera.
+- Appunti: $y_I$ è la componente in fase dell'inviluppo complesso del segnale ricevuto rispetto a $f_c-\Delta f$, e dipende sia dalla componente in fase sia da quella in quadratura dell'inviluppo dello stesso segnale rispetto a $f_c$. Un segnale passa-banda può avere più inviluppi complessi, a seconda della $f_c$ che si considera.
 
-#### Slide 6 — Derivazione del modello (3/4): ramo in quadratura · [[Synchro_Kay_example (1).pdf#page=8|p. 8]]
+#### Slide 6 — Derivazione del modello (3/4): ramo in quadratura · [[10 - Synchro_Kay_example.pdf#page=9|p. 9]]
 - Si moltiplica $y_p$ per $-\sqrt2\sin(\omega_{LO}t)$, sempre senza rumore:
 
 $$Q_{mix,s}(t)=-2v_I(t)\cos(\omega_ct)\sin(\omega_{LO}t)+2v_Q(t)\sin(\omega_ct)\sin(\omega_{LO}t)=v_I(t)\big[\sin\varphi(t)-\sin((\omega_c+\omega_{LO})t)\big]+v_Q(t)\big[\cos\varphi(t)-\cos((\omega_c+\omega_{LO})t)\big]$$
 
 - Dopo il passa-basso: $y_Q(t)=v_I(t)\sin\varphi(t)+v_Q(t)\cos\varphi(t)+n_Q(t)$, con $n_Q(t)=\text{LPF}\{-\sqrt2\,n_p(t)\sin(\omega_{LO}t)\}$.
 
-#### Slide 7 e appunti — Derivazione del modello (4/4): ricombinazione · [[Synchro_Kay_example (1).pdf#page=9|p. 9]]
+#### Slide 7 e appunti — Derivazione del modello (4/4): ricombinazione · [[10 - Synchro_Kay_example.pdf#page=10|p. 10]]
 - Ricombinando le uscite dei due rami si ottiene l'inviluppo complesso del segnale ricevuto:
 
 $$y(t)\triangleq y_I(t)+jy_Q(t)=[v_I(t)+jv_Q(t)]\,[\cos\varphi(t)+j\sin\varphi(t)]+n(t)=v(t)\,e^{j\varphi(t)}+n(t)$$
@@ -2602,7 +2603,7 @@ $$y(t)\triangleq y_I(t)+jy_Q(t)=[v_I(t)+jv_Q(t)]\,[\cos\varphi(t)+j\sin\varphi(t
 
 ### Sincronizzazione di tempo e di portante
 
-#### Slide 8 e appunti — Compiti e fasi · [[Synchro_Kay_example (1).pdf#page=10|p. 10]]
+#### Slide 8 e appunti — Compiti e fasi · [[10 - Synchro_Kay_example.pdf#page=11|p. 11]]–[[10 - Synchro_Kay_example.pdf#page=12|p. 12]]
 - Compiti del blocco di sincronizzazione del ricevitore:
   - **sincronizzazione di tempo** (timing) ⇒ stima di $\tau$;
   - **sincronizzazione di portante** ⇒ stima di $\Delta f$ e $\theta$ (appunti: lo sfasamento provocato dal ritardo). Appunti: anche se $\theta$ è provocato dal ritardo, lo risolve il blocco di sincronizzazione della portante.
@@ -2610,7 +2611,7 @@ $$y(t)\triangleq y_I(t)+jy_Q(t)=[v_I(t)+jv_Q(t)]\,[\cos\varphi(t)+j\sin\varphi(t
   - **acquisizione** dei parametri: si ottiene una stima iniziale, spesso con un blocco di simboli di training noti posti in un preambolo all'inizio della trasmissione;
   - **inseguimento** (tracking): le stime iniziali sono aggiornate di continuo per seguire i parametri che variano lentamente nel tempo (fenomeno di **drift**).
 
-#### Slide 9 e appunti — Modalità decision-directed e blind · [[Synchro_Kay_example (1).pdf#page=11|p. 11]]
+#### Slide 9 e appunti — Modalità decision-directed e blind · [[10 - Synchro_Kay_example.pdf#page=13|p. 13]]
 - Nei sistemi a pacchetto, molto comuni sia su filo sia senza fili, la variazione dei parametri in un pacchetto è spesso trascurabile: la fase di tracking si può eliminare.
 - Il tracking segue l'acquisizione, e durante il tracking i simboli di training non sono più disponibili. L'algoritmo lavora allora in uno di due modi:
   - **decision-directed** ⇒ i simboli di training sono sostituiti dalle decisioni retroazionate dal demodulatore al blocco di sincronizzazione (appunti: la sincronizzazione è guidata dalle decisioni del demodulatore, per una stima continua dei parametri);
@@ -2618,7 +2619,7 @@ $$y(t)\triangleq y_I(t)+jy_Q(t)=[v_I(t)+jv_Q(t)]\,[\cos\varphi(t)+j\sin\varphi(t
 
 ### Fondamenti della stima dei parametri
 
-#### Slide 10 e appunti — Il problema della stima · [[Synchro_Kay_example (1).pdf#page=12|p. 12]]
+#### Slide 10 e appunti — Il problema della stima · [[10 - Synchro_Kay_example.pdf#page=14|p. 14]]–[[10 - Synchro_Kay_example.pdf#page=15|p. 15]]
 - Il problema della stima consiste nell'estrarre i valori di parametri (qui $\tau$, $\theta$ o $\Delta f$) da un segnale a tempo continuo o, in modo equivalente, da un segnale a tempo discreto o da un insieme di dati. Molti campi diversi usano la teoria della stima.
 - Si ha l'insieme di $K$ dati (appunti: campioni del segnale ricevuto) $\{y(0),y(1),\dots,y(K-1)\}$ che dipende da un parametro incognito $\theta$; si vuole determinare $\theta$ dai dati, cioè definire uno **stimatore**
 
@@ -2626,7 +2627,7 @@ $$\hat\theta=g\big(y(0),y(1),\dots,y(K-1)\big)$$
 
   con $g(\cdot)$ una funzione.
 
-#### Slide 11 e appunti — Il modello dei dati · [[Synchro_Kay_example (1).pdf#page=13|p. 13]]
+#### Slide 11 e appunti — Il modello dei dati · [[10 - Synchro_Kay_example.pdf#page=16|p. 16]]–[[10 - Synchro_Kay_example.pdf#page=17|p. 17]]
 - Il primo passo è modellare matematicamente i dati. Essendo intrinsecamente aleatori, si descrivono con la pdf $f(\mathbf y;\theta)$, $\mathbf y\triangleq[y(0),y(1),\dots,y(K-1)]$ (appunti: la pdf congiunta dei $K$ campioni, che dice quanto è probabile ottenere quei campioni).
 - $f(\mathbf y;\theta)$ è parametrizzata dal parametro incognito: si ha una **famiglia di pdf**, una diversa per ogni valore di $\theta$.
 - Esempio: con $K=1$ e $\theta$ uguale alla media,
@@ -2635,7 +2636,7 @@ $$f(y(0);\theta)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big[-\frac{1}{2\sigma^2}\big(
 
   Figura: tre pdf gaussiane della famiglia, centrate in $\theta_1<\theta_2<\theta_3$. Se il dato osservato $y(0)$ è negativo, è ragionevole il valore $\theta=\theta_1$, quello della pdf più a sinistra.
 
-#### Slide 12 e appunti — Esempio: livello continuo nel rumore · [[Synchro_Kay_example (1).pdf#page=14|p. 14]]
+#### Slide 12 e appunti — Esempio: livello continuo nel rumore · [[10 - Synchro_Kay_example.pdf#page=18|p. 18]]–[[10 - Synchro_Kay_example.pdf#page=19|p. 19]]
 - $K$ osservazioni rumorose di un'ampiezza costante incognita $A$ (appunti: il segnale inviato è costante e uguale ad $A$, e vi si aggiunge rumore):
 
 $$y(k)=A+n(k),\qquad k=0,\dots,K-1,\qquad n(k)\ \text{i.i.d.}\sim\mathcal N(0,\sigma^2)$$
@@ -2648,7 +2649,9 @@ $$\hat A=\frac1K\sum_{k=0}^{K-1}y(k)=A+\frac1K\sum_{k=0}^{K-1}n(k)$$
   $\hat A$ è anch'essa una variabile aleatoria, con $E[\hat A]=A$ (il rumore ha media nulla) e $\text{Var}(\hat A)=\sigma^2/K$ (la varianza della somma di $K$ termini indipendenti è $K\sigma^2$, divisa per $K^2$).
 - Lo stimatore è **non polarizzato** (in media dà il valore giusto, senza errori sistematici) e **consistente** (più campioni si considerano, più la varianza si riduce: tende a zero per $K\to\infty$).
 
-#### Slide 13 e appunti — Approccio classico e approccio bayesiano · [[Synchro_Kay_example (1).pdf#page=15|p. 15]]
+- L’annotazione distingue due verifiche. La media dello stimatore coincide con il parametro già per $K$ finito. La dispersione invece si riduce aumentando $K$, dato che $\sigma^2/K$ tende a zero.
+
+#### Slide 13 e appunti — Approccio classico e approccio bayesiano · [[10 - Synchro_Kay_example.pdf#page=20|p. 20]]–[[10 - Synchro_Kay_example.pdf#page=21|p. 21]]
 - Se il parametro è **deterministico ma incognito** ⇒ **approccio classico**: non c'è modo di includere informazioni a priori su $\theta$. La stima basata sulla (2) è un esempio di stima classica.
 - Se il parametro è modellato come **variabile aleatoria** con una sua pdf ⇒ **approccio bayesiano**: il parametro da stimare è visto come una realizzazione della v.a. $\theta$.
 - Nella stima bayesiana dati e parametro sono descritti dalla pdf congiunta
@@ -2658,17 +2661,17 @@ $$f(\mathbf y,\theta)=f(\mathbf y\mid\theta)\,f(\theta)$$
   con $f(\mathbf y\mid\theta)$ pdf condizionata (la conoscenza fornita dai dati, noto $\theta$) e $f(\theta)$ pdf del parametro. La conoscenza a priori entra nella stima attraverso il modello stocastico del parametro.
 - Va notata la differenza tra $f(\mathbf y;\theta)$, una **famiglia** di pdf (approccio classico), e $f(\mathbf y\mid\theta)$, una pdf **condizionata** (approccio bayesiano).
 
-#### Slide 14 e appunti — Stima a massima verosimiglianza · [[Synchro_Kay_example (1).pdf#page=16|p. 16]], [[Synchro_Kay_example (1).pdf#page=17|17]]
+#### Slide 14 e appunti — Stima a massima verosimiglianza · [[10 - Synchro_Kay_example.pdf#page=22|p. 22]]–[[10 - Synchro_Kay_example.pdf#page=24|p. 24]]
 - Da qui si segue l'approccio classico e in particolare la **stima a massima verosimiglianza** (MLE): il valore di $\theta$ che massimizza la funzione di verosimiglianza $f(\mathbf y;\theta)$,
 
 $$\hat\theta=\arg\max_\theta f(\mathbf y;\theta)=\arg\max_\theta\log f(\mathbf y;\theta)$$
 
 - Quando la pdf è vista come funzione del parametro incognito, con i dati $\mathbf y$ fissati, si chiama **funzione di verosimiglianza** e si indica con $\Lambda_\theta(\mathbf y)$, come nella rivelazione.
-- Appunti p. 17: la decisione a massima verosimiglianza della rivelazione è un caso particolare della stima ML, in cui il parametro da stimare è il simbolo trasmesso e può assumere solo $M$ valori. In entrambi i casi si usa la pdf dei valori osservati vista come funzione del parametro e si sceglie il valore che la massimizza. Nella rivelazione la massimizzazione è un confronto tra $M$ valori, realizzato con un banco di correlatori; nella stima il parametro è continuo e si massimizza annullando la derivata.
+- Appunti: la decisione a massima verosimiglianza della rivelazione è un caso particolare della stima ML, in cui il parametro da stimare è il simbolo trasmesso e può assumere solo $M$ valori. In entrambi i casi si usa la pdf dei valori osservati vista come funzione del parametro e si sceglie il valore che la massimizza. Nella rivelazione la massimizzazione è un confronto tra $M$ valori, realizzato con un banco di correlatori; nella stima il parametro è continuo e si massimizza annullando la derivata.
 
 ### Esempio: stima ML dell'ampiezza
 
-#### Slide 15 e appunti — Il modello · [[Synchro_Kay_example (1).pdf#page=18|p. 18]]
+#### Slide 15 e appunti — Il modello · [[10 - Synchro_Kay_example.pdf#page=25|p. 25]]
 - Si considera un segnale antipodale binario all'uscita del down-converter, con $\tau=0$ e $\Delta f=0$ (appunti: niente ritardo e niente offset di frequenza, il segnale ricevuto è solo scalato):
 
 $$y(t)=A\sum_nb(n)\,g_{TX}(t-nT)+n(t)$$
@@ -2679,7 +2682,7 @@ $$y(k)=A\,b(k)+n(k),\qquad k=0,1,\dots,K-1$$
 
   con $y(k)\triangleq y(kT)$, $n(k)\triangleq n(kT)\sim\mathcal N(0,\sigma^2)$, $b(k)\in\{+1,-1\}$ simboli trasmessi e $A$ ampiezza incognita da stimare.
 
-#### Slide 16 e appunti — Training-based e blind · [[Synchro_Kay_example (1).pdf#page=19|p. 19]]
+#### Slide 16 e appunti — Training-based e blind · [[10 - Synchro_Kay_example.pdf#page=26|p. 26]]–[[10 - Synchro_Kay_example.pdf#page=27|p. 27]]
 - Si vuole la stima ML di $A$ dai dati $\mathbf y=(y(0),\dots,y(K-1))$. La stima dell'ampiezza è cruciale nei ricevitori per segnali modulati in ampiezza.
 - Due casi:
   1. i simboli $\{b(k)\}$ sono **noti** ⇒ **stima training-based** (appunti: stima basata su una sequenza di simboli noti);
@@ -2690,7 +2693,7 @@ $$\hat A=\arg\max_A\log f(\mathbf y;A)=\arg\max_A\sum_{k=0}^{K-1}\log f(y(k);A)\
 
   (appunti: i campioni sono statisticamente indipendenti, quindi la pdf congiunta è il prodotto delle marginali e il logaritmo del prodotto è la somma dei logaritmi).
 
-#### Slide 17 e appunti — Approccio training-based · [[Synchro_Kay_example (1).pdf#page=20|p. 20]]
+#### Slide 17 e appunti — Approccio training-based · [[10 - Synchro_Kay_example.pdf#page=28|p. 28]]
 - Se $b(k)$ è noto, $y(k)=A\,b(k)+n(k)$ è una v.a. gaussiana con media $A\,b(k)$ e varianza $\sigma^2$. La (3) diventa (appunti: resta l'esponente della pdf marginale, e massimizzare $-(\cdot)^2$ vuol dire minimizzarne l'argomento)
 
 $$\arg\min_A\sum_{k=0}^{K-1}\big(y(k)-A\,b(k)\big)^2$$
@@ -2701,7 +2704,7 @@ $$\hat A=\frac1K\sum_{k=0}^{K-1}y(k)\,b(k)$$
 
 - La MLE si ottiene **correlando i campioni ricevuti con la sequenza di training**. La generalizzazione a simboli complessi è lasciata al lettore (appunti: da generalizzare per segnali complessi).
 
-#### Slide 18 — Blind approach (1/2) · [[Synchro_Kay_example (1).pdf#page=21|p. 21]]
+#### Slide 18 — Blind approach (1/2) · [[10 - Synchro_Kay_example.pdf#page=29|p. 29]]
 - La stima **blind** (cieca) è la stima senza sequenza di training. I simboli $\{b(k)\}$ si modellano come v.a. statisticamente indipendenti che valgono $\pm1$ con uguale probabilità.
 - Condizionato all'evento $\{b(k)=+1\}$, il campione $y(k)=A+n(k)$ è gaussiano con media $A$ e varianza $\sigma^2$:
 
@@ -2713,7 +2716,7 @@ $$f\big(y(k)\mid\{b(k)=-1\};A\big)=\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{1}{2
 
 - Si richiama la **legge della probabilità totale** per le pdf: $f(x)=\sum_{i=1}^nf(x\mid A_i)\,P(A_i)$.
 
-#### Slide 19 e appunti — Blind approach (2/2) · [[Synchro_Kay_example (1).pdf#page=22|p. 22]]
+#### Slide 19 e appunti — Blind approach (2/2) · [[10 - Synchro_Kay_example.pdf#page=30|p. 30]]–[[10 - Synchro_Kay_example.pdf#page=31|p. 31]]
 - Con la probabilità totale la funzione di verosimiglianza diventa una **miscela di due gaussiane**:
 
 $$f(y(k);A)=\tfrac12f\big(y(k)\mid\{b(k)=-1\};A\big)+\tfrac12f\big(y(k)\mid\{b(k)=1\};A\big)\tag{6}$$
@@ -2727,14 +2730,18 @@ $$\hat A=\frac1K\sum_{k=0}^{K-1}y(k)\,\tanh\Big(\frac{\hat A\,y(k)}{\sigma^2}\Bi
 
   (scrivendo la (7) come $\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{y^2+A^2}{2\sigma^2}}\cosh\frac{Ay}{\sigma^2}$, la derivata del logaritmo è $-\frac{A}{\sigma^2}+\frac{y}{\sigma^2}\tanh\frac{Ay}{\sigma^2}$).
 
-#### Slide 20 e appunti — Conclusioni · [[Synchro_Kay_example (1).pdf#page=23|p. 23]]
+![[tsd-10-p31.png|640]]
+
+*Nel passaggio manoscritto il logaritmo della miscela introduce $\log\cosh(Ay/\sigma^2)$. Derivando si ottiene il fattore $y/\sigma^2$ moltiplicato per la tangente iperbolica. La stima compare anche nel suo argomento, quindi si risolve numericamente.*
+
+#### Slide 20 e appunti — Conclusioni · [[10 - Synchro_Kay_example.pdf#page=32|p. 32]]
 - La stima training-based usa simboli $b(k)$ noti a trasmettitore e ricevitore (simboli di training), di solito in un preambolo all'inizio della trasmissione. È detta anche **data-aided (DA)** (appunti: assistita dai dati) e si può realizzare anche in modalità decision-directed, se le decisioni fornite agli algoritmi di sincronizzazione sono abbastanza affidabili.
 - Le sequenze di training rendono robusta la stima ma comportano una **perdita di risorse** (appunti: una parte della trasmissione è occupata da segnali noti).
 - La stima blind non richiede i simboli $b(k)$ ma solo la loro statistica (informazione media) e la PSD del disturbo. È detta anche **non-data-aided (NDA)** ed è più complessa della DA.
 
 ### La rivelazione M-aria come stima
 
-#### Slide 21 — Segnalazione M-aria in AWGN rivisitata · [[Synchro_Kay_example (1).pdf#page=24|p. 24]]
+#### Slide 21 — Segnalazione M-aria in AWGN rivisitata · [[10 - Synchro_Kay_example.pdf#page=33|p. 33]]–[[10 - Synchro_Kay_example.pdf#page=34|p. 34]]
 - Il test tra $M$ ipotesi $H_k:\ y(t)=s_k(t)+n(t)$, $k=1,\dots,M$, è un caso particolare di stima dei parametri, con parametro $\theta_k=H_k$ che assume uno di $M$ valori possibili.
 - La funzione di verosimiglianza per la versione in banda base complessa del segnale ricevuto in AWGN (PSD totale $2\sigma^2$, cioè $\sigma^2$ per componente reale) è
 
@@ -2769,20 +2776,22 @@ $$\hat H_k=\arg\max_k\Lambda_k(y)=\arg\max_k\lambda_k(y)\tag{9}$$
 
 ### Stima ML della fase
 
-#### Slide 22 e appunti — Il modello e l'origine della fase · [[Synchro_Kay_example (1).pdf#page=25|p. 25]]
+#### Slide 22 e appunti — Il modello e l'origine della fase · [[10 - Synchro_Kay_example.pdf#page=35|p. 35]]
 - Si riprende il modello (1), $y(t)=A\,e^{j(2\pi\Delta ft+\theta)}u(t-\tau)+n(t)$, supponendo già fatte la sincronizzazione di tempo e la stima d'ampiezza.
 - Il termine di fase comprende il **mismatch degli LO** e l'**effetto Doppler** (appunti: $\Delta f$ produce una fase tempo-variante).
 - Il mismatch degli LO è l'effetto dell'offset di frequenza tra gli oscillatori di trasmettitore e ricevitore: è dell'ordine di 10–100 ppm rispetto alla portante $f_c$.
 - Lo spostamento Doppler nei canali radiomobili è $v f_c/c$, con $v$ velocità relativa tra trasmettitore e ricevitore e $c$ velocità della luce nel vuoto: circa 0,2 ppm per 200 km/h.
 
-#### Slide 23 e appunti — Fase costante su più simboli · [[Synchro_Kay_example (1).pdf#page=26|p. 26]]
+#### Slide 23 e appunti — Fase costante su più simboli · [[10 - Synchro_Kay_example.pdf#page=36|p. 36]]–[[10 - Synchro_Kay_example.pdf#page=37|p. 37]]
 - Con le bande tipiche dei segnali in banda base, la variazione di fase $2\pi\Delta f\,T$ indotta in un intervallo di simbolo da mismatch e Doppler si può supporre piccola ⇒ la fase si può prendere **costante su più intervalli di simbolo** (appunti: tempo-invariante).
 - Modello: $y(t)=e^{j\theta}s(t)+n(t)$, con $\theta$ fase incognita.
 - Dalla (8), la funzione di verosimiglianza diventa
 
 $$\Lambda_\theta(y)=\exp\Big[\frac{1}{\sigma^2}\Big(\text{Re}\big(\langle y(t),s(t)\,e^{j\theta}\rangle\big)-\frac12\lVert s(t)\,e^{j\theta}\rVert^2\Big)\Big]$$
 
-#### Slide 24 — La funzione da massimizzare · [[Synchro_Kay_example (1).pdf#page=27|p. 27]]
+- La nota distingue il singolo simbolo dal blocco. Se $\Delta f$ è piccolo rispetto alla banda dell’ordine di $1/T$, allora $\Delta f\,T\ll1$. Su $K$ simboli la rotazione accumulata è $2\pi\Delta f\,KT$, da controllare prima di usare un’unica fase per tutto il blocco.
+
+#### Slide 24 — La funzione da massimizzare · [[10 - Synchro_Kay_example.pdf#page=38|p. 38]]
 - $\lVert s(t)\,e^{j\theta}\rVert^2=\lVert s(t)\rVert^2$: non dipende da $\theta$.
 - Ponendo $\langle y(t),s(t)\rangle=|Z|\,e^{j\phi}=Z_c+jZ_s$:
 
@@ -2792,7 +2801,7 @@ $$\text{Re}\big(\langle y(t),s(t)\,e^{j\theta}\rangle\big)=\text{Re}\big(\langle
 
 $$\Lambda_\theta(y)=\exp\Big[\frac{1}{\sigma^2}\Big(|Z|\cos(\phi-\theta)-\frac12\lVert s(t)\rVert^2\Big)\Big]\tag{10}$$
 
-#### Slide 25 e appunti — Lo stimatore e lo schema · [[Synchro_Kay_example (1).pdf#page=28|p. 28]]
+#### Slide 25 e appunti — Lo stimatore e lo schema · [[10 - Synchro_Kay_example.pdf#page=39|p. 39]]
 - La soluzione è
 
 $$\hat\theta=\phi=\arg\big(\langle y(t),s(t)\rangle\big)=\tan^{-1}\frac{Z_s}{Z_c}$$
@@ -2802,12 +2811,12 @@ $$\hat\theta=\phi=\arg\big(\langle y(t),s(t)\rangle\big)=\tan^{-1}\frac{Z_s}{Z_c
 
 ### Inseguimento della fase
 
-#### Slide 26 e appunti — Phase tracking · [[Synchro_Kay_example (1).pdf#page=29|p. 29]]
+#### Slide 26 e appunti — Phase tracking · [[10 - Synchro_Kay_example.pdf#page=40|p. 40]]
 - Dopo la stima si possono aggiornare i parametri per seguirne le variazioni nel tempo.
 - La maggior parte degli algoritmi di tracking massimizza rispetto a $\theta$ una funzione costo $J(\theta)$, di solito proporzionale alla log-verosimiglianza; la massimizzazione si fa con procedure iterative.
 - Un approccio diffuso (appunti: uno degli algoritmi che possono realizzare il tracking) è l'algoritmo **steepest ascent**: parte da una stima iniziale di $\theta$ e la modifica ripetutamente per far crescere $J(\theta)$, finché si spera di convergere al valore che la massimizza.
 
-#### Slide 27 e appunti — Steepest ascent e gradient descent · [[Synchro_Kay_example (1).pdf#page=30|p. 30]]
+#### Slide 27 e appunti — Steepest ascent e gradient descent · [[10 - Synchro_Kay_example.pdf#page=41|p. 41]]
 - Partendo da un valore iniziale di $\hat\theta$, l'algoritmo (appunti: un algoritmo per minimizzare o massimizzare funzionali) ripete l'aggiornamento
 
 $$\hat\theta_{k+1}:=\hat\theta_k+\alpha\,\frac{\partial}{\partial\theta}J(\theta)\Big|_{\theta=\hat\theta_k}$$
@@ -2819,7 +2828,7 @@ $$\hat\theta_{k+1}:=\hat\theta_k-\alpha\,\frac{\partial}{\partial\theta}J(\theta
 
 ### Il phase-locked loop
 
-#### Slide 28 e appunti — Il modello · [[Synchro_Kay_example (1).pdf#page=31|p. 31]]
+#### Slide 28 e appunti — Il modello · [[10 - Synchro_Kay_example.pdf#page=42|p. 42]]
 - Con questo schema si ricava la struttura classica del **phase-locked loop (PLL)** per l'inseguimento della fase della portante; per semplicità si lavora con segnali passa-banda nel dominio analogico (appunti: si usa questo framework per individuare e progettare il PLL).
 - Si considera una sinusoide non modulata e rumorosa:
 
@@ -2832,7 +2841,7 @@ $$\Lambda_\theta(y_p)=\exp\Big[\frac{1}{\sigma^2}\Big(\langle y_p(t),s_p(t)\rang
 
   con $\langle x_1(t),x_2(t)\rangle=\int_{T_0}x_1(t)x_2(t)\,dt$ per segnali reali.
 
-#### Slide 29 e appunti — Funzione costo e aggiornamento · [[Synchro_Kay_example (1).pdf#page=32|p. 32]]
+#### Slide 29 e appunti — Funzione costo e aggiornamento · [[10 - Synchro_Kay_example.pdf#page=43|p. 43]]
 - Ipotesi: $f_cT_0\gg1$ e $\theta(t)$ lentamente variabile in $[kT_0,(k+1)T_0]$. Allora l'energia del segnale è $\lVert s_p(t)\rVert^2\approx T_0/2$ (appunti: serve un'ipotesi, altrimenti l'energia dipenderebbe da $\theta(t)$; se $\theta$ varia bruscamente non c'è garanzia che ne sia indipendente).
 - Dalla (11) si costruisce la funzione costo
 
@@ -2844,12 +2853,12 @@ $$\hat\theta_{k+1}:=\hat\theta_k-\alpha\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_c
 
 - Appunti: il PLL è la realizzazione di uno stimatore ML.
 
-#### Slide 30 e appunti — La struttura del PLL · [[Synchro_Kay_example (1).pdf#page=33|p. 33]]
+#### Slide 30 e appunti — La struttura del PLL · [[10 - Synchro_Kay_example.pdf#page=44|p. 44]]
 - La realizzazione pratica della (12) è la struttura PLL della figura: il segnale ricevuto $y_p(t)=\cos(2\pi f_ct+\theta)+$ rumore è moltiplicato per $-\sin(2\pi f_ct+\hat\theta)$ generato dal VCO; il prodotto passa per il **loop filter**, la cui uscita pilota il VCO.
 - Il loop filter è un filtro passa-basso che realizza l'integrale della (12) (appunti: esegue l'integrale).
 - Il **VCO** (voltage controlled oscillator) genera una portante la cui frequenza varia linearmente con l'ampiezza di un segnale di controllo.
 
-#### Slide 31 e appunti — VCO e aggancio · [[Synchro_Kay_example (1).pdf#page=34|p. 34]]
+#### Slide 31 e appunti — VCO e aggancio · [[10 - Synchro_Kay_example.pdf#page=45|p. 45]]
 - Il prodotto tra portante generata e segnale ricevuto, filtrato passa-basso, va al VCO, la cui frequenza istantanea cambia secondo
 
 $$\frac{d\hat\theta(t)}{dt}=\gamma\,c(t)\tag{13}$$
@@ -2862,7 +2871,7 @@ $$\frac{d\hat\theta(t)}{dt}\approx\frac{\hat\theta(t)-\hat\theta(t-\Delta t)}{\D
   che mostra che il PLL realizza una relazione come la (12).
 - Per capire il comportamento del PLL si suppone il segnale ricevuto senza rumore.
 
-#### Slide 32 e appunti — Il termine d'errore · [[Synchro_Kay_example (1).pdf#page=35|p. 35]]
+#### Slide 32 e appunti — Il termine d'errore · [[10 - Synchro_Kay_example.pdf#page=46|p. 46]]
 - Senza rumore, con la formula di Werner $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$:
 
 $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0}^{(k+1)T_0}\big[\sin(4\pi f_ct+\hat\theta_k+\theta(t))+\sin(\hat\theta_k-\theta(t))\big]dt\approx\frac{T_0}{2}\sin(\hat\theta_k-\theta_{k+1})\tag{15}$$
@@ -2870,7 +2879,7 @@ $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0
   (il termine a $2f_c$ ha integrale trascurabile perché $f_cT_0\gg1$; $\theta(t)\approx\theta_{k+1}$ nell'intervallo).
 - $\sin(\hat\theta_k-\theta_{k+1})$ è un buon **indicatore d'errore**: se è positivo $\hat\theta_k$ è maggiore di $\theta_{k+1}$, se è negativo è minore; il modulo dice quanto la stima precedente è lontana da $\theta_{k+1}$. Appunti: se $\hat\theta=\theta$ il PLL è agganciato.
 
-#### Slide 33 — Costas loop · [[Synchro_Kay_example (1).pdf#page=36|p. 36]]
+#### Slide 33 — Costas loop · [[10 - Synchro_Kay_example.pdf#page=47|p. 47]]
 - Il PLL non funziona bene se il segnale d'ingresso ha rapide variazioni d'ampiezza o di fase dovute alla modulazione.
 - Per i segnali modulati in ampiezza si può usare il **Costas loop** (figura): $r(t)$ è moltiplicato per $\cos[2\pi f_ct+\phi_v(t)]$ e per $-\sin[2\pi f_ct+\phi_v(t)]$ (il secondo ottenuto dal primo con uno sfasatore $\pi/2$), ciascun prodotto passa per un LPF dando $e_1(t)$ ed $e_2(t)$; il prodotto $e(t)=e_1(t)\,e_2(t)$ va al loop filter, che produce $v(t)$ e pilota il VCO.
 
@@ -2880,31 +2889,31 @@ $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0
 
 ## Lezione 14 — Segnalazione su canali a banda limitata
 
-*Fonte: signaling_bandlimited_channel_NEW.pdf, versione aggiornata del 23/11 delle slide «Signaling over bandlimited channels»: 59 slide più 2 pagine di soli appunti (61 pagine), con appunti a lezione sulle slide 36, 37, 55, 57, 58, 59 e sulle pagine 38 e 59. Fino a p. 37 il numero di pagina coincide con quello della slide; da p. 39 a p. 58 la slide è la pagina meno 1, e le slide 58–59 sono le pagine 60–61. Gli appunti a mano sulle slide 2, 3, 9, 13, 14, 18 vengono dalla versione precedente (signaling_bandlimited_channel.pdf, 47 slide, in `raw/goodnotes/`), quelli del 19/11 dalla copia (19-11). Le equazioni (1)–(16) sono quelle delle slide.*
+### Canali a banda limitata · [[11 - signaling_bandlimited_channel_NEW.pdf#page=1|p. 1]]
 
 ### Canali a banda limitata e interferenza intersimbolica
 
-#### Slide 2 e appunti — Introduzione (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=2|p. 2]] · appunti [[signaling_bandlimited_channel.pdf#page=2|p. 2]]
+#### Slide 2 e appunti — Introduzione (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=2|p. 2]]
 - Nella trasmissione su canale AWGN non c'è limite sulla banda del canale: $E_b/N_0$ è l'unico fattore che determina le prestazioni del ricevitore.
 - Un canale reale non è solo rumoroso: ha anche **banda finita**. Se un impulso rettangolare, che rappresenta un simbolo, attraversa un canale a banda limitata, all'uscita la sua forma è distorta.
 - Appunti (schizzo): finora il canale era un sommatore, $s(t)+n_p(t)$; adesso è un blocco **canale** seguito dal sommatore del rumore. Il canale non è solo un sommatore: ha una propria risposta impulsiva che modifica lo spettro del segnale in ingresso, e non è un sistema identico.
 
-#### Slide 3 e appunti — Introduzione (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=3|p. 3]] · appunti [[signaling_bandlimited_channel.pdf#page=3|p. 3]]
+#### Slide 3 e appunti — Introduzione (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=3|p. 3]]
 - I lobi laterali dell'impulso distorto sono una sorgente di distorsione detta **interferenza intersimbolica** (ISI), perché degrada i simboli adiacenti.
 - Differenza fondamentale tra ISI e rumore:
   - il **rumore** è indipendente dal segnale trasmesso: il suo effetto compare all'ingresso del ricevitore appena si accende il sistema;
   - l'**ISI dipende dal segnale**: scompare solo quando si spegne il segnale trasmesso (appunti: dipende dal segnale trasmesso, a differenza del rumore termico).
 
-#### Slide 4–5 — Effetto del rumore: perdita di SNR · [[signaling_bandlimited_channel_NEW.pdf#page=4|p. 4]], [[signaling_bandlimited_channel_NEW.pdf#page=5|5]]
+#### Slide 4–5 — Effetto del rumore: perdita di SNR · [[11 - signaling_bandlimited_channel_NEW.pdf#page=4|p. 4]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=5|p. 5]]
 - Un sistema ha BER teorica data dalla curva continua in funzione di $E_b/N_0$; se le prestazioni seguono invece la curva tratteggiata, si ha una **perdita di SNR**, causata da perdite di segnale o da un aumento di rumore o interferenza.
 - Per BER $=10^{-5}$ la curva teorica richiede $E_b/N_0=10$ dB; quella tratteggiata 12 dB: servono **2 dB in più**. È un problema soprattutto per i sistemi limitati in potenza.
 - Figura (slide 5): BER da $1$ a $10^{-5}$ in funzione di $E_b/N_0$ da $-10$ a 12 dB; la curva tratteggiata è la continua traslata di 2 dB a destra.
 
-#### Slide 6–7 — Effetto dell'ISI: BER irriducibile · [[signaling_bandlimited_channel_NEW.pdf#page=6|p. 6]], [[signaling_bandlimited_channel_NEW.pdf#page=7|7]]
+#### Slide 6–7 — Effetto dell'ISI: BER irriducibile · [[11 - signaling_bandlimited_channel_NEW.pdf#page=6|p. 6]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=7|p. 7]]
 - Se il sistema è degradato da rumore **e** ISI (curva tratteggiata della slide 7), nessun aumento di $E_b/N_0$ risolve il problema: la curva presenta un **pavimento** (BER floor, nella figura poco sotto $10^{-4}$, circa $4\cdot10^{-5}$), e aumentare $E_b/N_0$ non serve se il pavimento sta sopra la BER richiesta.
 - Il rimedio è l'**equalizzazione**: poiché l'ISI è causata dal filtraggio nel trasmettitore e nel canale, l'equalizzazione è il processo che inverte questi effetti di filtraggio non ottimi.
 
-#### Slide 8 — Modulazione lineare · [[signaling_bandlimited_channel_NEW.pdf#page=8|p. 8]]
+#### Slide 8 — Modulazione lineare · [[11 - signaling_bandlimited_channel_NEW.pdf#page=8|p. 8]]
 - Forma d'onda trasmessa in banda base complessa per modulazione lineare bidimensionale (PSK o QAM):
 
 $$u(t)=\sum_ns(n)\,g(t-nT)=\Big[\sum_ns(n)\,\delta(t-nT)\Big]\ast g(t)\tag{1}$$
@@ -2913,17 +2922,17 @@ $$u(t)=\sum_ns(n)\,g(t-nT)=\Big[\sum_ns(n)\,\delta(t-nT)\Big]\ast g(t)\tag{1}$$
 - Symbol rate (baud rate) $1/T$, con $T=bT_b$ intervallo di simbolo e $T_b$ intervallo di bit; bit rate $R_b=b/T=(\log_2M)/T$ bit/s.
 - La PAM è il caso particolare della (1) con simboli reali (costellazione monodimensionale).
 
-#### Slide 9 e appunti — Modello del sistema · [[signaling_bandlimited_channel_NEW.pdf#page=9|p. 9]] · appunti [[signaling_bandlimited_channel.pdf#page=9|p. 9]]
+#### Slide 9 e appunti — Modello del sistema · [[11 - signaling_bandlimited_channel_NEW.pdf#page=9|p. 9]]
 - Schema: $s(n)$ (impulsi distanti $T$) → **filtro di trasmissione** $g(t)$ → $u(t)$ (impulsi sagomati) → **canale** $h(t)$, a cui si somma il **rumore** → **filtro di ricezione** $c(t)$ → campionatore a $t=kT$ → **decisore**.
 - Appunti: si fa riferimento solo agli inviluppi complessi; il canale è un sistema non trasparente; il campionatore in prima ipotesi è perfettamente sincronizzato.
 
-#### Slide 10 — Interferenza intersimbolica (1/4) · [[signaling_bandlimited_channel_NEW.pdf#page=10|p. 10]]
+#### Slide 10 — Interferenza intersimbolica (1/4) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=10|p. 10]]
 - Si usa la rappresentazione in banda base complessa di segnali e filtri e si suppone sincronizzazione perfetta.
 - L'inviluppo $u(t)$ è modificato dal canale a banda limitata di risposta impulsiva $h(t)$: il segnale ricevuto in banda base complessa (dopo la downconversion) è $x(t)=u(t)\ast h(t)+n(t)$, con $n(t)$ WGN.
 - In AWGN, con $h(t)=\delta(t)$, il rivelatore ottimo (simbolo per simbolo) è la cascata filtro adattato + campionatore.
 - Su canale a banda limitata si vuole un ricevitore fatto da un filtro lineare (**filtro di ricezione**) di risposta $c(t)$ seguito da un campionatore a rate $1/T$; i campioni di $y(t)$ presi ogni $T$ secondi vanno al decisore.
 
-#### Slide 11–12 — Interferenza intersimbolica (2/4)–(3/4) · [[signaling_bandlimited_channel_NEW.pdf#page=11|p. 11]], [[signaling_bandlimited_channel_NEW.pdf#page=12|12]]
+#### Slide 11–12 — Interferenza intersimbolica (2/4)–(3/4) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=11|p. 11]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=12|p. 12]]
 - A meno di un fattore di scala, il segnale senza rumore all'uscita del filtro di ricezione è
 
 $$y(t)=\sum_ns(n)\,p(t-nT)=\Big[\sum_ns(n)\,\delta(t-nT)\Big]\ast p(t),\qquad p(t)=g(t)\ast h(t)\ast c(t)\tag{2}$$
@@ -2933,7 +2942,7 @@ $$y(t)=\sum_ns(n)\,p(t-nT)=\Big[\sum_ns(n)\,\delta(t-nT)\Big]\ast p(t),\qquad p(
 
 $$p(t)=g(t)\ast h(t)\ast c(t)\tag{3}\qquad\Longleftrightarrow\qquad P(f)=G(f)\,H(f)\,C(f)$$
 
-#### Slide 13 e appunti — Interferenza intersimbolica (4/4) · [[signaling_bandlimited_channel_NEW.pdf#page=13|p. 13]] · appunti [[signaling_bandlimited_channel.pdf#page=13|p. 13]]
+#### Slide 13 e appunti — Interferenza intersimbolica (4/4) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=13|p. 13]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=14|p. 14]]
 - Campionando all'istante $t_k=kT$, $k\in\mathbb Z$ (appunti: si vuole ottenere il simbolo $k$-esimo):
 
 $$y(t_k)=\sum_{n=-\infty}^{+\infty}s(n)\,p[(k-n)T]=s(k)+\sum_{\substack{n=-\infty\\n\neq k}}^{+\infty}s(n)\,p[(k-n)T]$$
@@ -2945,7 +2954,7 @@ $$y(t_k)=\sum_{n=-\infty}^{+\infty}s(n)\,p[(k-n)T]=s(k)+\sum_{\substack{n=-\inft
 
 ### Progetto del segnale a ISI nulla: criterio di Nyquist
 
-#### Slide 14 e appunti — Signal design per ISI nulla (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=14|p. 14]] · appunti [[signaling_bandlimited_channel.pdf#page=14|p. 14]] · appunti del 19/11 [[signaling_bandlimited_channel (19-11).pdf#page=15|p. 15]]
+#### Slide 14 e appunti — Signal design per ISI nulla (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=16|p. 16]]
 - Problema: costruire l'impulso complessivo $p(t)$ dell'intero sistema in modo che il ricevitore possa ricostruire esattamente la sequenza di dati in ingresso al trasmettitore. La segnalazione sul canale a banda limitata diventa senza distorsione: è un **problema di progetto del segnale**.
 - Gli impulsi sovrapposti si configurano in modo che all'uscita del ricevitore non interferiscano tra loro negli istanti di campionamento $t_k=kT$.
 - In tal caso la rivelazione simbolo per simbolo, ottima in AWGN, resta ottima anche sul canale a banda limitata.
@@ -2958,14 +2967,14 @@ $$y(t_k)=\sum_{n=-\infty}^{+\infty}s(n)\,p[(k-n)T]=s(k)+\sum_{\substack{n=-\inft
 >
 > 🧩 Le descrizioni sono mie: Viterbi ed equalizzatori si vedono alla fine di questa lezione, l'OFDM nelle slide non c'è.
 
-#### Slide 15 — Signal design per ISI nulla (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]]
+#### Slide 15 — Signal design per ISI nulla (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=17|p. 17]]
 - Il criterio usato nel progetto del ricevitore è l'eliminazione dell'ISI dalla sequenza campionata $y(t_k)$. Il **criterio di Nyquist** richiede
 
 $$p(kT-nT)=\begin{cases}1&n=k\\0&n\neq k\end{cases}\tag{4}$$
 
 - Un impulso che soddisfa la (4) si chiama **impulso di Nyquist**. Non è unico: molte forme d'impulso soddisfano il criterio.
 
-#### Slide 16 — Il criterio nel dominio della frequenza (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=16|p. 16]]
+#### Slide 16 — Il criterio nel dominio della frequenza (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=18|p. 18]]
 - Il titolo di questa slide e della successiva è «impulso di Nyquist ideale per la trasmissione dati **in banda base** senza distorsione».
 - Treno periodico di delta distanti $T$:
 
@@ -2978,14 +2987,14 @@ $$R_s\sum_{k=-\infty}^{+\infty}P(f-kR_s)=1$$
 
   con $R_s=1/T$ symbol rate in simboli/s. (La slide dice «trasformando la (16)»: si riferisce all'uguaglianza appena scritta.)
 
-#### Slide 17 — Il criterio nel dominio della frequenza (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=17|p. 17]]
+#### Slide 17 — Il criterio nel dominio della frequenza (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=19|p. 19]]
 - La condizione per ISI nulla in frequenza è
 
 $$\sum_{k=-\infty}^{+\infty}P(f-kR_s)=T\tag{6}$$
 
 - **Criterio di Nyquist per la trasmissione in banda base senza distorsione**, nel dominio della frequenza: $P(f)$ elimina l'ISI per campioni presi a intervalli $T$ se soddisfa la (6). $P(f)$ si riferisce all'intero sistema: filtro di trasmissione, canale e filtro di ricezione.
 
-#### Slide 18–19 e appunti — Impulso di Nyquist ideale (1/4)–(2/4) · [[signaling_bandlimited_channel_NEW.pdf#page=18|p. 18]], [[signaling_bandlimited_channel_NEW.pdf#page=19|19]] · appunti [[signaling_bandlimited_channel.pdf#page=18|p. 18]]
+#### Slide 18–19 e appunti — Impulso di Nyquist ideale (1/4)–(2/4) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=20|p. 20]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=21|p. 21]]
 - Il modo più semplice di soddisfare la (6) è uno spettro rettangolare:
 
 $$P(f)=T\,\text{rect}\Big(\frac{f}{1/T}\Big)\tag{7}$$
@@ -3006,17 +3015,17 @@ $$P(f)=T\,\text{rect}\Big(\frac{f}{1/T}\Big)\tag{7}$$
 > - Lettura con i gradi di libertà (Lezione 12): un segnale di banda $W$ e durata $T_0$ ha $2WT_0$ dimensioni reali, cioè porta al più $2W$ valori indipendenti al secondo; per $\frac1T$ simboli al secondo serve $2W\ge\frac1T$.
 > - Esempio: la sequenza più «veloce», $+1,-1,+1,-1,\dots$, è un'oscillazione di periodo $2T$, cioè di frequenza $\frac1{2T}$: nessuna sequenza chiede frequenze più alte.
 
-#### Slide 20–21 — Impulso di Nyquist ideale (3/4)–(4/4) · [[signaling_bandlimited_channel_NEW.pdf#page=20|p. 20]], [[signaling_bandlimited_channel_NEW.pdf#page=21|21]]
+#### Slide 20–21 — Impulso di Nyquist ideale (3/4)–(4/4) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=22|p. 22]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=24|p. 24]]
 - $p(t)$ è la risposta impulsiva di un **filtro passa-basso** ideale con risposta in ampiezza $1/(2W_N)$ nella sua banda passante (*passband*, le frequenze che lascia passare: $|f|<W_N$) e banda $W_N$.
 - $p(t)$ ha il picco nell'origine e si annulla nei multipli interi di $T$: se $y(t)$ è campionato in $t=0,\pm T,\pm2T,\dots$, gli impulsi $s(n)\,p(t-nT)$ non interferiscono tra loro.
 - Figura (slide 21): modulazione binaria, somma di sinc per la sequenza di bit 1011010; in ogni istante di campionamento conta solo l'impulso centrato lì.
 
-#### Slide 22 — Difficoltà pratiche (1/3) · [[signaling_bandlimited_channel_NEW.pdf#page=22|p. 22]]
+#### Slide 22 — Difficoltà pratiche (1/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=25|p. 25]]
 - L'impulso di Nyquist ideale è economico in banda (ISI nulla con la minima banda possibile), ma ha due difficoltà pratiche:
   - richiede $|P(f)|$ piatto da $-W_N$ a $+W_N$ e nullo altrove: è **fisicamente irrealizzabile** (non causale), perché le transizioni brusche a $\pm W_N$ violano il **criterio di Paley-Wiener**;
   - $p(t)$ decresce come $1/|t|$ per $|t|$ grande: decadimento lento, dovuto anch'esso alla discontinuità di $P(f)$ in $\pm W_N$. Non c'è praticamente margine d'errore sugli istanti di campionamento.
 
-#### Slide 23–24 — Difficoltà pratiche (2/3)–(3/3): errore di timing · [[signaling_bandlimited_channel_NEW.pdf#page=23|p. 23]], [[signaling_bandlimited_channel_NEW.pdf#page=24|24]]
+#### Slide 23–24 — Difficoltà pratiche (2/3)–(3/3): errore di timing · [[11 - signaling_bandlimited_channel_NEW.pdf#page=26|p. 26]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=27|p. 27]]
 - Si campiona in $t_k=kT+\Delta t$, con $\Delta t$ errore di timing; ci si concentra sull'intervallo di simbolo $[0,T)$, cioè $k=0$, e senza rumore:
 
 $$y(t_0)=y(\Delta t)=\sum_{n=-\infty}^{+\infty}s(n)\,p(\Delta t-nT)\tag{8}$$
@@ -3031,14 +3040,14 @@ $$y(\Delta t)=s(0)\,\text{sinc}\Big(\frac{\Delta t}{T}\Big)+\sum_{n\neq0}s(n)\,\
 
 ### Lo spettro a coseno rialzato
 
-#### Slide 25 — Raised cosine (1/5) · [[signaling_bandlimited_channel_NEW.pdf#page=25|p. 25]]
+#### Slide 25 — Raised cosine (1/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]]
 - Si superano le difficoltà estendendo la banda dal minimo $W_N=R_s/2=1/(2T)$ a un valore regolabile tra $W_N$ e $2W_N$.
 - Un decadimento più rapido nel tempo implica un decadimento più lento in frequenza ⇒ serve **banda in eccesso** oltre il minimo di Nyquist: si scambia banda per un progetto più robusto agli errori di timing.
 - Si impone a $P(f)$ una condizione più stringente di quella dell'impulso ideale:
 
 $$P(f)+P\Big(f-\frac1T\Big)+P\Big(f+\frac1T\Big)=T,\qquad f\in\Big(-\frac1{2T},\frac1{2T}\Big)\tag{10}$$
 
-#### Slide 26–27 — Raised cosine (2/5)–(3/5) · [[signaling_bandlimited_channel_NEW.pdf#page=26|p. 26]], [[signaling_bandlimited_channel_NEW.pdf#page=27|27]]
+#### Slide 26–27 — Raised cosine (2/5)–(3/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=29|p. 29]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]]
 - Una forma con molte proprietà desiderabili è lo **spettro a coseno rialzato**: una parte piatta e una parte di roll-off sinusoidale,
 
 $$P(f)=\begin{cases}T,&|f|\le\dfrac{1-\alpha}{2T}\\[2mm]\dfrac T2\Big[1-\sin\Big(\big(|f|-\tfrac1{2T}\big)\dfrac{\pi T}{\alpha}\Big)\Big],&\dfrac{1-\alpha}{2T}\le|f|<\dfrac{1+\alpha}{2T}\\[2mm]0,&|f|\ge\dfrac{1+\alpha}{2T}\end{cases}$$
@@ -3048,17 +3057,17 @@ $$P(f)=\begin{cases}T,&|f|\le\dfrac{1-\alpha}{2T}\\[2mm]\dfrac T2\Big[1-\sin\Big
 
 $$p(t)=\text{sinc}\Big(\frac tT\Big)\,\frac{\cos(\pi\alpha t/T)}{1-(2\alpha t/T)^2}$$
 
-#### Slide 28–29 — Raised cosine (4/5)–(5/5) · [[signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]], [[signaling_bandlimited_channel_NEW.pdf#page=29|29]]
+#### Slide 28–29 — Raised cosine (4/5)–(5/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=31|p. 31]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]
 - Figura (slide 28), modulazione binaria ($T=T_b$): (a) risposta in frequenza e (b) risposta impulsiva per diversi roll-off.
 - $p(t)$ è il prodotto di due fattori: $\text{sinc}(t/T)$, che garantisce gli zeri negli istanti $t=kT$, e un secondo fattore che decresce come $1/|t|^2$ per $|t|$ grande e riduce molto le code rispetto all'impulso ideale: la trasmissione diventa relativamente insensibile agli errori di campionamento.
 - Queste due proprietà sono molto utili per estrarre dal segnale ricevuto l'informazione di timing ai fini della sincronizzazione. Il prezzo è una banda maggiore di quella del canale di Nyquist ideale ($\alpha=0$).
 
-#### Slide 30 — Osservazioni: filtri a radice di Nyquist · [[signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]]
+#### Slide 30 — Osservazioni: filtri a radice di Nyquist · [[11 - signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=35|p. 35]]
 - Il criterio di Nyquist riguarda la cascata di filtro di trasmissione, canale e filtro di ricezione; ma il canale di solito non è sotto controllo.
 - In pratica si progettano trasmettitore e ricevitore in modo che $G(f)\,C(f)$ sia di Nyquist, e l'ISI introdotta dal canale la tratta separatamente un **equalizzatore**.
 - Scelta tipica: $G(f)$ e $C(f)$ radici quadrate (in frequenza) di uno spettro di Nyquist: **filtri a radice di Nyquist** (square-root Nyquist).
 
-#### Slide 31 — Filtri a radice di coseno rialzato · [[signaling_bandlimited_channel_NEW.pdf#page=31|p. 31]]
+#### Slide 31 — Filtri a radice di coseno rialzato · [[11 - signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=37|p. 37]]
 - Si sceglie il filtro di ricezione **adattato** al filtro di trasmissione:
 
 $$c(t)=g^\ast(-t)\qquad\Longleftrightarrow\qquad C(f)=G^\ast(f)$$
@@ -3076,7 +3085,9 @@ $$G(f)=\sqrt{P_{RC}(f)}\,e^{j\phi(f)},\qquad C(f)=\sqrt{P_{RC}(f)}\,e^{-j\phi(f)
 - Scelta usuale: $\phi(f)=0$ ⇒ $g(t)$ reale e pari, $c(t)=g(t)$ (reso causale con un troncamento e un ritardo, cioè una fase lineare).
 - $p_{RC}(t)$ è un impulso di Nyquist; l'impulso RRC $g(t)$ da solo **no**.
 
-#### Slide 32 — Efficienza di banda con ISI nulla · [[signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]
+- Negli appunti il filtro a fase nulla ha risposta reale e pari, quindi si estende anche ai tempi negativi. Lo si tronca e lo si ritarda. Il ritardo introduce fase lineare senza modificare il modulo della risposta del filtro già troncato.
+
+#### Slide 32 — Efficienza di banda con ISI nulla · [[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=39|p. 39]]
 - In assenza di ISI l'efficienza di banda è $\eta_B=R_b/W$ (bit/s/Hz): $\eta_B=2\log_2M$ per modulazione lineare monodimensionale, $\eta_B=\log_2M$ per bidimensionale (Lezione 12).
 - Noti $R_b$ ed $\eta_B$, la banda (monolatera) minima richiesta in assenza di ISI è $W=R_b/\eta_B$; con impulsi a coseno rialzato questa banda si espande della banda in eccesso (roll-off $\alpha$), e la banda effettiva è
 
@@ -3084,14 +3095,16 @@ $$W_{actual}=(1+\alpha)\,\frac{R_b}{\eta_B}$$
 
 ### Equalizzazione
 
-#### Slide 33 — Problemi nel soddisfare la condizione di ISI nulla · [[signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]
+#### Slide 33 — Problemi nel soddisfare la condizione di ISI nulla · [[11 - signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=42|p. 42]]
 - Progettare il sistema con il criterio di Nyquist ha due limiti pratici:
   - la risposta $h(t)$ del canale deve essere nota al trasmettitore, per fare in modo che $g(t)\ast h(t)\ast c(t)$ sia un coseno rialzato; in molti scenari non sono disponibili stime affidabili di $h(t)$ al trasmettitore;
   - i filtri di trasmissione e ricezione vanno progettati sulla risposta del canale, cosa irragionevole in ambienti tempo-varianti.
 - In pratica si può rinunciare alla condizione di ISI nulla ⇒ serve un **equalizzatore** al ricevitore.
 - Si chiama **equalizzazione** qualunque tecnica di elaborazione o filtraggio progettata per eliminare o ridurre l'ISI.
 
-#### Slide 34–35 — Tipi di equalizzatori · [[signaling_bandlimited_channel_NEW.pdf#page=34|p. 34]], [[signaling_bandlimited_channel_NEW.pdf#page=35|35]]
+- Appunti. Il ricevitore confronta il training noto con quello ricevuto e stima $h(t)$. Al trasmettitore questa osservazione manca. Per progettare $g(t)$ può usare un training in direzione inversa se il canale è reciproco e non cambia nel frattempo. In alternativa il ricevitore restituisce la stima su un canale di feedback affidabile. Una stima errata porta a progettare il filtro per un canale diverso.
+
+#### Slide 34–35 — Tipi di equalizzatori · [[11 - signaling_bandlimited_channel_NEW.pdf#page=43|p. 43]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=45|p. 45]]
 - L'equalizzazione si divide in **lineare** e **non lineare**.
 - Le tecniche lineari, come **zero-forcing (ZF)** e **minimum mean-square error (MMSE)**, sono le più semplici da realizzare e da capire, ma in genere soffrono di più **amplificazione del rumore**.
 - Tra le non lineari la più comune è la **decision-feedback equalization (DFE)**, abbastanza semplice e di solito efficace; su canali a basso SNR soffre di **propagazione degli errori** quando i bit sono decisi in modo errato.
@@ -3100,7 +3113,7 @@ $$W_{actual}=(1+\alpha)\,\frac{R_b}{\eta_B}$$
 
 ### Equalizzazione a spaziatura frazionaria
 
-#### Slide 36 e appunti — Equalizzazione frazionaria (1/5): il sistema · [[signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]]
+#### Slide 36 e appunti — Equalizzazione frazionaria (1/5): il sistema · [[11 - signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]]
 - Sistema di trasmissione in banda base: $s(n)$ → filtro di trasmissione $g(t)$ → canale $h(t)$ → $+\,w(t)$ → filtro di ricezione $c(t)$ → $r(t)$ → campionatore → **equalizzatore** (EQ) → $z(k)$.
 - La parte senza rumore di $r(t)$ è
 
@@ -3109,7 +3122,7 @@ $$y(t)=\sum_{n=-\infty}^{+\infty}s(n)\,p(t-nT),\qquad p(t)\triangleq g(t)\ast h(
 - $g(t)$ e $c(t)$ sono i filtri RRC, progettati senza conoscere il canale; l'equalizzatore si occupa dell'ISI introdotta da $h(t)$.
 - Appunti: l'EQ «è un filtro digitale»; sulla formula di $y(t)$, «ipotesi di modulazione lineare». Accanto al titolo: la complessità dell'algoritmo di Viterbi introduce latenza, è lineare in $K$ ed esponenziale in $L$.
 
-#### Slide 37 e appunti — Equalizzazione frazionaria (2/5): ISI introdotta dal canale · [[signaling_bandlimited_channel_NEW.pdf#page=37|p. 37]], [[signaling_bandlimited_channel_NEW.pdf#page=38|38]]
+#### Slide 37 e appunti — Equalizzazione frazionaria (2/5): ISI introdotta dal canale · [[11 - signaling_bandlimited_channel_NEW.pdf#page=47|p. 47]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=48|p. 48]]
 - L'impulso complessivo comprende anche il canale, $p(t)=g(t)\ast h(t)\ast c(t)$: anche se $p_{RC}(t)=g(t)\ast c(t)$ è un impulso di Nyquist, $p(mT)$ non è necessariamente nullo per $m\neq0$.
 - Si suppone $p(t)=0$ fuori da $[0,LT]$: l'impulso complessivo ha **memoria finita** di $L$ intervalli di simbolo (dopo troncamento e un ritardo opportuno). Appunti: «stiamo assumendo che il canale abbia memoria finita».
 - In $t_k=kT$ i termini non nulli soddisfano $0\le(k-n)T\le LT\iff k-L\le n\le k$. Con il cambio d'indice $m=k-n$ ($n=k\Rightarrow m=0$, $n=k-L\Rightarrow m=L$):
@@ -3120,15 +3133,19 @@ $$y(kT)=\sum_{n=k-L}^ks(n)\,p\big((k-n)T\big)=\sum_{m=0}^Ls(k-m)\,p(mT)$$
 
 $$y(k)=\underbrace{s(k)p(0)}_{\text{segnale utile}}+\underbrace{\sum_{m=1}^Ls(k-m)\,p(m)}_{\text{ISI}}$$
 
-- Pagina di appunti (p. 38): $y(t)=\sum_ms(m)p(t-mT)$; si campiona il segnale al baud rate, $t_k=kT$: $y(t_k)=y(kT)=\sum_ms(m)\,p[(k-m)T]$; se $p(t)\neq0$ solo per $t\in[0,LT]$, allora $0\le k-m\le L$.
+- Appunti: $y(t)=\sum_ms(m)p(t-mT)$; si campiona il segnale al baud rate, $t_k=kT$: $y(t_k)=y(kT)=\sum_ms(m)\,p[(k-m)T]$; se $p(t)\neq0$ solo per $t\in[0,LT]$, allora $0\le k-m\le L$.
 
-#### Slide 38 — Equalizzazione frazionaria (3/5): perché sovracampionare · [[signaling_bandlimited_channel_NEW.pdf#page=39|p. 39]]
+#### Slide 38 — Equalizzazione frazionaria (3/5): perché sovracampionare · [[11 - signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=50|p. 50]]
 - Esempio con $L=1$: si cerca un equalizzatore che agisca sui campioni di **un** intervallo di simbolo, con guadagno utile unitario e ISI nulla.
 - **Campionamento al symbol rate ($S=1$)**: $z(k)=c^\ast y(k)=c^\ast p(0)\,s(k)+c^\ast p(1)\,s(k-1)$, con le condizioni $c^\ast p(0)=1$ e $c^\ast p(1)=0$: 1 incognita, 2 equazioni. Si risolve solo se $p(1)=0$: lo scalare $c$ moltiplica segnale utile e ISI per lo **stesso fattore**, quindi il loro rapporto non può cambiare.
 - **Sovracampionamento ($S=2$)**: figura nel piano (1° campione, 2° campione) con i vettori $\mathbf p_0$, $\mathbf p_1$ e $\mathbf c$: $\mathbf c\perp\mathbf p_1$ cancella l'ISI, mentre $\mathbf c^H\mathbf p_0\neq0$.
 - Con $S$ campioni per intervallo, $\mathbf c\in\mathbb C^S$ ha $S$ incognite per $L+1$ equazioni: in generale serve $S\ge L+1$.
 
-#### Slide 39 — Equalizzazione frazionaria (4/5): campionamento frazionario · [[signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]
+![[tsd-11-p49.png|640]]
+
+*Nel disegno il secondo campione fornisce una nuova componente della stessa osservazione. Il vincolo $\mathbf c^H\mathbf p_1=0$ fissa la direzione ortogonale all’interferente. Resta da scalare il vettore fino a $\mathbf c^H\mathbf p_0=1$, possibile se il segnale utile non è parallelo all’interferente.*
+
+#### Slide 39 — Equalizzazione frazionaria (4/5): campionamento frazionario · [[11 - signaling_bandlimited_channel_NEW.pdf#page=51|p. 51]]
 - In un **equalizzatore a spaziatura frazionaria** (*fractionally spaced equalizer*) si prendono $S>1$ campioni per intervallo di simbolo:
 
 $$t_{k,\ell}\triangleq kT+\ell T_c,\qquad\ell=0,1,\dots,S-1,\qquad T_c=\frac TS$$
@@ -3138,7 +3155,7 @@ $$t_{k,\ell}\triangleq kT+\ell T_c,\qquad\ell=0,1,\dots,S-1,\qquad T_c=\frac TS$
 
 $$y(kT+\ell T_c)=\sum_{n=k-L}^ks(n)\,p\big((k-n)T+\ell T_c\big)=\sum_{m=0}^Ls(k-m)\,p(mT+\ell T_c)$$
 
-#### Slide 40 — Equalizzazione frazionaria (5/5): modello vettoriale · [[signaling_bandlimited_channel_NEW.pdf#page=41|p. 41]]
+#### Slide 40 — Equalizzazione frazionaria (5/5): modello vettoriale · [[11 - signaling_bandlimited_channel_NEW.pdf#page=52|p. 52]]
 - Si raccolgono gli $S$ campioni nel vettore $\mathbf y(k)\triangleq[y(kT),\ y(kT+T_c),\ \dots,\ y(kT+(S-1)T_c)]^T\in\mathbb C^{S\times1}$.
 - Per $m=0,1,\dots,L$ si definiscono i vettori dell'impulso campionato $\mathbf p_m\triangleq[p(mT),\ p(mT+T_c),\ \dots,\ p(mT+(S-1)T_c)]^T$.
 - Il segnale ricevuto segue il **modello vettoriale dell'ISI**
@@ -3147,7 +3164,7 @@ $$\mathbf y(k)=\underbrace{s(k)\,\mathbf p_0}_{\text{segnale utile}}+\underbrace
 
 ### Equalizzatori lineari: zero-forcing e MMSE
 
-#### Slide 41 — Equalizzazione zero-forcing (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=42|p. 42]]
+#### Slide 41 — Equalizzazione zero-forcing (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=53|p. 53]]
 - L'equalizzatore usa un vettore di coefficienti $\mathbf c\in\mathbb C^{S\times1}$ e produce
 
 $$z(k)=\mathbf c^H\mathbf y(k)=s(k)\,\mathbf c^H\mathbf p_0+\sum_{m=1}^Ls(k-m)\,\mathbf c^H\mathbf p_m$$
@@ -3155,7 +3172,7 @@ $$z(k)=\mathbf c^H\mathbf y(k)=s(k)\,\mathbf c^H\mathbf p_0+\sum_{m=1}^Ls(k-m)\,
 - Il criterio **zero-forcing** (ZF) richiede $\mathbf c^H\mathbf p_0=1$ (guadagno unitario sul segnale utile) e $\mathbf c^H\mathbf p_m=0$, $m=1,\dots,L$ (ISI nulla).
 - Con $\mathbf P\triangleq[\mathbf p_0\ \mathbf p_1\ \cdots\ \mathbf p_L]\in\mathbb C^{S\times(L+1)}$ ed $\mathbf e_1\triangleq[1,0,\dots,0]^T$, i vincoli ZF si scrivono $\mathbf P^H\mathbf c=\mathbf e_1$.
 
-#### Slide 42 — Equalizzazione zero-forcing (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=43|p. 43]]
+#### Slide 42 — Equalizzazione zero-forcing (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=54|p. 54]]
 - Tra gli equalizzatori che soddisfano $\mathbf P^H\mathbf c=\mathbf e_1$ si sceglie quello di **norma euclidea minima**: $\min_{\mathbf c}\lVert\mathbf c\rVert^2$ con $\mathbf P^H\mathbf c=\mathbf e_1$.
 - Se $S\ge L+1$ e $\mathbf P$ ha rango pieno per colonne, la soluzione è
 
@@ -3164,7 +3181,7 @@ $$\mathbf c_{ZF}=(\mathbf P^H)^\dagger\mathbf e_1=\mathbf P(\mathbf P^H\mathbf P
   dove $\dagger$ indica la pseudoinversa di Moore-Penrose.
 - Con il rumore, $\mathbf r(k)=\mathbf y(k)+\mathbf n(k)$, l'uscita contiene $\mathbf c^H\mathbf n(k)$, di potenza $E\{\lvert\mathbf c^H\mathbf n(k)\rvert^2\}=\mathbf c^H\mathbf R_{nn}\mathbf c$, con $\mathbf R_{nn}\triangleq E\{\mathbf n(k)\mathbf n^H(k)\}$. I vincoli ZF possono portare ad **amplificazione del rumore**.
 
-#### Slide 43 — Equalizzazione MMSE (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=44|p. 44]]
+#### Slide 43 — Equalizzazione MMSE (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=55|p. 55]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=56|p. 56]]
 - Per tenere conto del rumore si considerano $\mathbf r(k)=\mathbf y(k)+\mathbf n(k)$ e $z(k)=\mathbf c^H\mathbf r(k)$.
 - Il criterio **MMSE** minimizza l'errore quadratico medio di stima
 
@@ -3176,7 +3193,7 @@ $$J(\mathbf c)=E\{(\mathbf c^H\mathbf r-s)(\mathbf r^H\mathbf c-s^\ast)\}=\mathb
 
   con $\mathbf R_{rr}\triangleq E\{\mathbf r(k)\mathbf r^H(k)\}$ e $\sigma_s^2\triangleq E\{\lvert s(k)\rvert^2\}$.
 
-#### Slide 44 — Equalizzazione MMSE (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=45|p. 45]]
+#### Slide 44 — Equalizzazione MMSE (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=57|p. 57]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=58|p. 58]]
 - Ipotesi: simboli a media nulla, incorrelati nel tempo e indipendenti dal rumore. Allora
 
 $$E\{\mathbf r(k)s^\ast(k)\}=E\Big\{\Big[s(k)\mathbf p_0+\sum_{m=1}^Ls(k-m)\mathbf p_m+\mathbf n(k)\Big]s^\ast(k)\Big\}=\sigma_s^2\,\mathbf p_0$$
@@ -3186,9 +3203,17 @@ $$E\{\mathbf r(k)s^\ast(k)\}=E\Big\{\Big[s(k)\mathbf p_0+\sum_{m=1}^Ls(k-m)\math
 
 $$\mathbf c_{MMSE}=\sigma_s^2\,\mathbf R_{rr}^{-1}\mathbf p_0$$
 
+- Appunti. A basso SNR forzare l’ISI a zero rischia di amplificare il rumore. Il criterio MMSE pesa insieme entrambi gli effetti. Nella correlazione incrociata il rumore non contribuisce perché indipendente dal simbolo, i simboli passati non contribuiscono perché incorrelati e resta solo $E\{s(k)s^\ast(k)\}\mathbf p_0$.
+
+- A SNR elevato il peso del rumore diminuisce e le prestazioni si avvicinano allo ZF quando quest’ultimo è realizzabile. Per stimare $\mathbf R_{rr}$ dai vettori ricevuti si accumulano i prodotti esterni in un buffer e si divide per il numero di osservazioni. Non occorre il training per questa sola stima.
+
+$$\widehat{\mathbf R}_{rr}=\frac1K\sum_{k=0}^{K-1}\mathbf r(k)\mathbf r^H(k).$$
+
+- Il rumore bianco aggiunge un termine proporzionale all’identità alla matrice teorica. Quando la sua potenza diventa trascurabile occorre verificare l’invertibilità.
+
 ### Stima di sequenza a massima verosimiglianza
 
-#### Slide 45 — MLSE (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]]
+#### Slide 45 — MLSE (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=59|p. 59]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=61|p. 61]]
 - La MLSE evita l'amplificazione del rumore perché non usa un filtro equalizzatore: stima la **sequenza** dei simboli trasmessi.
 - Inviluppo trasmesso $u(t)=\sum_ns(n)\,g(t-nT)$; uscita del canale senza rumore
 
@@ -3197,12 +3222,12 @@ $$y(t)=\sum_ns(n)\,q(t-nT)\tag{11}$$
   con $q(t)=g(t)\ast h(t)$, risposta combinata di sagomatura e canale.
 - In pratica $q(t)$ è causale e a memoria finita: $q(t)\equiv0$ per $t\notin[0,LT]$, con $L$ memoria del canale in intervalli di simbolo.
 
-#### Slide 46 — MLSE (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=47|p. 47]]
+#### Slide 46 — MLSE (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=62|p. 62]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=64|p. 64]]
 - Noto $q(t)$, la MLSE sceglie la sequenza di simboli che massimizza la verosimiglianza del segnale ricevuto.
 - Lavora su trasmissioni successive viste come un unico «simbolo a blocco»: per un messaggio di $K+1$ simboli di una costellazione di cardinalità $M$ bisogna scegliere tra $M^{K+1}$ messaggi. Con la forza bruta, 1000 simboli QPSK richiedono una complessità $4^{1000}$.
 - Si considera il blocco $\mathbf s=[s(0),s(1),\dots,s(K)]^T$ trasmesso per $t\in[0,KT]$.
 
-#### Slide 47 — Il criterio MLSE (1/3) · [[signaling_bandlimited_channel_NEW.pdf#page=48|p. 48]]
+#### Slide 47 — Il criterio MLSE (1/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=65|p. 65]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=66|p. 66]]
 - Il logaritmo del rapporto di verosimiglianza (*log-likelihood ratio*) della sequenza $\mathbf s$ è (vedi la rivelazione)
 
 $$\lambda(y)=\text{Re}\big(\langle r(t),y(t)\rangle\big)-\frac12\lVert y(t)\rVert^2\tag{12}$$
@@ -3218,7 +3243,7 @@ $$\lambda(y)=\text{Re}\Big(\int_{\mathcal T}r(t)\,y^\ast(t)\,dt\Big)-\frac12\int
 >
 > e notando che $\lVert r\rVert^2$ è lo stesso per tutte le candidate, minimizzare la distanza equivale a massimizzare la (12). Il termine $\text{Re}\langle r,y\rangle$ premia le sequenze la cui forma d'onda somiglia al ricevuto; $-\frac12\lVert y\rVert^2$ penalizza quelle molto energetiche, che altrimenti vincerebbero solo perché «grandi». È la rivelazione a minima distanza, con l'intera sequenza al posto del singolo simbolo e l'ISI già dentro $y(t)$ tramite $q(t)$; con sequenze equiprobabili è anche la regola che minimizza la probabilità di sbagliare la sequenza.
 
-#### Slide 48 — Il criterio MLSE (2/3) · [[signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]]
+#### Slide 48 — Il criterio MLSE (2/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=67|p. 67]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=68|p. 68]]
 - Sostituendo $y(t)$:
 
 $$\lambda(y)=\sum_{n=0}^K\text{Re}\Big(s^\ast(n)\int_{\mathcal T}r(t)\,q^\ast(t-nT)\,dt\Big)-\frac12\sum_{n=0}^K\sum_{m=0}^Ks(n)\,s^\ast(m)\int_{\mathcal T}q(t-nT)\,q^\ast(t-mT)\,dt\tag{14}$$
@@ -3227,7 +3252,7 @@ $$\lambda(y)=\sum_{n=0}^K\text{Re}\Big(s^\ast(n)\int_{\mathcal T}r(t)\,q^\ast(t-
 
 $$\alpha(n)\triangleq\int_{\mathcal T}r(t)\,q^\ast(t-nT)\,dt,\qquad\beta_{m,n}\triangleq\int_{\mathcal T}q(t-nT)\,q^\ast(t-mT)\,dt$$
 
-#### Slide 49 — Il criterio MLSE (3/3) · [[signaling_bandlimited_channel_NEW.pdf#page=50|p. 50]]
+#### Slide 49 — Il criterio MLSE (3/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=69|p. 69]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=70|p. 70]]
 - $\alpha(n)$ si ottiene passando $r(t)$ in un filtro adattato di risposta $q^\ast(-t)$ e campionandone l'uscita in $t_n=nT$.
 - $\beta_{m,n}$ dipende da $m$ e $n$ separatamente, ma con $\mathcal T$ abbastanza lungo $\beta_{m,n}=\beta_{m-n}$.
 - La regola MLSE è
@@ -3236,7 +3261,7 @@ $$\hat{\mathbf s}=\arg\max_{\mathbf s}\Big\{\text{Re}\Big[\sum_{n=0}^Ks^\ast(n)\
 
 - La complessità cresce esponenzialmente con il numero di simboli trasmessi. L'**algoritmo di Viterbi** la riduce: diventa esponenziale nella memoria del canale ma lineare nel numero (di solito molto maggiore) di simboli.
 
-#### Slide 50 — Il rivelatore di sequenza ML · [[signaling_bandlimited_channel_NEW.pdf#page=51|p. 51]]
+#### Slide 50 — Il rivelatore di sequenza ML · [[11 - signaling_bandlimited_channel_NEW.pdf#page=71|p. 71]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=72|p. 72]]
 - Per la regola MLSE serve prima la sequenza $\alpha(n)$, uscita di un unico filtro adattato.
 - Poi bisogna massimizzare $\lambda(y)\triangleq\text{Re}\big[\sum_ns^\ast(n)\alpha(n)\big]-\frac12\sum_n\sum_ms(n)s^\ast(m)\beta(m-n)$ su tutte le sequenze: il filtro adattato è seguito da un processore, il **rivelatore di sequenza ML**, che sceglie tra le $M^{K+1}$ sequenze quella che massimizza $\lambda(y)$.
 - L'algoritmo di Viterbi fa questa scelta in modo efficiente: si applica ai problemi di massimo (o minimo) formulabili come ricerca del cammino di lunghezza massima (o minima) in un traliccio finito.
@@ -3247,12 +3272,12 @@ $$\hat{\mathbf s}=\arg\max_{\mathbf s}\Big\{\text{Re}\Big[\sum_{n=0}^Ks^\ast(n)\
 
 ### L'algoritmo di Viterbi
 
-#### Slide 51 — Algoritmo di Viterbi (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=52|p. 52]]
+#### Slide 51 — Algoritmo di Viterbi (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=73|p. 73]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=74|p. 74]]
 - L'algoritmo di Viterbi (VA) cerca, tra i cammini che attraversano un **traliccio** (trellis) da sinistra a destra, quello di metrica massima o minima.
 - Figura: traliccio con stati $\{S_i\}_{i=1}^{N_\sigma}$, $N_\sigma=4$, e profondità $K=6$ (da $k=0$ a $k=K$).
 - A ogni ramo è associata una **metrica di ramo** (etichetta). Le metriche sono **additive**: la metrica di due rami adiacenti è la somma delle due.
 
-#### Slide 52 — Algoritmo di Viterbi (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=53|p. 53]]
+#### Slide 52 — Algoritmo di Viterbi (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=75|p. 75]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=76|p. 76]]
 - La metrica totale di un cammino è la somma delle etichette dei suoi rami; si cerca il cammino di metrica totale massima (o minima).
 - Con $\sigma_k$ stato al tempo $k$ (valori in $\{S_i\}_{i=1}^{N_\sigma}$) e $m(\sigma_k,\sigma_{k+1})$ metrica del ramo $\sigma_k\to\sigma_{k+1}$, si massimizza (o minimizza)
 
@@ -3261,7 +3286,7 @@ $$\lambda(\sigma_0,\sigma_1,\dots,\sigma_K)\triangleq\sum_{k=0}^{K-1}m(\sigma_k,
   su tutte le $(\sigma_0,\dots,\sigma_K)$.
 - Forza bruta: si valutano tutti i valori possibili e si sceglie il massimo: complessità alta (esponenziale in $K$) e ritardo di decisione alto (si decide solo dopo aver calcolato tutta la sequenza, ritardo $K$).
 
-#### Slide 53–54 — I passi chiave: add, compare, select · [[signaling_bandlimited_channel_NEW.pdf#page=54|p. 54]], [[signaling_bandlimited_channel_NEW.pdf#page=55|55]]
+#### Slide 53–54 — I passi chiave: add, compare, select · [[11 - signaling_bandlimited_channel_NEW.pdf#page=77|p. 77]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=79|p. 79]]
 - Il VA riduce molto la complessità, che diventa **lineare in $K$**. Una versione detta **VA troncato** permette ritardi molto minori di $K$.
 - I passi chiave sono **Add, Compare, Select (ACS)**. Per ogni stato $\sigma_{k+1}$:
   - **add**: somma la metrica accumulata nello stato $\sigma_k$ e la metrica del ramo;
@@ -3271,7 +3296,7 @@ $$\lambda(\sigma_0,\sigma_1,\dots,\sigma_K)\triangleq\sum_{k=0}^{K-1}m(\sigma_k,
 
 ### Memoria del canale e coefficienti β(ℓ)
 
-#### Slide 55 e appunti — Memoria del canale e coefficienti β(ℓ) (1/2) · [[signaling_bandlimited_channel_NEW.pdf#page=56|p. 56]]
+#### Slide 55 e appunti — Memoria del canale e coefficienti β(ℓ) (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]]
 - Appunti accanto al titolo: si tratta di interpretare il problema in termini dell'algoritmo di Viterbi.
 - Con il cambio di variabile $u=t-nT$:
 
@@ -3285,7 +3310,7 @@ $$r_q(\tau)\triangleq q(\tau)\ast q^\ast(-\tau)=\int_{-\infty}^{+\infty}q(t)\,q^
 - Il supporto di una convoluzione è la somma dei supporti: $\underbrace{[0,LT]}_{q(\tau)}+\underbrace{[-LT,0]}_{q^\ast(-\tau)}=[-LT,LT]$ ⇒ $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$.
 - Inoltre $r_q(-\tau)=r_q^\ast(\tau)$, quindi $\beta(-\ell)=\beta^\ast(\ell)$.
 
-#### Slide 56 — Memoria del canale e coefficienti β(ℓ) (2/2) · [[signaling_bandlimited_channel_NEW.pdf#page=57|p. 57]]
+#### Slide 56 — Memoria del canale e coefficienti β(ℓ) (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=81|p. 81]]
 - Esempio: impulso rettangolare $q(t)=A$ per $0\le t\le LT$ e nullo altrove.
 - La convoluzione di due impulsi rettangolari di durata $LT$ è un triangolo di semiampiezza $LT$: per $0\le\tau\le LT$ i due impulsi si sovrappongono su $[\tau,LT]$, quindi
 
@@ -3296,7 +3321,7 @@ $$r_q(\tau)=\lvert A\rvert^2(LT-\lvert\tau\rvert),\quad\lvert\tau\rvert\le LT,\q
 
 ### Il VA applicato alla MLSE
 
-#### Slide 57 e appunti — Il VA applicato alla MLSE (1/3) · [[signaling_bandlimited_channel_NEW.pdf#page=58|p. 58]], [[signaling_bandlimited_channel_NEW.pdf#page=59|59]]
+#### Slide 57 e appunti — Il VA applicato alla MLSE (1/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=83|p. 83]]
 - Si riscrive $\lambda(y)$ separando i termini con l'ultimo simbolo $s(K)$:
 
 $$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=0}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{15}$$
@@ -3306,10 +3331,10 @@ $$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{
 $$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=K-L}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{16}$$
 
 - Appunti sulla slide: $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$; posto $\ell=m-K$, $\beta(m-K)\neq0$ per $-L<\ell<L$, cioè $-L<m-K<L$, cioè $K-L<m<L+K$.
-- Pagina di appunti (p. 59): la docente separa la doppia somma, $\sum_{n=0}^K\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{n=0}^Ks(n)s^\ast(K)\beta(K-n)=\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{m=0}^{K-1}s(K)s^\ast(m)\beta(m-K)+\sum_{n=0}^{K-1}s(n)s^\ast(K)\beta(K-n)+|s(K)|^2\beta(0)$. I due termini misti sono uno il coniugato dell'altro ($\beta(K-n)=\beta^\ast(n-K)$): insieme valgono $2\,\text{Re}[\cdot]$, e moltiplicati per $-\frac12$ danno i due ultimi termini della (15).
+- Appunti: la docente separa la doppia somma, $\sum_{n=0}^K\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{n=0}^Ks(n)s^\ast(K)\beta(K-n)=\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{m=0}^{K-1}s(K)s^\ast(m)\beta(m-K)+\sum_{n=0}^{K-1}s(n)s^\ast(K)\beta(K-n)+|s(K)|^2\beta(0)$. I due termini misti sono uno il coniugato dell'altro ($\beta(K-n)=\beta^\ast(n-K)$): insieme valgono $2\,\text{Re}[\cdot]$, e moltiplicati per $-\frac12$ danno i due ultimi termini della (15).
 - Rispetto alla versione precedente delle slide, l'ultimo termine è $-\frac12|s(K)|^2\beta(0)$ (prima era scritto $+|s(K)|^2\beta(0)$) e gli argomenti di $\beta$ seguono la definizione $\beta_{m,n}=\beta(m-n)$.
 
-#### Slide 58 e appunti — Il VA applicato alla MLSE (2/3) · [[signaling_bandlimited_channel_NEW.pdf#page=60|p. 60]]
+#### Slide 58 e appunti — Il VA applicato alla MLSE (2/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]]
 - Si definiscono
 
 $$\sigma_\ell\triangleq\big(s(\ell-1),s(\ell-2),\dots,s(\ell-L)\big),\qquad\ell=L,\dots,K+1$$
@@ -3341,7 +3366,7 @@ $$U_K(\sigma_L,\dots,\sigma_{K+1})=U_{K-1}(\sigma_L,\dots,\sigma_K)+V_K(\sigma_K
 > - **Perché $U_K=U_{K-1}+V_K$.** Le coppie $(\ell,m)$ della doppia somma formano una tabella quadrata. Con 3 simboli ($K=2$), $U_2$ prende tutta la tabella $3\times3$ e $U_1$ il quadrato $2\times2$ dei simboli 0 e 1. Manca tutto ciò che contiene $s(2)$: il termine $\text{Re}[s^\ast(2)\alpha(2)]$, la riga e la colonna 2 della tabella (coniugate tra loro, insieme danno $-\text{Re}\big[s(2)\sum_ms^\ast(m)\beta(m-2)\big]$) e l'angolo $-\frac12\lvert s(2)\rvert^2\beta(0)$. Questi tre pezzi sono $V_2$.
 > - **Perché $V_k$ parte da $k-L$ e $U_k$ da 0.** Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, le caselle non nulle della tabella sono una fascia attorno alla diagonale: il simbolo nuovo interagisce solo con i vicini, e la somma di $V_k$ parte da $k-L$. Quella di $U_k$ parte da 0 perché il totale parziale conta tutti i simboli trasmessi finora.
 
-#### Slide 59 e appunti — Il VA applicato alla MLSE (3/3) · [[signaling_bandlimited_channel_NEW.pdf#page=61|p. 61]]
+#### Slide 59 e appunti — Il VA applicato alla MLSE (3/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 - Ripetendo il ragionamento:
 
 $$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+V_{L+1}(\sigma_{L+1},\sigma_{L+2})+\dots+V_K(\sigma_K,\sigma_{K+1})$$
@@ -3357,45 +3382,43 @@ $$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+V_{L+1}(\sigma_{L+1},\
 
 ## Lezione 15 — Segnalazione su canali a banda limitata: OFDM
 
-*Fonte: ofdm_goldsmith_slides.pdf (lezione del 27/11, slide «Signaling over bandlimited channels: OFDM», basate su Goldsmith, cap. 12): 53 slide con appunti a lezione più 5 pagine di soli appunti (p. 4, 9, 10, 13, 14), 58 pagine in tutto. Corrispondenza: slide 1–3 = p. 1–3, slide 4–7 = p. 5–8, slide 8–9 = p. 11–12, slide 10–53 = p. 15–58.*
+### OFDM — 44 slide e appunti · [[12 - ofdm_goldsmith_slides.pdf#page=1|p. 1]]
 
-*Nuova versione: ofdm_goldsmith_slides(new).pdf, aggiornata dalla docente il 30/11. Sono 44 slide con appunti a lezione più 2 pagine di soli appunti (p. 14 e 16), 46 pagine in tutto. Corrispondenza: slide 1–13 = p. 1–13, slide 14 = p. 15, slide 15–44 = p. 17–46. Le slide sono state riscritte e accorpate: le sezioni qui sotto seguono ancora la numerazione della prima versione, e dove la nuova aggiunge qualcosa il titolo cita anche la sua pagina («nuova versione»). Corrispondenza tra le due versioni: slide 2–11 → 2–11; 12–13 → 12; 14 → 13; 15–16 → 14; 17–25 → 15–22; 27–30 → 23–26; 31–32 → 27; 33 → 28; 34–35 → 29; 36 → 30; 37–38 → 31; 39 → 32; 40–42 → 33–35; 43 e 45 → 36; 44 → 37; 46–50 → 38–42; 51–52 → 43; 53 → 44. Tolte nella nuova versione: la slide 26 (nota sulla normalizzazione), il modello discreto con i coefficienti $C_m(\epsilon_f)$ della slide 52 e l'autocorrelazione ciclostazionaria della slide 15, sostituita dal richiamo alla PSD di una modulazione lineare.*
-
-*Terza versione: ofdm_goldsmith_slides(new2).pdf, caricata il 1/12. Sono le stesse 44 slide della nuova versione, pagina per pagina (p. 1–13 = p. 1–13, p. 14 = p. 15, p. 15–44 = p. 17–46 della nuova versione), senza gli appunti a mano e senza le due pagine di soli appunti. Il confronto pixel per pixel non trova nulla in più: il contenuto è già tutto qui sotto, e gli appunti restano citati dalla nuova versione.*
+La numerazione ufficiale termina a 44/45. La numerazione delle pagine include gli appunti.
 
 ### Trasmissione multiportante
 
-#### Slide 1 — Titolo · [[ofdm_goldsmith_slides.pdf#page=1|p. 1]]
+#### Slide 1 — Titolo · [[12 - ofdm_goldsmith_slides.pdf#page=1|p. 1]]
 - «Signaling over bandlimited channels: OFDM», corso di Trasmissione dei segnali digitali, D. Darsena, a.a. 2026-27.
 
-#### Slide 2 e appunti — Perché la trasmissione multiportante · [[ofdm_goldsmith_slides.pdf#page=2|p. 2]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=2|p. 2]]
+#### Slide 2 e appunti — Perché la trasmissione multiportante · [[12 - ofdm_goldsmith_slides.pdf#page=2|p. 2]]–[[12 - ofdm_goldsmith_slides.pdf#page=3|p. 3]]
 - Nelle lezioni precedenti un canale a banda limitata con memoria era modellato dalla convoluzione tra la forma d'onda trasmessa e la risposta impulsiva del canale; in ricezione contributi di simboli diversi possono sovrapporsi e generare ISI, che richiede un equalizzatore.
-- Nuova versione: ogni flusso a rate basso ha un **intervallo di simbolo lungo**, quindi risente solo marginalmente della memoria del canale.
+- ogni flusso a rate basso ha un **intervallo di simbolo lungo**, quindi risente solo marginalmente della memoria del canale.
 - In un sistema multiportante il flusso in ingresso si divide in più flussi a rate più basso, trasmessi a frequenze distinte. Appunti: dal flusso a $R_b$ si ricavano sottoflussi a rate minore, $R_b/N$, con portanti scelte in modo che gli spettri non si sovrappongano (FDM); se si sovrappongono si ha l'OFDM.
 - Una scelta opportuna delle frequenze rende questi segnali **ortogonali** anche quando gli spettri si sovrappongono: FDM a bande separate → OFDM a bande ortogonali e sovrapposte.
 
-#### Slide 3 — FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=3|p. 3]]
+#### Slide 3 — FDM convenzionale · [[12 - ofdm_goldsmith_slides.pdf#page=4|p. 4]]–[[12 - ofdm_goldsmith_slides.pdf#page=5|p. 5]]
 - Una sorgente seriale emette il flusso di bit $d[\ell]$ a bit rate $R_b=1/T_b$. Un convertitore serie/parallelo (S/P) distribuisce gruppi di $N$ bit su $N$ flussi più lenti; per segnalazione binaria
 
 $$d_i[n]=d[nN+i],\qquad i=0,\dots,N-1,\qquad R_{b,i}=\frac{R_b}{N}$$
 
 - L'$i$-esimo flusso è mappato in simboli, sagomato da un impulso $g(t)$ e traslato alla frequenza $f_i$. Nella FDM ordinaria filtri passa-banda isolano i flussi assegnando loro intervalli di frequenza non sovrapposti.
 
-#### Appunti — Il convertitore S/P come decomposizione polifase · [[ofdm_goldsmith_slides.pdf#page=4|p. 4]]
+#### Appunti — Il convertitore S/P come decomposizione polifase · [[12 - ofdm_goldsmith_slides.pdf#page=6|p. 6]]
 - $d(mN+i)=d_i(m)$, $m\in\mathbb Z$, $i=0,1,\dots,N-1$: il convertitore S/P realizza la **decomposizione polifase** del flusso $\dots d(N)\,d(N-1)\dots d(2)\,d(1)\,d(0)$.
 - Ogni uscita ha rate $R_b/N$, dovuto al fatto che si deve attendere che il blocco sia completo. Si ottiene $d_0(0)=d(0)$, $d_1(0)=d(1)$, …, $d_{N-1}(0)=d(N-1)$ sulle $N$ uscite; al secondo istante di tempo $d_0(1)=d(N)$, $d_1(1)=d(N+1)$, …
 
 ![[grafico-l15-appunti-p4-polifase.png|700]]
 *🧩 Ridisegno mio dello schema degli appunti, con $N=4$. Il colore dice su quale ramo finisce ogni simbolo seriale: $d(\ell)$ va sul ramo $i=\ell \bmod N$ come simbolo $m=\lfloor \ell/N\rfloor$. Il ramo parte solo quando il blocco di $N$ simboli è completo, e ogni simbolo in uscita dura $T_u=NT_b$: è per questo che il rate per ramo scende a $R_b/N$.*
 
-#### Slide 4 e appunti — Trasmettitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=5|p. 5]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=4|p. 4]]
+#### Slide 4 e appunti — Trasmettitore FDM convenzionale · [[12 - ofdm_goldsmith_slides.pdf#page=7|p. 7]]–[[12 - ofdm_goldsmith_slides.pdf#page=8|p. 8]]
 - Schema: $d[\ell]$ → S/P → per ogni ramo mapper → $g(t)$ → $e^{j2\pi f_it}$ ($i=0,\dots,N-1$) → somma → $x(t)$. Ogni ramo è una normale **modulazione lineare** a rate $R_b/N$.
 - Appunti: $x(t)$ è il **segnale multiportante in banda base**; $e^{j2\pi f_it}$ non è ancora la portante finale: si costruisce un segnale multiportante, che poi l'upconverter trasla alla radiofrequenza, cioè alla portante.
 - La FDM ordinaria sceglie le $f_i$ abbastanza separate da evitare la sovrapposizione spettrale; l'OFDM abbandona deliberatamente questo requisito e lo sostituisce con l'**ortogonalità su un intervallo di simbolo**. Appunti: FDM, l'ortogonalità è garantita dalla non sovrapposizione; OFDM, le bande si sovrappongono ⇒ la demodulazione è più difficile.
 
 ![[ofdm-p5-trasmettitore-fdm.png|620]]
 
-#### Slide 5 e appunti — Ricevitore FDM convenzionale · [[ofdm_goldsmith_slides.pdf#page=6|p. 6]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=5|p. 5]]
+#### Slide 5 e appunti — Ricevitore FDM convenzionale · [[12 - ofdm_goldsmith_slides.pdf#page=9|p. 9]]–[[12 - ofdm_goldsmith_slides.pdf#page=10|p. 10]]
 - Schema: un **banco di filtri** (appunti) passa-banda attorno a $f_0,\dots,f_{N-1}$, un demodulatore per ramo, P/S → $\hat d[\ell]$.
 - Ogni filtro estrae una banda individuale non sovrapposta; ogni ramo è demodulato e rivelato separatamente e i flussi si ricombinano con la conversione P/S.
 - Le **bande di guardia** tra i sottocanali sprecano banda.
@@ -3404,15 +3427,15 @@ $$d_i[n]=d[nN+i],\qquad i=0,\dots,N-1,\qquad R_{b,i}=\frac{R_b}{N}$$
 ![[grafico-l15-ricevitore-fdm-flusso.png|820]]
 *🧩 Ridisegno mio dello schema della slide, con l'interno del blocco «demodulator» esplicitato. Esempio: $N=4$ rami, QPSK, impulso complessivo di Nyquist $g(t)\ast g(-t)$ (coseno rialzato, $g$ reale), canale ideale, $T$ = durata di simbolo di un ramo. Il ramo $i=1$ è seguito blocco per blocco. ① $y(t)$ contiene tutte le sottobande più il rumore. ② Il passa-banda lascia solo la banda di $f_1$. ③ Moltiplicando per $e^{-j2\pi f_1 t}$ la banda torna attorno a 0. ④ Il filtro adattato dà $z_1(t)$, campionato in $t=mT$. ⑤ Ogni campione è simbolo più rumore, $r_1[m]=a_1[m]+w_1[m]$: punti sparsi attorno alla costellazione. ⑥ Il decisore sceglie il punto della costellazione più vicino, $\hat a_1[m]$, e il demapper lo traduce in bit $\hat d_1(m)$. Il P/S rimette in serie i bit di tutti i rami e dà $\hat d[\ell]$.*
 
-#### Slide 6 e appunti — FDM e OFDM a confronto · [[ofdm_goldsmith_slides.pdf#page=7|p. 7]]
+#### Slide 6 e appunti — FDM e OFDM a confronto · [[12 - ofdm_goldsmith_slides.pdf#page=11|p. 11]]–[[12 - ofdm_goldsmith_slides.pdf#page=13|p. 13]]
 - Figura: in alto la FDM, bande separate da intervalli di guardia (*guard*); in basso l'OFDM, sottoportanti sovrapposte e ortogonali a distanza $\Delta f=1/T_u$, ognuna con il picco dove le altre passano per zero.
 - FDM: spettri non sovrapposti, servono guardie in frequenza. OFDM: spettri delle sottoportanti sovrapposti, separabili con demodulazione coerente e ortogonale.
 - L'ortogonalità è una proprietà delle **forme d'onda su un intervallo di osservazione finito**, non della non sovrapposizione degli spettri. Appunti: serve una forma di ortogonalità che agisca anche nel dominio del tempo.
 
 ![[ofdm-p7-fdm-ofdm-spettri.png|560]]
 
-#### Slide 7 e appunti — Flussi paralleli e forma d'onda multiportante · [[ofdm_goldsmith_slides.pdf#page=8|p. 8]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=7|p. 7]]
-- Schema: $d[\ell]$ → S/P → mapper → $a_i[n]$ → $\phi_i(t)$ → somma → $x(t)$. Appunti: $\phi_0(t),\dots,\phi_{N-1}(t)$ in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base. Appunti della nuova versione: in $a_0[n]$ il pedice rappresenta l'**indice della sottoportante**.
+#### Slide 7 e appunti — Flussi paralleli e forma d'onda multiportante · [[12 - ofdm_goldsmith_slides.pdf#page=14|p. 14]]–[[12 - ofdm_goldsmith_slides.pdf#page=15|p. 15]]
+- Schema: $d[\ell]$ → S/P → mapper → $a_i[n]$ → $\phi_i(t)$ → somma → $x(t)$. Appunti: $\phi_0(t),\dots,\phi_{N-1}(t)$ in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base. Appunti: in $a_0[n]$ il pedice rappresenta l'**indice della sottoportante**.
 
 $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}f_n(t)$$
 
@@ -3420,7 +3443,7 @@ $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}
 
 ![[ofdm-p8-flussi-paralleli.png|620]]
 
-#### Appunti — Schema con i mapper e perché il sistema rallentato aiuta · [[ofdm_goldsmith_slides.pdf#page=9|p. 9]]
+#### Appunti — Schema con i mapper e perché il sistema rallentato aiuta · [[12 - ofdm_goldsmith_slides.pdf#page=16|p. 16]]–[[12 - ofdm_goldsmith_slides.pdf#page=17|p. 17]]
 - Lo S/P manda $\dots d(N)\,d(0)$ sul primo filo (flusso sul filo $i$-esimo: $d_0(m)$), $d_1(m)$ sul secondo, …, $d_{N-1}(m)$ sull'ultimo; ogni mapper produce $a_i(m)$ (per esempio simboli QPSK), che modula $\phi_i(t-mT_u)$ alla frequenza $f_i$.
 - Quanto devono durare gli impulsi? Non $T_b$ ma $T_u$, e il bit rate è diminuito: $T_u=NT_b$ è l'**intervallo di blocco**, $R_b/N=1/(NT_b)$.
 - Rallentare i rami serve a **combattere l'ISI**. Il ragionamento degli appunti, un passaggio alla volta:
@@ -3432,7 +3455,7 @@ $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}
 ![[grafico-l15-appunti-p9-rallentare.png|700]]
 *🧩 Ridisegno mio del ragionamento degli appunti, con $N=4$. A sinistra lo stesso tratto di tempo: il flusso seriale cambia simbolo ogni $T_b$, un ramo dopo lo S/P ogni $T_u=NT_b$. A destra lo spettro di un simbolo rettangolare: durata $N$ volte maggiore vuol dire lobo principale $N$ volte più stretto, quindi ogni ramo occupa una banda piccola.*
 
-#### Appunti — Il canale visto dalle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=10|p. 10]]
+#### Appunti — Il canale visto dalle sottoportanti · [[12 - ofdm_goldsmith_slides.pdf#page=18|p. 18]]
 - Si supponga di dover trasmettere un segnale con spettro più largo della banda del canale (disegno: banda del canale in rosso, spettro del segnale in blu).
 - Con la trasmissione multiportante lo spettro è fatto di tante sottoportanti strette (disegno in verde): su ciascuna il canale è approssimabile **piatto** ⇒ maggiore robustezza all'ISI, perché la banda del singolo ramo è minore.
 
@@ -3441,7 +3464,7 @@ $$f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}
 
 ### Impulsi ortogonali, ISI e ICI
 
-#### Slide 8 e appunti — Impulsi OFDM ortogonali · [[ofdm_goldsmith_slides.pdf#page=11|p. 11]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=8|p. 8]]
+#### Slide 8 e appunti — Impulsi OFDM ortogonali · [[12 - ofdm_goldsmith_slides.pdf#page=19|p. 19]]–[[12 - ofdm_goldsmith_slides.pdf#page=20|p. 20]]
 - Appunti: si deve imporre una biortogonalità ⇒ le $\phi$ devono avere una forma particolare.
 - Finestra rettangolare di energia unitaria e impulsi:
 
@@ -3449,11 +3472,11 @@ $$R_{T_u}(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}, & 0\le t<T_u\\[4pt] 0 & \text{a
 
 - Le $N$ sottoportanti usano, nel modello in banda base complessa, le frequenze $f_i=i\Delta f$ con $\Delta f=1/T_u$, $i=0,\dots,N-1$. Appunti: non sono le frequenze finali, si deve ancora passare per l'upconverter.
 - **Due forme separate di ortogonalità:** sottoportanti diverse ($i\neq k$) sono ortogonali dentro un blocco; blocchi diversi ($n\neq m$) non si sovrappongono nel tempo nel modello ideale senza CP.
-- Nuova versione: gli impulsi sono esponenziali complessi troncati da una finestra rettangolare di energia unitaria (appunti: $e^{j2\pi it/T_u}$ è un **fasore** con frequenza $f_i$). Nell'intervallo $[0,T_u)$ la sottoportante $i$ compie **esattamente $i$ cicli**. Figura: $\text{Re}\{e^{j2\pi it/T_u}\}$ per $i=1,2,3$ su $[0,T_u]$; tutte partono e finiscono a 1.
+- gli impulsi sono esponenziali complessi troncati da una finestra rettangolare di energia unitaria (appunti: $e^{j2\pi it/T_u}$ è un **fasore** con frequenza $f_i$). Nell'intervallo $[0,T_u)$ la sottoportante $i$ compie **esattamente $i$ cicli**. Figura: $\text{Re}\{e^{j2\pi it/T_u}\}$ per $i=1,2,3$ su $[0,T_u]$; tutte partono e finiscono a 1.
 
 ![[ofdm-new-p8-cicli-sottoportanti.png|560]]
 
-#### Slide 9 e appunti — ISI e ICI · [[ofdm_goldsmith_slides.pdf#page=12|p. 12]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=9|p. 9]]
+#### Slide 9 e appunti — ISI e ICI · [[12 - ofdm_goldsmith_slides.pdf#page=21|p. 21]]–[[12 - ofdm_goldsmith_slides.pdf#page=22|p. 22]]
 - Il segnale multiportante ha **due indici indipendenti**: $x(t)=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\phi_k(t-nT_u)$.
 - La statistica di decisione per la portante $i$ e il blocco $m$ (appunti: si vuole ricavare il simbolo trasmesso nell'$m$-esimo intervallo sull'$i$-esimo ramo) contiene
 
@@ -3461,12 +3484,12 @@ $$r_i[m]=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\langle\phi_k(t-nT_u),\phi_
 
 - $r_i[m]$ è l'**uscita del correlatore** del ramo $i$ al blocco $m$, cioè la proiezione del segnale ricevuto sull'impulso di quel ramo e di quel blocco: $r_i[m]=\langle y(t),\phi_i(t-mT_u)\rangle$, con $y(t)=x(t)+w(t)$. È il numero contenuto nella statistica di decisione, quello su cui si decide. L'energia del simbolo non compare qui ma nella regola di decisione applicata dopo a $r_i[m]$: la regola ML della Lezione 9 sceglie $\hat a=\arg\max_a\big[\text{Re}(r_i[m]\,a^\ast)-\frac12\lvert a\rvert^2\big]$, dove $\lvert a\rvert^2=\lVert a\,\phi_i\rVert^2$ è l'energia del segnale candidato, perché l'impulso ha energia unitaria.
 - Termini con $n\neq m$: **ISI**, interferenza da altri intervalli di simbolo. Termini con $n=m$ e $k\neq i$: **ICI**, interferenza da altre sottoportanti. Il termine desiderato è $n=m$, $k=i$; tutti gli altri si annullano se gli impulsi sono ortonormali.
-- Appunti della nuova versione:
+- Appunti:
   - In $\phi_k(t-nT_u)$: $\phi_k$ è il fasore, la traslazione di $nT_u$ è la finestra rettangolare; $k$ è l'indice delle sottoportanti, $n$ l'intervallo di simbolo che si sta considerando. In $r_i[m]$: simbolo $m$-esimo sullo stream $i$-esimo; $\phi_i(t-mT_u)$ è la finestra temporale, perché si vuole stimare l'$m$-esimo simbolo trasmesso sull'$i$-esima portante.
   - Potenzialmente ci sono due fonti di interferenza. L'ISI tra blocchi si chiama spesso **IBI** (*inter-block interference*), perché non si stanno considerando singoli segnali ma interi blocchi.
   - Nella FDM bastava un'**ortogonalità temporale** ⇒ nell'OFDM serve una **biortogonalità**.
 
-#### Appunti — Due fonti di interferenza · [[ofdm_goldsmith_slides.pdf#page=13|p. 13]]
+#### Appunti — Due fonti di interferenza · [[12 - ofdm_goldsmith_slides.pdf#page=23|p. 23]]
 - Sulle uscite dello S/P: $d(N)\,d(0)=d_0(1)\,d_0(0)$, $d(N+1)\,d(1)=d_1(1)\,d_1(0)$, …, $d(N-1)$. Il simbolo $d_1(0)$ subisce l'interferenza di simboli dello stesso stream e di fili diversi.
 - Due fonti di interferenza: ISI; ICI, interferenza generata da ciò che è stato trasmesso su rami differenti.
 - Si deve imporre che il prodotto scalare sia diverso da zero solo per $n=m$ (ortogonalità temporale) e $i=k$ (ortogonalità fra gli impulsi).
@@ -3474,7 +3497,7 @@ $$r_i[m]=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\langle\phi_k(t-nT_u),\phi_
 ![[grafico-l15-appunti-p13-isi-ici.png|680]]
 *🧩 Ridisegno mio del disegno degli appunti, con $N=4$: ogni casella è un simbolo $a_k[n]$, righe = rami, colonne = blocchi. Per ricavare $a_1[1]$ disturbano tutti i simboli degli altri blocchi (ISI, colonne arancioni, compreso lo stesso ramo) e gli altri rami dello stesso blocco (ICI, colonna blu). La doppia condizione $\delta_{k-i}\,\delta_{n-m}$ elimina le due cose insieme.*
 
-#### Appunti — Calcolo dell'ortogonalità · [[ofdm_goldsmith_slides.pdf#page=14|p. 14]]
+#### Appunti — Calcolo dell'ortogonalità · [[12 - ofdm_goldsmith_slides.pdf#page=24|p. 24]]
 
 $$\int_{-\infty}^{+\infty}R_T(t-mT_u)\,e^{j2\pi\frac{k}{T_u}(t-mT_u)}\,R_T(t-nT_u)\,e^{-j2\pi\frac{i}{T_u}(t-nT_u)}\,dt$$
 
@@ -3487,8 +3510,8 @@ $$\int_{mT_u}^{(m+1)T_u}e^{j2\pi\frac{k}{T_u}t}\,e^{-j2\pi\frac{i}{T_u}t}\,dt=\b
 ![[grafico-l15-appunti-p14-ortogonalita.png|760]]
 *🧩 Ridisegno mio del calcolo degli appunti. A sinistra il disegno delle due finestre: per $n\neq m$ non si sovrappongono e il prodotto è nullo. Al centro, per $n=m$, l'integranda $e^{j2\pi(k-i)t/T_u}$ con $k-i=2$: in $T_u$ entrano periodi interi, le aree blu e rosse si compensano e il prodotto scalare è zero. A destra la «minima variazione di frequenza» degli appunti: con $(f_k-f_i)T_u=2.25$ le aree non si compensano più e resta $\lvert\text{sinc}(2.25)\rvert\approx 0.10$, cioè ICI.*
 
-#### Slide 10 — Ortogonalità delle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=15|p. 15]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=10|p. 10]]
-- Nuova versione: blocchi diversi ($n\neq m$) non si sovrappongono nel tempo, quindi il prodotto scalare è zero; per lo stesso blocco basta considerare $n=m=0$. In $[0,T_u)$ il prodotto $\phi_k(t)\phi_i^\ast(t)$ compie un numero intero $k-i$ di cicli, quindi il suo integrale è zero.
+#### Slide 10 — Ortogonalità delle sottoportanti · [[12 - ofdm_goldsmith_slides.pdf#page=25|p. 25]]–[[12 - ofdm_goldsmith_slides.pdf#page=26|p. 26]]
+- blocchi diversi ($n\neq m$) non si sovrappongono nel tempo, quindi il prodotto scalare è zero; per lo stesso blocco basta considerare $n=m=0$. In $[0,T_u)$ il prodotto $\phi_k(t)\phi_i^\ast(t)$ compie un numero intero $k-i$ di cicli, quindi il suo integrale è zero.
 - Per uno stesso blocco OFDM:
 
 $$\langle\phi_k,\phi_i\rangle=\int_{-\infty}^{+\infty}\phi_k(t)\phi_i^\ast(t)\,dt=\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)t/T_u}dt=\begin{cases}1, & k=i\\[2pt] \dfrac{e^{j2\pi(k-i)}-1}{j2\pi(k-i)}, & k\neq i\end{cases}$$
@@ -3499,7 +3522,7 @@ $$\langle\phi_k(t-mT_u),\phi_i(t-nT_u)\rangle=\delta_{k-i}\,\delta_{m-n}$$
 
 - Per $m\neq n$ i supporti temporali sono disgiunti (a meno degli estremi); per $m=n$ e $k\neq i$ gli esponenziali complessi integrati si cancellano esattamente.
 
-#### Slide 11 — Spaziatura delle sottoportanti: la condizione sinc · [[ofdm_goldsmith_slides.pdf#page=16|p. 16]]
+#### Slide 11 — Spaziatura delle sottoportanti: la condizione sinc · [[12 - ofdm_goldsmith_slides.pdf#page=27|p. 27]]–[[12 - ofdm_goldsmith_slides.pdf#page=29|p. 29]]
 - Due impulsi a frequenze generiche $f_k$, $f_i$, $\nu=f_k-f_i$; su un intervallo utile OFDM
 
 $$\langle\phi_k,\phi_i\rangle=\frac{1}{T_u}\int_0^{T_u}e^{j2\pi\nu t}dt=\frac{e^{j2\pi\nu T_u}-1}{j2\pi\nu T_u}=e^{j\pi\nu T_u}\,\text{sinc}(\nu T_u)$$
@@ -3510,7 +3533,7 @@ $$\langle\phi_k,\phi_i\rangle=\frac{1}{T_u}\int_0^{T_u}e^{j2\pi\nu t}dt=\frac{e^
 
 ![[ofdm-p16-condizione-sinc.png|560]]
 
-#### Slide 12 — Il banco di correlatori OFDM · [[ofdm_goldsmith_slides.pdf#page=17|p. 17]]
+#### Slide 12 — Il banco di correlatori OFDM · [[12 - ofdm_goldsmith_slides.pdf#page=30|p. 30]]
 - Schema: $r(t)$ → $N$ rami, ciascuno $\times\,\phi_i^\ast(t-nT_u)$ e $\int dt$ → $r_0[n],\dots,r_{N-1}[n]$. L'$i$-esimo correlatore calcola
 
 $$r_i[n]=\int_{-\infty}^{+\infty}r(t)\,\phi_i^\ast(t-nT_u)\,dt$$
@@ -3519,9 +3542,9 @@ $$r_i[n]=\int_{-\infty}^{+\infty}r(t)\,\phi_i^\ast(t-nT_u)\,dt$$
 
 ![[ofdm-p17-banco-correlatori.png|560]]
 
-#### Slide 13 — Ricevitore ideale in AWGN: né ISI né ICI · [[ofdm_goldsmith_slides.pdf#page=18|p. 18]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=12|p. 12]]
-- Nuova versione: il banco di correlatori e il ricevitore ideale stanno in un'unica slide. Ogni ramo del banco moltiplica $r(t)$ per $\phi_i^\ast(t-nT_u)$ e **integra su $[nT_u,(n+1)T_u)$**, cioè sulla finestra del blocco $n$; l'ipotesi di canale non dispersivo si scrive $h(t)=\delta(t)$.
-- Appunti della nuova versione: errori di sincronizzazione nel **tempo** ⇒ ISI; nella **frequenza** ⇒ ICI.
+#### Slide 12 — Ricevitore ideale in AWGN: né ISI né ICI · [[12 - ofdm_goldsmith_slides.pdf#page=30|p. 30]]
+- il banco di correlatori e il ricevitore ideale stanno in un'unica slide. Ogni ramo del banco moltiplica $r(t)$ per $\phi_i^\ast(t-nT_u)$ e **integra su $[nT_u,(n+1)T_u)$**, cioè sulla finestra del blocco $n$; l'ipotesi di canale non dispersivo si scrive $h(t)=\delta(t)$.
+- Appunti: errori di sincronizzazione nel **tempo** ⇒ ISI; nella **frequenza** ⇒ ICI.
 - Con $r(t)=x(t)+w(t)$:
 
 $$r_i[n]=\sum_{m\in\mathbb Z}\sum_{k=0}^{N-1}a_k[m]\,\langle\phi_k(t-mT_u),\phi_i(t-nT_u)\rangle+w_i[n]=a_i[n]+w_i[n]$$
@@ -3529,20 +3552,20 @@ $$r_i[n]=\sum_{m\in\mathbb Z}\sum_{k=0}^{N-1}a_k[m]\,\langle\phi_k(t-mT_u),\phi_
 - **Ipotesi:** sincronizzazione ideale di tempo e di frequenza della portante, canale non dispersivo, impulsi di ricezione ortonormali. Per AWGN complesso con PSD bilatera $N_0$: $w_i[n]\sim\mathcal{CN}(0,N_0)$.
 - ISI: interferenza dai blocchi $m\neq n$; ICI: dalle sottoportanti $k\neq i$.
 
-#### Slide 14 — L'ortogonalità semplifica anche il rumore in uscita · [[ofdm_goldsmith_slides.pdf#page=19|p. 19]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=13|p. 13]]
+#### Slide 13 — L'ortogonalità semplifica anche il rumore in uscita · [[12 - ofdm_goldsmith_slides.pdf#page=31|p. 31]]–[[12 - ofdm_goldsmith_slides.pdf#page=32|p. 32]]
 - Rumore $w(t)$ gaussiano complesso bianco a media nulla, $E\{w(t)w^\ast(u)\}=N_0\delta(t-u)$; uscita dell'$i$-esimo correlatore $w_i[n]=\int w(t)\phi_i^\ast(t-nT_u)dt$.
 - Media nulla; correlazione mutua (la $\delta$ riduce l'integrale doppio a uno solo)
 
 $$E\{w_i[n]w_k^\ast[m]\}=N_0\int_{-\infty}^{+\infty}\phi_i^\ast(t-nT_u)\,\phi_k(t-mT_u)\,dt=N_0\,\delta_{i-k}\,\delta_{n-m}$$
 
 - I campioni di rumore alle uscite dei correlatori sono incorrelati con la stessa varianza $N_0$; essendo gaussiani, sono anche indipendenti.
-- Nuova versione: essendo gaussiani **circolarmente simmetrici**, sono indipendenti: **ogni sottoportante è un canale AWGN indipendente**.
-- Appunti della nuova versione:
+- essendo gaussiani **circolarmente simmetrici**, sono indipendenti: **ogni sottoportante è un canale AWGN indipendente**.
+- Appunti:
   - $N_0\,\delta(t-u)$ perché si ragiona in banda base; altrimenti sarebbe $N_0/2$.
   - $w_i[n]$ è ancora gaussiano perché la trasformazione è affine.
   - La correlazione è tra intervalli diversi e rami diversi del banco.
 
-#### Appunti — Correlazione del rumore alle uscite · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=14|p. 14]]
+#### Appunti — Correlazione del rumore alle uscite · [[12 - ofdm_goldsmith_slides.pdf#page=32|p. 32]]
 
 $$
 \begin{aligned}
@@ -3557,28 +3580,9 @@ $$
 
 ### Spettro del segnale OFDM
 
-#### Slide 15 — Autocorrelazione del segnale OFDM · [[ofdm_goldsmith_slides.pdf#page=20|p. 20]]
-- Per lo spettro medio di potenza si assumono simboli indipendenti a media nulla con $E\{a_i[n]a_k^\ast[m]\}=E_s\,\delta_{i-k}\,\delta_{n-m}$. Allora
-
-$$R_{xx}(t,\tau)=E\{x(t)x^\ast(t-\tau)\}=E_s\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}\phi_i(t-nT_u)\,\phi_i^\ast(t-\tau-nT_u)$$
-
-- $R_{xx}(t,\tau)$ dipende da $t$ oltre che da $\tau$ ed è periodica in $t$ di periodo $T_u$: il segnale OFDM è **ciclostazionario**. La si media su un periodo prima della trasformata di Fourier.
-
-#### Slide 16 — PSD di un segnale OFDM ideale · [[ofdm_goldsmith_slides.pdf#page=21|p. 21]]
-- Autocorrelazione media:
-
-$$\bar R_{xx}(\tau)=\frac{1}{T_u}\int_0^{T_u}R_{xx}(t,\tau)\,dt=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\int_{-\infty}^{+\infty}\phi_i(u)\phi_i^\ast(u-\tau)\,du=\frac{E_s}{T_u}\sum_{i=0}^{N-1}R_{\phi_i\phi_i}(\tau)$$
-
-  (con $u=t-nT_u$ gli intervalli $[-nT_u,(1-n)T_u)$ coprono tutta la retta).
-- Per Wiener-Khinchin, e poiché $\lvert\Phi_i(f)\rvert^2=T_u\,\text{sinc}^2[T_u(f-i/T_u)]$,
-
-$$S_{xx}(f)=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}^{N-1}\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big]$$
-
-- La PSD è una somma di sinc² traslate, una per sottoportante. Le sottoportanti ortogonali si sovrappongono in frequenza; con simboli indipendenti le loro PSD semplicemente si sommano.
-
-#### Nuova versione e appunti — La PSD dal richiamo della modulazione lineare · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=15|p. 15]], [[ofdm_goldsmith_slides(new).pdf#page=16|16]]
+#### Slide 14 e appunti — La PSD dal richiamo della modulazione lineare · [[12 - ofdm_goldsmith_slides.pdf#page=33|p. 33]]–[[12 - ofdm_goldsmith_slides.pdf#page=34|p. 34]]
 - Appunti: si **quantifica il vantaggio** del risparmio di banda rispetto alla FDM.
-- La nuova versione arriva alla stessa formula senza passare per l'autocorrelazione ciclostazionaria. Ogni sottoportante è una modulazione lineare con intervallo di simbolo $T_u$ e impulso $\phi_i(t)$.
+- Ogni sottoportante è una modulazione lineare con intervallo di simbolo $T_u$ e impulso $\phi_i(t)$.
 - **Richiamo:** con simboli a media nulla, incorrelati e di energia $E_s$, una modulazione lineare con impulso $p(t)$ e intervallo di simbolo $T$ ha PSD $(E_s/T)\lvert P(f)\rvert^2$.
 - Supponendo i simboli indipendenti anche **tra sottoportanti** (appunti: e tra intervalli di simbolo; si stanno supponendo i.i.d., la varianza non cambia; è ragionevole, perché i bit della sorgente $d(\ell)$ passati per lo S/P continuano a essere indipendenti), le PSD delle $N$ sottoportanti si sommano:
 
@@ -3586,21 +3590,15 @@ $$S_x(f)=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}^{N
 
   perché $\phi_i(t)$ è un impulso rettangolare traslato alla frequenza $i/T_u$, cioè $\lvert\Phi_i(f)\rvert^2=T_u\,\text{sinc}^2[T_u(f-i/T_u)]$.
 - La banda è circa $N\Delta f=N/T_u$, a parte i lobi laterali.
-- Appunti di p. 16, il richiamo per un segnale modulato linearmente a singola portante:
+- Appunti, il richiamo per un segnale modulato linearmente a singola portante:
 
 $$x(t)=\sum_{m=-\infty}^{+\infty}a(m)\,p(t-mT)\ \Rightarrow\ S_{xx}(f)=\frac1T\,S_{aa}(fT)\,\lvert P(f)\rvert^2,\qquad S_{aa}(\nu)=\mathcal F\{R_{aa}(m)\}\big|_{\nu=fT}$$
 
   Se $a(m)$ è a media nulla e i.i.d. ⇒ $R_{aa}(m)=\sigma_a^2\,\delta(m)$ ⇒ $S_{xx}(f)=\dfrac{\sigma_a^2}{T}\lvert P(f)\rvert^2$.
 - Poiché $\phi_i(t)=\frac{1}{\sqrt{T_u}}e^{j2\pi\frac{i}{T_u}t}$ per $t\in[0,T_u]$, lo si può scrivere come $\frac{1}{\sqrt{T_u}}\,\text{rect}\Big(\frac{t-T_u/2}{T_u}\Big)e^{j2\pi\frac{i}{T_u}t}$: $\Phi_i(f)=\mathcal F\{\phi_i(t)\}$ è una **sinc traslata** di $i/T_u$ dal fasore.
 
-#### Slide 17 — Esempio: risparmio di banda con la sovrapposizione · [[ofdm_goldsmith_slides.pdf#page=22|p. 22]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=17|p. 17]]
-- $N$ sottocanali con tempo di simbolo $T_u$; per sottocanali illustrativi a coseno rialzato, $\beta$ roll-off ed $\varepsilon$ piccolo margine ai bordi:
-
-$$B_{FDM}\simeq\frac{N(1+\beta+\varepsilon)}{T_u},\qquad B_{overlap}\simeq\frac{N+\beta+\varepsilon}{T_u}\ \ \text{(contributo dei bordi contato una sola volta)}$$
-
-- Per $N=128$, $T_u=0.2$ ms, $\beta=1$, $\varepsilon=0.1$: $B_{FDM}=128\cdot2.1/0.2\ \text{ms}=1.344$ MHz, $B_{overlap}\simeq129.1/0.2\ \text{ms}\simeq0.646$ MHz: la sovrapposizione dimezza circa la banda richiesta.
-- Basato su Goldsmith, cap. 12, esempi 12.2–12.3: confronto illustrativo per il multiportante sovrapposto, non una formula esatta di banda occupata per l'OFDM a finestra rettangolare (che ha lobi laterali sinc).
-- **Nuova versione, senza il margine $\varepsilon$.** FDM con impulsi a coseno rialzato di roll-off $\alpha$: ogni sottocanale richiede $(1+\alpha)/T_u$ e le bande non si sovrappongono (appunti: a questa va aggiunta la **banda di guardia**). Sottocanali sovrapposti a distanza $1/T_u$: solo i due sottocanali esterni aggiungono la loro banda in eccesso.
+#### Slide 15 — Esempio: risparmio di banda con la sovrapposizione · [[12 - ofdm_goldsmith_slides.pdf#page=35|p. 35]]
+- FDM con impulsi a coseno rialzato di roll-off $\alpha$: ogni sottocanale richiede $(1+\alpha)/T_u$ e le bande non si sovrappongono (appunti: a questa va aggiunta la **banda di guardia**). Sottocanali sovrapposti a distanza $1/T_u$: solo i due sottocanali esterni aggiungono la loro banda in eccesso.
 
 $$B_{FDM}=\frac{N(1+\alpha)}{T_u},\qquad B_{overlap}\simeq\frac{N+\alpha}{T_u}\simeq\frac{N}{T_u}\quad(N\gg1)$$
 
@@ -3608,7 +3606,7 @@ $$B_{FDM}=\frac{N(1+\alpha)}{T_u},\qquad B_{overlap}\simeq\frac{N+\alpha}{T_u}\s
 
 ### Canale dispersivo e prefisso ciclico
 
-#### Slide 18 — Un canale LTI dispersivo introduce memoria · [[ofdm_goldsmith_slides.pdf#page=23|p. 23]]
+#### Slide 16 — Un canale LTI dispersivo introduce memoria · [[12 - ofdm_goldsmith_slides.pdf#page=36|p. 36]]
 - $h(\tau)$ risposta impulsiva di un canale LTI causale, non nulla per $0\le\tau\le T_h$. Il segnale ricevuto è la convoluzione lineare
 
 $$r(t)=\int_0^{T_h}h(\tau)\,x(t-\tau)\,d\tau+w(t)$$
@@ -3618,7 +3616,7 @@ $$r(t)=\int_0^{T_h}h(\tau)\,x(t-\tau)\,d\tau+w(t)$$
 
 ![[ofdm-p23-canale-dispersivo-isi.png|520]]
 
-#### Nuova versione e appunti — La coda del blocco precedente: ISI e ICI · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=18|p. 18]]
+#### Appunti — La coda del blocco precedente: ISI e ICI · [[12 - ofdm_goldsmith_slides.pdf#page=36|p. 36]]
 - Appunti: l'OFDM è stato introdotto come soluzione all'ISI di un **canale fortemente dispersivo**: grazie alla parallelizzazione, con $R=R_b/N$, ogni ramo vede un canale meno ostile (meno dispersivo).
 - $h(\tau)$ è non nulla per $0\le\tau\le T_h$: $T_h$ è la **memoria del canale**.
 - Figura: blocco $n-1$ in $[(n-1)T_u,nT_u)$ e blocco $n$ in $[nT_u,(n+1)T_u)$; la coda ritardata del blocco $n-1$, lunga $T_h$, entra all'inizio del blocco $n$ (appunti: **contaminazione**).
@@ -3627,27 +3625,27 @@ $$r(t)=\int_0^{T_h}h(\tau)\,x(t-\tau)\,d\tau+w(t)$$
 
 ![[ofdm-new-p18-coda-blocco-precedente.png|620]]
 
-#### Slide 19 — Intervallo di guardia e prefisso ciclico · [[ofdm_goldsmith_slides.pdf#page=24|p. 24]]
+#### Slide 17 — Intervallo di guardia e prefisso ciclico · [[12 - ofdm_goldsmith_slides.pdf#page=37|p. 37]]
 - Durata complessiva del blocco $T=T_u+T_g$, con $T_g$ **intervallo di guardia**.
 - Una guardia vuota può evitare la sovrapposizione tra blocchi vicini, ma in generale non ripristina l'ortogonalità delle sottoportanti ritardate sull'intera finestra FFT lunga $T_u$.
 - Invece si copiano gli ultimi $T_g$ secondi di ogni blocco utile al suo inizio: è il **prefisso ciclico** (CP). Figura: CP (durata $T_g$) davanti al blocco OFDM utile (durata $T_u$), con la freccia dalla coda copiata.
 
 ![[ofdm-p24-prefisso-ciclico.png|520]]
 
-#### Slide 20 — Estensione ciclica a tempo continuo · [[ofdm_goldsmith_slides.pdf#page=25|p. 25]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=20|p. 20]]
+#### Slide 18 — Estensione ciclica a tempo continuo · [[12 - ofdm_goldsmith_slides.pdf#page=38|p. 38]]–[[12 - ofdm_goldsmith_slides.pdf#page=39|p. 39]]
 - Blocco utile per $0\le t<T_u$ e sua versione estesa per $-T_g\le t<T_u$:
 
 $$f_n(t)=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi it/T_u},\qquad\tilde f_n(t)=f_n(t\bmod T_u)$$
 
 - La forma d'onda trasmessa è fatta di blocchi estesi distanziati di $T=T_u+T_g$: $x_{cp}(t)=\sum_{n\in\mathbb Z}\tilde f_n(t-nT-T_g)$, e il blocco $n$ occupa $nT\le t<(n+1)T$: il CP in $[nT,nT+T_g)$, la parte utile in $[nT+T_g,(n+1)T)$.
 - **Proprietà chiave:** tutti gli esponenziali delle sottoportanti sono $T_u$-periodici perché $i$ è intero; il prefisso è quindi una vera estensione periodica della forma d'onda utile.
-- Nuova versione: il blocco esteso è $\tilde f_n(t)=f_n(t\bmod T_u)$ per $-T_g\le t<T_u$ e $0$ altrove. Poiché gli esponenziali sono $T_u$-periodici il $\bmod$ si può togliere, e il segnale col CP si scrive con nuovi impulsi $\psi_i$ lunghi $T$:
+- il blocco esteso è $\tilde f_n(t)=f_n(t\bmod T_u)$ per $-T_g\le t<T_u$ e $0$ altrove. Poiché gli esponenziali sono $T_u$-periodici il $\bmod$ si può togliere, e il segnale col CP si scrive con nuovi impulsi $\psi_i$ lunghi $T$:
 
 $$x_{cp}(t)=\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}a_i[n]\,\psi_i(t-nT),\qquad\psi_i(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}\,e^{j2\pi i(t-T_g)/T_u}, & 0\le t<T\\[4pt] 0 & \text{altrove}\end{cases}$$
 
   Il blocco $n$ occupa $[nT,(n+1)T)$, con il CP in $[nT,nT+T_g)$.
 
-#### Slide 21 — Finestra utile del ricevitore e condizione sul CP · [[ofdm_goldsmith_slides.pdf#page=26|p. 26]]
+#### Slide 19 — Finestra utile del ricevitore e condizione sul CP · [[12 - ofdm_goldsmith_slides.pdf#page=40|p. 40]]
 - Figura: blocco precedente, CP ($T_g$), intervallo FFT ($T_u$), con l'inizio della finestra FFT alla fine del CP.
 - Per un canale con supporto $0\le\tau\le T_h$ si richiede
 
@@ -3657,13 +3655,13 @@ $$T_g\ge T_h$$
 
 ![[ofdm-p26-finestra-fft.png|520]]
 
-#### Slide 22 — I campioni ritardati nell'intervallo utile · [[ofdm_goldsmith_slides.pdf#page=27|p. 27]]
+#### Slide 20 — I campioni ritardati nell'intervallo utile · [[12 - ofdm_goldsmith_slides.pdf#page=41|p. 41]]–[[12 - ofdm_goldsmith_slides.pdf#page=42|p. 42]]
 - Il blocco $n$ occupa $nT\le t<(n+1)T$, prefisso compreso; tolto il prefisso, il ricevitore osserva $t=nT+T_g+u$, $0\le u<T_u$.
 - Per ogni ritardo $0\le\tau\le T_h$, se $T_g\ge T_h$ allora $nT\le nT+T_g+u-\tau<(n+1)T$ (il minimo si ha per $u=0$, $\tau=T_h$; il massimo per $\tau=0$, $u\to T_u$).
 - La disuguaglianza garantisce che ogni contributo ritardato nella finestra di osservazione appartiene al blocco $n$; i campioni del blocco $n-1$ sono esclusi: niente interferenza dal blocco OFDM precedente.
 - Il CP deve essere abbastanza lungo da coprire la **memoria del canale**, non una frazione arbitraria del tempo di simbolo.
 
-#### Slide 23 — Perché il CP elimina l'ISI: separazione dei blocchi · [[ofdm_goldsmith_slides.pdf#page=28|p. 28]]
+#### Slide 20 — Perché il CP elimina l'ISI: separazione dei blocchi · [[12 - ofdm_goldsmith_slides.pdf#page=41|p. 41]]–[[12 - ofdm_goldsmith_slides.pdf#page=42|p. 42]]
 - Per $0\le u<T_u$ si osserva il blocco $n$ in $t=nT+T_g+u$:
 
 $$y_n(u)=\int_0^{T_h}h(\tau)\,x_{cp}(nT+T_g+u-\tau)\,d\tau+w_n(u)$$
@@ -3674,12 +3672,12 @@ $$y_n(u)=\int_0^{T_h}h(\tau)\,f_n\big((u-\tau)\bmod T_u\big)\,d\tau+w_n(u)$$
 
 - I contributi di $a_i[n-1]$ si annullano: **niente ISI tra blocchi**. Il canale LTI agisce su una forma d'onda utile estesa periodicamente, ed è per questo che segue un semplice modello nel dominio di Fourier.
 
-#### Slide 24 — Richiamo: le sinusoidi complesse sono autofunzioni di un canale LTI · [[ofdm_goldsmith_slides.pdf#page=29|p. 29]]
+#### Slide 21 — Richiamo: le sinusoidi complesse sono autofunzioni di un canale LTI · [[12 - ofdm_goldsmith_slides.pdf#page=43|p. 43]]
 - Canale LTI con risposta impulsiva $h(t)$: $y(t)=h(t)\ast x(t)$, $H(f)=\mathcal F\{h(t)\}$.
 - Una sinusoide complessa $e^{j2\pi ft}$ è autofunzione di ogni sistema LTI: $h(t)\ast e^{j2\pi ft}=H(f)\,e^{j2\pi ft}$. Ogni componente sinusoidale è moltiplicata per il numero complesso $H(f)$, che può dipendere dalla sua frequenza (figura: $e^{j2\pi ft}$ → canale LTI $h(t)$ → $H(f)e^{j2\pi ft}$).
 - Grazie al CP, nell'intervallo utile ogni sottoportante è esattamente una tale sinusoide complessa: è la chiave del calcolo seguente.
 
-#### Slide 25 — Calcolo a tempo continuo: perché non resta ICI · [[ofdm_goldsmith_slides.pdf#page=30|p. 30]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=24|p. 24]]
+#### Slide 22 — Calcolo a tempo continuo: perché non resta ICI · [[12 - ofdm_goldsmith_slides.pdf#page=44|p. 44]]
 - Applicando la proprietà a ogni sottoportante dell'estensione periodica:
 
 $$\int_0^{T_h}h(\tau)\,e^{j2\pi k(u-\tau)/T_u}d\tau=H\Big(\frac{k}{T_u}\Big)e^{j2\pi ku/T_u}\quad\Rightarrow\quad y_n(u)=\frac{1}{\sqrt{T_u}}\sum_{k=0}^{N-1}a_k[n]\,H\Big(\frac{k}{T_u}\Big)e^{j2\pi ku/T_u}+w_n(u)$$
@@ -3689,18 +3687,10 @@ $$\int_0^{T_h}h(\tau)\,e^{j2\pi k(u-\tau)/T_u}d\tau=H\Big(\frac{k}{T_u}\Big)e^{j
 $$r_i[n]=\frac{1}{\sqrt{T_u}}\int_0^{T_u}y_n(u)\,e^{-j2\pi iu/T_u}du=\sum_{k=0}^{N-1}a_k[n]\,H\Big(\frac{k}{T_u}\Big)\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du+w_i[n]$$
 
 - Poiché l'ultimo integrale vale $\delta_{k-i}$: $r_i[n]=H(i/T_u)\,a_i[n]+w_i[n]$, **niente ICI**.
-- Nuova versione: nella finestra $\phi_k(u)=e^{j2\pi ku/T_u}/\sqrt{T_u}$, quindi $y_n(u)=\sum_k a_k[n]H(k/T_u)\,\phi_k(u)+w_n(u)$ e il correlatore dà $r_i[n]=\int_0^{T_u}y_n(u)\phi_i^\ast(u)\,du=\sum_k a_k[n]H(k/T_u)\underbrace{\langle\phi_k,\phi_i\rangle}_{\delta_{k-i}}+w_i[n]$. Ogni sottoportante conserva il suo impulso, scalato dal **proprio guadagno** $H(i/T_u)$.
+- nella finestra $\phi_k(u)=e^{j2\pi ku/T_u}/\sqrt{T_u}$, quindi $y_n(u)=\sum_k a_k[n]H(k/T_u)\,\phi_k(u)+w_n(u)$ e il correlatore dà $r_i[n]=\int_0^{T_u}y_n(u)\phi_i^\ast(u)\,du=\sum_k a_k[n]H(k/T_u)\underbrace{\langle\phi_k,\phi_i\rangle}_{\delta_{k-i}}+w_i[n]$. Ogni sottoportante conserva il suo impulso, scalato dal **proprio guadagno** $H(i/T_u)$.
 
-#### Slide 26 — Nota sulla normalizzazione degli impulsi OFDM · [[ofdm_goldsmith_slides.pdf#page=31|p. 31]]
-- Negli appunti a mano della lezione gli impulsi trasmessi e ricevuti possono essere normalizzati sulla durata completa del blocco $T=T_u+T_g$ invece che su quella utile $T_u$.
-- Un'ampiezza $1/\sqrt T$ in trasmissione e in ricezione introduce il fattore $\frac1T\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du=\frac{T_u}{T}\delta_{k-i}$, e la statistica di decisione diventa
-
-$$r_i[n]=\frac{T_u}{T}\,H\Big(\frac{i}{T_u}\Big)a_i[n]+w_i[n]$$
-
-- Nella derivazione presente gli impulsi utili hanno energia unitaria su $T_u$ e il fattore vale 1: le due formule differiscono solo per la normalizzazione, non per la proprietà OFDM.
-
-#### Slide 27 — L'equalizzazione in frequenza segue direttamente · [[ofdm_goldsmith_slides.pdf#page=32|p. 32]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=25|p. 25]]
-- Nuova versione: non serve un equalizzatore nel dominio del tempo, perché il canale con memoria è diventato **$N$ canali piatti in parallelo**.
+#### Slide 23 — L'equalizzazione in frequenza segue direttamente · [[12 - ofdm_goldsmith_slides.pdf#page=45|p. 45]]
+- non serve un equalizzatore nel dominio del tempo, perché il canale con memoria è diventato **$N$ canali piatti in parallelo**.
 - Dopo la rimozione di un CP sufficiente: $r_i[n]=H(i/T_u)a_i[n]+w_i[n]$. Per un coefficiente di canale noto e non nullo, **una sola divisione complessa** compensa il canale sulla sottoportante $i$:
 
 $$\hat a_i[n]=\frac{r_i[n]}{H(i/T_u)}=a_i[n]+\frac{w_i[n]}{H(i/T_u)}$$
@@ -3710,15 +3700,19 @@ $$\hat a_i[n]=\frac{r_i[n]}{H(i/T_u)}=a_i[n]+\frac{w_i[n]}{H(i/T_u)}$$
 
 ### Realizzazione con IFFT e FFT
 
-#### Slide 28 — Il campionamento uniforme rivela la IFFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=26|p. 26]]
-- Si campiona l'$n$-esima forma d'onda utile in $u=qT_c$, $q=0,\dots,N-1$, con $T_c=T_u/N$, $f_s=1/T_c=N/T_u=N\Delta f$ (nuova versione: la frequenza di campionamento è $N$ volte la spaziatura). Dopo un aggiustamento di guadagno costante ($f_n(qT_c)=x_n[q]/\sqrt{T_c}$, perché $e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}$):
+#### Slide 24 — Il campionamento uniforme rivela la IFFT · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]]–[[12 - ofdm_goldsmith_slides.pdf#page=50|p. 50]]
+- Si campiona l'$n$-esima forma d'onda utile in $u=qT_c$, $q=0,\dots,N-1$, con $T_c=T_u/N$, $f_s=1/T_c=N/T_u=N\Delta f$ (la frequenza di campionamento è $N$ volte la spaziatura). Dopo un aggiustamento di guadagno costante ($f_n(qT_c)=x_n[q]/\sqrt{T_c}$, perché $e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}$):
 
 $$x_n[q]=\frac{1}{\sqrt N}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi iq/N}=\text{IDFT}\{a_i[n]\}[q]$$
 
 - $\{a_i[n]\}$: gli $N$ simboli d'ingresso nel dominio della frequenza; $\{x_n[q]\}$: gli $N$ campioni nel tempo del blocco OFDM utile.
 - Una IFFT veloce realizza la IDFT in $O(N\log N)$ operazioni, invece di $N$ oscillatori separati nel tempo. La normalizzazione $1/\sqrt N$ rende DFT e IDFT unitarie; il guadagno analogico di trasmissione assorbe la costante tra $f_n(t)$ campionata e $x_n[q]$.
 
-#### Slide 29 — Rappresentazione matriciale di DFT e IDFT · [[ofdm_goldsmith_slides.pdf#page=34|p. 34]]
+![[tsd-12-p50.png|640]]
+
+*Lo schema manoscritto segue il blocco dal convertitore serie/parallelo alla FFT in ricezione. Il canale equivalente fra i due vettori in frequenza è diagonale quando il prefisso copre la memoria del canale.*
+
+#### Slide 25 — Rappresentazione matriciale di DFT e IDFT · [[12 - ofdm_goldsmith_slides.pdf#page=51|p. 51]]
 - $\mathbf a_n=[a_0[n],\dots,a_{N-1}[n]]^T$, $\mathbf x_n=[x_n[0],\dots,x_n[N-1]]^T$:
 
 $$[\mathbf F_N]_{k,q}=\frac{1}{\sqrt N}e^{-j2\pi kq/N},\qquad\mathbf F_N\mathbf F_N^H=\mathbf I_N,\qquad\mathbf x_n=\mathbf F_N^H\mathbf a_n\ \text{(IDFT)},\qquad\mathbf a_n=\mathbf F_N\mathbf x_n\ \text{(DFT)}$$
@@ -3727,14 +3721,14 @@ $$[\mathbf F_N]_{k,q}=\frac{1}{\sqrt N}e^{-j2\pi kq/N},\qquad\mathbf F_N\mathbf 
 - **Conservazione dell'energia (Parseval):** $\sum_{q=0}^{N-1}\lvert x_n[q]\rvert^2=\sum_{i=0}^{N-1}\lvert a_i[n]\rvert^2$.
 - FFT e IFFT sono algoritmi veloci per la DFT e la IDFT, non trasformate diverse.
 
-#### Slide 30 — Serializzazione dell'uscita IFFT e ricostruzione di x(t) · [[ofdm_goldsmith_slides.pdf#page=35|p. 35]]
+#### Slide 26 — Serializzazione dell'uscita IFFT e ricostruzione di x(t) · [[12 - ofdm_goldsmith_slides.pdf#page=52|p. 52]]
 - La IFFT crea i blocchi $x_n[0],\dots,x_n[N-1]$. Senza prefisso il flusso seriale è indicizzato da $A[\ell]=x_n[q]$, $\ell=nN+q$, $0\le q<N$. Se $p_{DAC}(t)$ è la risposta impulsiva dello stadio DAC/ricostruzione:
 
 $$x(t)=\sum_{\ell\in\mathbb Z}A[\ell]\,p_{DAC}(t-\ell T_c)$$
 
 - IFFT → serializzazione → ricostruzione è la controparte numerica di un banco di modulatori di sottoportante a tempo continuo. Con il CP ogni blocco contiene invece $P=N+L_{cp}$ campioni e l'indicizzazione seriale cambia di conseguenza.
 
-#### Slide 31 — Costruzione del prefisso ciclico a tempo discreto · [[ofdm_goldsmith_slides.pdf#page=36|p. 36]]
+#### Slide 27 — Costruzione del prefisso ciclico a tempo discreto · [[12 - ofdm_goldsmith_slides.pdf#page=49|p. 49]], [[12 - ofdm_goldsmith_slides.pdf#page=53|p. 53]]
 - Il blocco utile è $x_n[0],\dots,x_n[N-1]$; si prendono gli ultimi $L_{cp}$ campioni e si mettono prima del blocco (figura: prefisso ciclico $x[N-L_{cp}],\dots,x[N-1]$, poi il blocco utile $x[0],\dots,x[N-1]$):
 
 $$\tilde x_n[q]=x_n[q\bmod N],\qquad q=-L_{cp},\dots,N-1,\qquad P=N+L_{cp}$$
@@ -3743,25 +3737,27 @@ $$\tilde x_n[q]=x_n[q\bmod N],\qquad q=-L_{cp},\dots,N-1,\qquad P=N+L_{cp}$$
 
 ![[ofdm-p36-cp-discreto.png|560]]
 
-#### Slide 32 — Esempio numerico di inserimento del CP · [[ofdm_goldsmith_slides.pdf#page=37|p. 37]]
+- Negli appunti il blocco di aggiunta del CP è una matrice con $N+L_{cp}$ righe. Le prime $L_{cp}$ sono le ultime righe di $I_N$, seguite dall’intera identità. Il prodotto copia quindi la coda davanti al vettore senza alterare i campioni utili.
+
+#### Slide 27 — Esempio numerico di inserimento del CP · [[12 - ofdm_goldsmith_slides.pdf#page=53|p. 53]]
 - $N=8$, $L_{cp}=3$. Sequenza utile (8 campioni) $x[0],\dots,x[7]$; si copiano gli ultimi tre all'inizio: $x[5],x[6],x[7],x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7]$.
 - Per $q=-3,\dots,7$: $\tilde x[q]=x[(q)_8]$, $(q)_8=q\bmod8$. Il blocco trasmesso ha $P=11$ campioni; in ricezione si scartano i primi 3 e si tengono gli 8 successivi.
 
-#### Slide 33 — La convoluzione lineare diventa circolare · [[ofdm_goldsmith_slides.pdf#page=38|p. 38]]
+#### Slide 28 — La convoluzione lineare diventa circolare · [[12 - ofdm_goldsmith_slides.pdf#page=54|p. 54]]
 - Canale campionato: $h[\ell]=0$ per $\ell\notin\{0,1,\dots,L_h\}$, con $L_{cp}\ge L_h$. Tolto il CP, per $q=0,\dots,N-1$ ($q-\ell\ge-L_h\ge-L_{cp}$, quindi l'indice resta nel blocco esteso):
 
 $$y_n[q]=\sum_{\ell=0}^{L_h}h[\ell]\,\tilde x_n[q-\ell]+w_n[q]=\sum_{\ell=0}^{L_h}h[\ell]\,x_n[(q-\ell)\bmod N]+w_n[q]$$
 
 - **Proprietà fondamentale del CP:** il canale fisico fa una convoluzione lineare; estensione ciclica e rimozione del CP rendono gli $N$ campioni utili in uscita uguali a una convoluzione circolare su $N$ punti.
 
-#### Slide 34 — Il teorema della convoluzione circolare · [[ofdm_goldsmith_slides.pdf#page=39|p. 39]]
+#### Slide 29 — Il teorema della convoluzione circolare · [[12 - ofdm_goldsmith_slides.pdf#page=55|p. 55]]
 - Con DFT/IDFT unitarie su $N$ punti, sia $y[q]=\sum_{\ell=0}^{N-1}h[\ell]\,x[(q-\ell)_N]$. Prendendo la DFT (scambio delle somme e sostituzione $p=(q-\ell)_N$, con $e^{-j2\pi kq/N}=e^{-j2\pi k\ell/N}e^{-j2\pi kp/N}$):
 
 $$Y[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}\sum_{\ell=0}^{N-1}h[\ell]\,x[(q-\ell)_N]\,e^{-j2\pi kq/N}=\Big(\sum_{\ell=0}^{N-1}h[\ell]\,e^{-j2\pi k\ell/N}\Big)X[k]$$
 
 - Con la DFT **non unitaria** su $N$ punti dei tap del canale, $H[k]=\sum_{\ell=0}^{N-1}h[\ell]e^{-j2\pi k\ell/N}$, si ottiene $Y[k]=H[k]X[k]$: il canale non mescola mai valori diversi di $k$.
 
-#### Slide 35 — La relazione ingresso-uscita in frequenza · [[ofdm_goldsmith_slides.pdf#page=40|p. 40]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=31|p. 31]]
+#### Slide 29 — La relazione ingresso-uscita in frequenza · [[12 - ofdm_goldsmith_slides.pdf#page=55|p. 55]]
 - DFT su $N$ punti di $y_n[q]$:
 
 $$Y_n[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}y_n[q]e^{-j2\pi kq/N}=\underbrace{\sum_{\ell=0}^{L_h}h[\ell]e^{-j2\pi k\ell/N}}_{H[k]}\ \underbrace{\frac{1}{\sqrt N}\sum_{p=0}^{N-1}x_n[p]e^{-j2\pi kp/N}}_{a_k[n]}+W_n[k]$$
@@ -3769,18 +3765,18 @@ $$Y_n[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}y_n[q]e^{-j2\pi kq/N}=\underbrace{\sum
 $$Y_n[k]=H[k]\,a_k[n]+W_n[k]$$
 
 - $H[k]$ è la risposta in frequenza del canale campionato in $f_k=k/T_u$: la controparte discreta di $H(k/T_u)$ trovata a tempo continuo.
-- Nuova versione: teorema della convoluzione circolare e relazione in frequenza stanno in un'unica slide, con la sostituzione $p=(q-\ell)\bmod N$ scritta nel passaggio. Con la DFT unitaria, $W_n[k]$ è ancora **bianco**, con la stessa varianza di $w_n[q]$.
+- teorema della convoluzione circolare e relazione in frequenza stanno in un'unica slide, con la sostituzione $p=(q-\ell)\bmod N$ scritta nel passaggio. Con la DFT unitaria, $W_n[k]$ è ancora **bianco**, con la stessa varianza di $w_n[q]$.
 
 ### Equalizzazione, codifica e sistema completo
 
-#### Slide 36 — Relazioni scalari indipendenti dopo la DFT · [[ofdm_goldsmith_slides.pdf#page=41|p. 41]]
+#### Slide 30 — Relazioni scalari indipendenti dopo la DFT · [[12 - ofdm_goldsmith_slides.pdf#page=56|p. 56]]
 
 $$\underbrace{\begin{bmatrix}Y_n[0]\\Y_n[1]\\ \vdots\\Y_n[N-1]\end{bmatrix}}_{\mathbf Y_n}=\underbrace{\begin{bmatrix}H[0]&0&\cdots&0\\0&H[1]&\cdots&0\\ \vdots&\vdots&\ddots&\vdots\\0&0&\cdots&H[N-1]\end{bmatrix}}_{\boldsymbol\Lambda_H}\underbrace{\begin{bmatrix}a_0[n]\\a_1[n]\\ \vdots\\a_{N-1}[n]\end{bmatrix}}_{\mathbf a_n}+\mathbf W_n$$
 
 - I coefficienti $H[k]$ non devono essere uguali sulle diverse sottoportanti; tuttavia la matrice in frequenza è **diagonale**: l'equalizzazione si può fare indipendentemente su ogni sottoportante.
 - Questo modello diagonale si basa sulle ipotesi dette: CP, sincronizzazione e canale LTI.
 
-#### Slide 37 — Un esempio elementare a due prese · [[ofdm_goldsmith_slides.pdf#page=42|p. 42]]
+#### Slide 31 — Un esempio elementare a due prese · [[12 - ofdm_goldsmith_slides.pdf#page=57|p. 57]]
 - Canale $h[0]=1$, $h[1]=\alpha$, $h[\ell]=0$ ($\ell\ge2$). Allora $H[k]=1+\alpha e^{-j2\pi k/N}$, $k=0,\dots,N-1$, e con $L_{cp}\ge1$
 
 $$Y_n[k]=\big(1+\alpha e^{-j2\pi k/N}\big)a_k[n]+W_n[k]$$
@@ -3788,7 +3784,7 @@ $$Y_n[k]=\big(1+\alpha e^{-j2\pi k/N}\big)a_k[n]+W_n[k]$$
 - Sottoportanti diverse possono avere coefficienti complessi $H[k]$ diversi, ma restano relazioni scalari separate: ogni coefficiente si compensa indipendentemente.
 - Non serve descrivere un particolare modello di propagazione radio: basta la risposta impulsiva elementare di un sistema LTI.
 
-#### Slide 38 — Un canale LTI può attenuare fortemente alcune sottoportanti · [[ofdm_goldsmith_slides.pdf#page=43|p. 43]]
+#### Slide 31 — Un canale LTI può attenuare fortemente alcune sottoportanti · [[12 - ofdm_goldsmith_slides.pdf#page=57|p. 57]]
 - Canale a due prese $h[0]=h[1]=1$, $N=16$ ($\lvert1+e^{-j\theta}\rvert^2=2+2\cos\theta=4\cos^2(\theta/2)$):
 
 $$H[k]=1+e^{-j2\pi k/16},\qquad\lvert H[k]\rvert^2=4\cos^2\Big(\frac{\pi k}{16}\Big)$$
@@ -3798,7 +3794,7 @@ $$H[k]=1+e^{-j2\pi k/16},\qquad\lvert H[k]\rvert^2=4\cos^2\Big(\frac{\pi k}{16}\
 
 ![[ofdm-p43-nullo-spettrale.png|560]]
 
-#### Slide 39 — Equalizzazione a una presa nel dominio della frequenza · [[ofdm_goldsmith_slides.pdf#page=44|p. 44]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=34|p. 34]]
+#### Slide 32 — Equalizzazione a una presa nel dominio della frequenza · [[12 - ofdm_goldsmith_slides.pdf#page=58|p. 58]]
 - Per una sottoportante fissata: $Y[k]=H[k]a[k]+W[k]$.
 - **Zero forcing (ZF):** $\hat a_{ZF}[k]=Y[k]/H[k]$, $H[k]\neq0$. Compensa esattamente il guadagno del canale, ma la varianza del rumore equalizzato è $N_0/\lvert H[k]\rvert^2$.
 - **MMSE lineare** (simboli indipendenti, risposta del canale nota):
@@ -3807,25 +3803,16 @@ $$\hat a_{LMMSE}[k]=\frac{E_sH^\ast[k]}{E_s\lvert H[k]\rvert^2+N_0}\,Y[k]$$
 
   Limita l'amplificazione del rumore al prezzo di una stima lineare polarizzata (per $N_0\to0$ ritorna lo ZF).
 - La rivelazione coerente pratica richiede anche la stima di canale; codifica e interleaving sono importanti vicino alle forti attenuazioni.
-- Nuova versione:
-  - Lo ZF, con varianza del rumore $N_0/\lvert H[k]\rvert^2$, dà un rumore grande quando $\lvert H[k]\rvert$ è piccolo: **noise enhancement**.
-  - Per l'MMSE i simboli hanno energia $E_s$ e sono indipendenti dal rumore. **Alto SNR** ($E_s\lvert H[k]\rvert^2\gg N_0$): l'MMSE si riduce allo ZF. **Basso SNR**: non amplifica il rumore, al prezzo di una stima polarizzata.
-  - In pratica $H[k]$ si stima con **simboli pilota** noti.
+- Con $E_s\lvert H[k]\rvert^2\gg N_0$ il denominatore è dominato dal contributo utile e il guadagno tende a $1/H[k]$. A basso SNR il termine $N_0$ limita l’amplificazione del rumore. Si stima $H[k]$ tramite simboli pilota noti.
 
-#### Slide 40 — Codifica e interleaving sulle sottoportanti · [[ofdm_goldsmith_slides.pdf#page=45|p. 45]]
-- Se $\lvert H[k]\rvert$ è piccolo su alcuni toni, i simboli rivelati lì sono meno affidabili. La codifica di canale introduce ridondanza; un interleaver distribuisce i bit codificati su sottoportanti e blocchi OFDM diversi. Il decodificatore sfrutta i bit ricevuti in modo affidabile per correggere gli errori sui toni ricevuti male: è un motivo semplice per combinare l'OFDM con codifica e interleaving in frequenza.
-- Figura: griglia tempo (orizzontale) – sottoportante $k$ (verticale), i bit codificati sono sparsi sulla griglia. Concetto adattato da Goldsmith, par. 12.3.1; le celle colorate sono uno schema di interleaving, non un codice specifico.
-
-![[ofdm-p45-interleaving.png|320]]
-
-#### Nuova versione — Una sottoportante debole tocca pochi bit di ogni parola di codice · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=35|p. 35]]
+#### Slide 33 — Codifica e interleaving sulle sottoportanti · [[12 - ofdm_goldsmith_slides.pdf#page=59|p. 59]]
 - Le sottoportanti con $\lvert H[k]\rvert$ piccolo sono inaffidabili: i loro simboli sono probabilmente rivelati in errore.
-- La codifica aggiunge ridondanza; l'interleaver distribuisce i bit codificati di **ogni parola di codice** su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo **pochi bit di ciascuna parola**, che il decodificatore riesce a correggere (Goldsmith, par. 12.3).
+- La codifica aggiunge ridondanza; l'interleaver distribuisce i bit codificati di **ogni parola di codice** su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo **pochi bit di ciascuna parola**, che il decodificatore può correggere se il loro numero resta entro la capacità del codice.
 - Figura: griglia tempo – sottoportante $k$; le celle blu sono i bit della parola A, quelle arancioni della parola B, sparse sulla griglia; la riga evidenziata è la sottoportante debole (*weak k*), che contiene un solo bit di A e uno di B.
 
 ![[ofdm-new-p35-interleaving-parole-codice.png|300]]
 
-#### Slide 41 — Trasmettitore OFDM completo in banda base · [[ofdm_goldsmith_slides.pdf#page=46|p. 46]]
+#### Slide 34 — Trasmettitore OFDM completo in banda base · [[12 - ofdm_goldsmith_slides.pdf#page=60|p. 60]]
 - Schema: bit → S/P → mapping QAM/PSK → IFFT su $N$ punti ($N$ campioni) → aggiunta del prefisso ciclico ($P=N+L_{cp}$) → P/S → DAC → $x(t)$.
 1. Mappare i bit in $N$ simboli complessi $a_i[n]$ (alcune posizioni possono essere riservate a toni nulli o piloti).
 2. IFFT: generare gli $N$ campioni utili nel tempo $x_n[q]$.
@@ -3833,7 +3820,7 @@ $$\hat a_{LMMSE}[k]=\frac{E_sH^\ast[k]}{E_s\lvert H[k]\rvert^2+N_0}\,Y[k]$$
 
 ![[ofdm-p46-trasmettitore-ofdm.png|640]]
 
-#### Slide 42 — Ricevitore OFDM completo in banda base · [[ofdm_goldsmith_slides.pdf#page=47|p. 47]]
+#### Slide 35 — Ricevitore OFDM completo in banda base · [[12 - ofdm_goldsmith_slides.pdf#page=61|p. 61]]
 - Schema: $r(t)$ → ADC → S/P → rimozione del prefisso ciclico ($P\to N$) → FFT su $N$ punti → equalizzazione a una presa (per sottoportante) → decisione e P/S → bit.
 1. Ottenere $P$ campioni nel tempo per blocco; allineare la finestra FFT e rimuovere il CP.
 2. FFT: ottenere $Y_n[k]$, l'osservazione in frequenza su ogni sottoportante.
@@ -3841,7 +3828,7 @@ $$\hat a_{LMMSE}[k]=\frac{E_sH^\ast[k]}{E_s\lvert H[k]\rvert^2+N_0}\,Y[k]$$
 
 ![[ofdm-p47-ricevitore-ofdm.png|640]]
 
-#### Slide 43 — Il prezzo del prefisso ciclico · [[ofdm_goldsmith_slides.pdf#page=48|p. 48]]
+#### Slide 36 — Il prezzo del prefisso ciclico · [[12 - ofdm_goldsmith_slides.pdf#page=62|p. 62]]
 - $N$ campioni utili richiedono $P=N+L_{cp}$ campioni trasmessi:
 
 $$\eta_{cp}=\frac{N}{N+L_{cp}}=\frac{T_u}{T_u+T_g}$$
@@ -3849,37 +3836,28 @@ $$\eta_{cp}=\frac{N}{N+L_{cp}}=\frac{T_u}{T_u+T_g}$$
 - Figura: CP ($L_{cp}$ campioni) seguito dai campioni utili ($N$).
 - L'overhead si paga in tempo e in energia trasmessa, non nel numero di sottoportanti che portano informazione. Il rate netto dipende anche dalle sottoportanti attive, dall'allocazione dei piloti, dalla dimensione della costellazione e dalla codifica di canale.
 
-#### Slide 44 — Esempio numerico di Goldsmith: scelta del prefisso · [[ofdm_goldsmith_slides.pdf#page=49|p. 49]]
-- Canale LTI campionato con $T_c=1\ \mu$s e memoria massima di $5\ \mu$s; si sceglie $N=128$, $L_{cp}=8$ campioni:
-
-$$T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=8\ \mu\text{s}>5\ \mu\text{s},\quad T=T_u+T_g=136\ \mu\text{s},\quad\eta_{CP}=\frac{128}{136}\simeq94.1\%$$
-
-- Con tutti i 128 toni in 16-QAM non codificata il rate lordo è $R_b=128\log_2(16)/136\ \mu\text{s}\simeq3.76$ Mbit/s.
-- Adattato numericamente da Goldsmith, esempio 12.4. Numero di toni dati, codifica, piloti e guardie spettrali possono ridurre il throughput pratico.
-
-#### Nuova versione — Esempio: scelta del prefisso con $L_{cp}=5$ · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=39|p. 39]]
-- **I numeri cambiano rispetto alla prima versione:** si prende il CP più corto ammesso, $L_{cp}=5$ invece di 8.
-- Sistema con $T_c=1\ \mu$s (banda di 1 MHz), memoria del canale $T_h=5\ \mu$s, $N=128$ sottoportanti. CP: $L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5$; si sceglie $L_{cp}=5$.
-
-$$T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=5\ \mu\text{s},\quad T=T_u+T_g=133\ \mu\text{s},\quad\eta_{cp}=\frac{128}{133}\simeq96.2\%$$
-
-- Con tutte le 128 sottoportanti in 16-QAM non codificata (4 bit/simbolo): $R_b=128\cdot4/133\ \mu\text{s}\simeq3.85$ Mbit/s. Senza CP sarebbe $512/128\ \mu\text{s}=4$ Mbit/s: **il CP costa meno del 4%**. Goldsmith, par. 12.4.
-
-#### Slide 45 — L'overhead del CP nel bit rate · [[ofdm_goldsmith_slides.pdf#page=50|p. 50]]
+#### Slide 36 — L'overhead del CP nel bit rate · [[12 - ofdm_goldsmith_slides.pdf#page=62|p. 62]]
 - Se $N_d$ sottoportanti portano dati, ciascuna con una costellazione $M$-aria, un blocco contiene $N_b=N_d\log_2(M)$ bit non codificati. Un simbolo OFDM trasmesso occupa $T_u+T_g$ secondi:
 
 $$R_b=\frac{N_d\log_2(M)}{T_u+T_g}=\frac{N_d\log_2(M)}{T_u}\,\frac{N}{N+L_{cp}}$$
 
 - Aggiungere un prefisso riduce il symbol rate del fattore $N/(N+L_{cp})$. Il rate si riduce anche quando alcune portanti sono riservate invece che usate per i dati; il rate netto dipende inoltre dal tasso del codice correttore (se c'è codifica).
 
-#### Slide 46 — IEEE 802.11a: i parametri temporali · [[ofdm_goldsmith_slides.pdf#page=51|p. 51]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=40|p. 40]]
+#### Slide 37 — Esempio: scelta del prefisso con $L_{cp}=5$ · [[12 - ofdm_goldsmith_slides.pdf#page=63|p. 63]]
+- Sistema con $T_c=1\ \mu$s (banda di 1 MHz), memoria del canale $T_h=5\ \mu$s, $N=128$ sottoportanti. CP: $L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5$; si sceglie $L_{cp}=5$.
+
+$$T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=5\ \mu\text{s},\quad T=T_u+T_g=133\ \mu\text{s},\quad\eta_{cp}=\frac{128}{133}\simeq96.2\%$$
+
+- Con tutte le 128 sottoportanti in 16-QAM non codificata (4 bit/simbolo): $R_b=128\cdot4/133\ \mu\text{s}\simeq3.85$ Mbit/s. Senza CP sarebbe $512/128\ \mu\text{s}=4$ Mbit/s: **il CP costa meno del 4%**. Goldsmith, par. 12.4.
+
+#### Slide 38 — IEEE 802.11a: i parametri temporali · [[12 - ofdm_goldsmith_slides.pdf#page=64|p. 64]]
 - Canale da 20 MHz e $N=64$ punti di IFFT: $T_c=1/20\ \text{MHz}=0.05\ \mu$s, $\Delta f=20\ \text{MHz}/64=312.5$ kHz; durata utile $T_u=NT_c=3.2\ \mu$s.
 - Un prefisso di $L_{cp}=16$ aggiunge $T_g=16T_c=0.8\ \mu$s; $T=T_u+T_g=4\ \mu$s.
 - Il prefisso è il $16/80=20\%$ dei campioni trasmessi, la frazione di campioni utili $64/80=80\%$.
-- Nuova versione: il CP può assorbire memorie del canale fino a $0.8\ \mu$s (**ambienti indoor**).
+- il CP può assorbire memorie del canale fino a $0.8\ \mu$s (**ambienti indoor**).
 
-#### Slide 47 — IEEE 802.11a: bit rate non codificati · [[ofdm_goldsmith_slides.pdf#page=52|p. 52]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=41|p. 41]]
-- 48 sottoportanti portano dati per simbolo OFDM (nuova versione: delle 64, le altre portano piloti o restano vuote); con simbolo di $4\ \mu$s:
+#### Slide 39 — IEEE 802.11a: bit rate non codificati · [[12 - ofdm_goldsmith_slides.pdf#page=65|p. 65]]
+- 48 sottoportanti portano dati per simbolo OFDM (delle 64, le altre portano piloti o restano vuote); con simbolo di $4\ \mu$s:
 
 | Modulazione | Bit per portante dati | Bit rate non codificato |
 |---|---|---|
@@ -3888,21 +3866,13 @@ $$R_b=\frac{N_d\log_2(M)}{T_u+T_g}=\frac{N_d\log_2(M)}{T_u}\,\frac{N}{N+L_{cp}}$
 | 16-QAM | 4 | $192/4\ \mu\text{s}=48$ Mbit/s |
 | 64-QAM | 6 | $288/4\ \mu\text{s}=72$ Mbit/s |
 
-- Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s). Nuova versione: 64-QAM con codice di tasso 3/4 dà $72\cdot3/4=54$ Mbit/s.
+- Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s). 64-QAM con codice di tasso 3/4 dà $72\cdot3/4=54$ Mbit/s.
 
-#### Slide 48 — Modulazione adattativa: costellazioni diverse su toni diversi · [[ofdm_goldsmith_slides.pdf#page=53|p. 53]]
-- Quando i guadagni $H[k]$ sono noti al trasmettitore, ordine di modulazione o potenza trasmessa possono variare con $k$: i toni deboli possono usare costellazioni robuste (o non portare dati), i toni forti più bit.
-- Figura: toni $0,\dots,6$ con QPSK, QPSK, 16-QAM, 64-QAM, nessun dato, 16-QAM, QPSK.
+#### Slide 40 — Modulazione adattativa su un canale a due prese · [[12 - ofdm_goldsmith_slides.pdf#page=66|p. 66]]–[[12 - ofdm_goldsmith_slides.pdf#page=67|p. 67]]
+- Negli appunti il trasmettitore deve conoscere il canale per configurare mapper diversi. Un’unica costellazione per tutti i toni non realizzerebbe questa allocazione.
 
-$$R_{gross}=\frac1T\sum_{k\in\mathcal D}\log_2M_k\qquad(M_k\ge2)$$
-
-  con $\mathcal D$ insieme dei toni dati attivi. Goldsmith, par. 12.3.4. Il caricamento adattativo richiede informazione sulla qualità del canale al trasmettitore; non è obbligatorio in tutti gli standard OFDM.
-
-![[ofdm-p53-modulazione-adattativa.png|520]]
-
-#### Nuova versione — Modulazione adattativa su un canale a due prese · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=42|p. 42]]
 - Se il trasmettitore conosce i guadagni $H[k]$, ogni sottoportante può usare una costellazione diversa: più bit dove l'SNR è alto, meno (o nessuno) dove è basso. Serve la conoscenza del canale al trasmettitore, cioè un **feedback** (Goldsmith, par. 12.3).
-- Figura (nuova): canale a due prese $h=[1,\,0.8]$, $N=16$. In alto l'SNR per sottoportante in dB, da circa 19 dB ai bordi a 0 dB in $k=8$; in basso la costellazione scelta con soglie di SNR: 64-QAM (6 bit) per $k=0$–$3$ e $13$–$15$, 16-QAM (4 bit) per $k=4,5,11,12$, QPSK (2 bit) per $k=6,7,9,10$, nessun dato (*off*) in $k=8$.
+- Figura: canale a due prese $h=[1,\,0.8]$, $N=16$. In alto l'SNR per sottoportante in dB, da circa 19 dB ai bordi a 0 dB in $k=8$; in basso la costellazione scelta con soglie di SNR: 64-QAM (6 bit) per $k=0$–$3$ e $13$–$15$, 16-QAM (4 bit) per $k=4,5,11,12$, QPSK (2 bit) per $k=6,7,9,10$, nessun dato (*off*) in $k=8$.
 
 $$R_b=\frac1T\sum_{k\in\mathcal D}\log_2M_k$$
 
@@ -3912,7 +3882,7 @@ $$R_b=\frac1T\sum_{k\in\mathcal D}\log_2M_k$$
 
 ### Limiti dell'OFDM
 
-#### Slide 49 — Rapporto potenza di picco / potenza media (PAPR) · [[ofdm_goldsmith_slides.pdf#page=54|p. 54]]
+#### Slide 41 — Rapporto potenza di picco / potenza media (PAPR) · [[12 - ofdm_goldsmith_slides.pdf#page=68|p. 68]]–[[12 - ofdm_goldsmith_slides.pdf#page=69|p. 69]]
 - L'OFDM somma molte sinusoidi complesse, che occasionalmente si allineano in modo costruttivo:
 
 $$\text{PAPR}=\frac{\max_{0\le t<T_u}\lvert f_n(t)\rvert^2}{\frac{1}{T_u}\int_0^{T_u}\lvert f_n(t)\rvert^2dt}$$
@@ -3922,31 +3892,13 @@ $$\text{PAPR}=\frac{\max_{0\le t<T_u}\lvert f_n(t)\rvert^2}{\frac{1}{T_u}\int_0^
 
 ![[ofdm-p54-papr.png|520]]
 
-#### Slide 50 — Perché il segnale OFDM può avere picchi grandi · [[ofdm_goldsmith_slides.pdf#page=55|p. 55]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=44|p. 44]]
+#### Slide 42 — Perché il segnale OFDM può avere picchi grandi · [[12 - ofdm_goldsmith_slides.pdf#page=70|p. 70]]
 - IFFT unitaria di $N$ simboli: $x[q]=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}a[k]e^{j2\pi kq/N}$.
 - Se tutti i simboli hanno la stessa fase e $\lvert a[k]\rvert=1$: $x[0]=N/\sqrt N=\sqrt N$, $\lvert x[0]\rvert^2=N$. Poiché la IFFT è unitaria, $\frac1N\sum_{q=0}^{N-1}\lvert x[q]\rvert^2=1$.
 - Il PAPR campionato vale quindi $N$ per questo blocco ($10\log_{10}N$ dB): mostra come sottoportanti allineate producano una grande ampiezza istantanea.
-- Nuova versione: il caso peggiore è quello con tutti i simboli in fase, per esempio $a[k]=1$. Il PAPR vale **12 dB per $N=16$** e **18 dB per $N=64$**. Casi così sono rari, ma il PAPR cresce con il numero di sottoportanti.
+- il caso peggiore è quello con tutti i simboli in fase, per esempio $a[k]=1$. Il PAPR vale **12 dB per $N=16$** e **18 dB per $N=64$**. Casi così sono rari, ma il PAPR cresce con il numero di sottoportanti.
 
-#### Slide 51 — Un piccolo errore di frequenza rompe l'ortogonalità · [[ofdm_goldsmith_slides.pdf#page=56|p. 56]]
-- Con un errore di frequenza della portante $\delta f$ al ricevitore, il segnale ricevuto contiene il fattore $e^{j2\pi\delta ft}$. La proiezione dell'$i$-esimo correlatore sulla $k$-esima sottoportante ideale è proporzionale a
-
-$$\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}dt$$
-
-- L'integrale è in generale non nullo anche per $k\neq i$ (è la condizione sinc con $\nu T_u=k-i+\delta fT_u$): la variabile di decisione $i$ contiene contributi delle altre sottoportanti (ICI).
-- L'ortogonalità delle sottoportanti si basa su una spaziatura **esatta** $\Delta f=1/T_u$: l'OFDM è sensibile agli errori nella frequenza dell'oscillatore.
-
-#### Slide 52 — Offset di frequenza e di tempo: il modello a tempo discreto · [[ofdm_goldsmith_slides.pdf#page=57|p. 57]]
-- A tempo discreto, sia $\epsilon_f=\delta f/\Delta f$ l'offset normalizzato alla spaziatura delle sottoportanti. Dopo la FFT
-
-$$Y[k]=\underbrace{C_0(\epsilon_f)H[k]a[k]}_{\text{utile}}+\underbrace{\sum_{i\neq k}C_{k-i}(\epsilon_f)H[i]a[i]}_{\text{ICI}}+W[k],\qquad C_m(\epsilon_f)=\frac1N\sum_{q=0}^{N-1}e^{j2\pi(\epsilon_f-m)q/N}$$
-
-  (il fattore campionato è $e^{j2\pi\delta f\,qT_c}=e^{j2\pi\epsilon_fq/N}$; per $\epsilon_f=0$, $C_0=1$ e $C_{m\neq0}=0$).
-- Un errore di timing **dentro** il CP, se la finestra FFT contiene ancora campioni periodici validi, provoca soprattutto una rampa di fase lungo le sottoportanti; errori oltre il CP possono causare ISI e ICI.
-- Lo sviluppo presente assume un canale LTI per tutta la trasmissione considerata.
-
-#### Nuova versione — Sensibilità agli errori di frequenza e di tempo · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=45|p. 45]]
-- Offset di frequenza e di tempo stanno in un'unica slide, senza i coefficienti $C_m(\epsilon_f)$ e con il risultato in forma chiusa.
+#### Slide 43 — Sensibilità agli errori di frequenza e di tempo · [[12 - ofdm_goldsmith_slides.pdf#page=71|p. 71]]
 - **Offset della portante.** Con un errore $\delta f$ il segnale ricevuto contiene $e^{j2\pi\delta ft}$. Correlando la sottoportante $k$ con la $i$, e posto $\epsilon_f=\delta f\,T_u=\delta f/\Delta f$:
 
 $$\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}\,dt=e^{j\pi(k-i+\epsilon_f)}\,\text{sinc}(k-i+\epsilon_f)$$
@@ -3955,7 +3907,7 @@ $$\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}\,dt=e^{j\pi(k-i+\epsil
 - L'offset conta **rispetto a $\Delta f$**: più piccola è la spaziatura, più il sistema è sensibile.
 - **Offset di tempo.** Se la finestra FFT parte un po' in anticipo, ma dentro la parte del CP non toccata dal blocco precedente, i campioni sono ancora periodici: su ogni sottoportante compare solo una **rotazione di fase lineare in $k$**. Errori di tempo più grandi causano ISI e ICI.
 
-#### Slide 53 — Scelta del numero di sottoportanti: compromessi di base · [[ofdm_goldsmith_slides.pdf#page=58|p. 58]]
+#### Slide 44 — Scelta del numero di sottoportanti: compromessi di base · [[12 - ofdm_goldsmith_slides.pdf#page=72|p. 72]]
 - Periodo di campionamento $T_c$ fisso e CP di $L_{cp}=8$ campioni:
 
 | Dimensione IFFT $N$ | $T_u$ | Frazione di CP | Spaziatura $\Delta f$ |
@@ -3970,3 +3922,124 @@ $$\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}\,dt=e^{j\pi(k-i+\epsil
 ---
 
 *Approfondimenti nel wiki (derivazioni passo per passo, grafici della PSD, dell'ICI da offset di frequenza e del PAPR, esercizi di dimensionamento): [[ofdm]], [[prefisso-ciclico]], [[ofdm-con-fft]], [[equalizzazione-ofdm]], [[limiti-dell-ofdm]], [[ieee-802-11a]], [[fft]], [[dimensionamento-ofdm]]. Approfondimento facoltativo, non d'esame: [[multiportante-ofdm-dmt-gelli]] (note di G. Gelli).*
+
+## Lezione 16 — Codifica di canale
+
+### Ridondanza controllata · [[13 - Codifica_canale.pdf#page=1|p. 1]]–[[13 - Codifica_canale.pdf#page=5|p. 5]]
+
+Sorgente → codificatore → modulatore → canale → demodulatore → decodificatore. **ARQ** rileva l'errore e richiede una ritrasmissione. **FEC** usa la ridondanza per correggere al ricevitore. Nei codici a blocchi ogni gruppo di $k$ bit è codificato indipendentemente in $n$ bit. Nei convoluzionali conta anche la memoria del registro, con codifica semplice e decodifica più complessa.
+
+Il rate $R_c=k/n<1$ misura la frazione informativa. Nello schema $1010$ diventa $1010110$. Si trasmettono quindi sette bit per quattro bit utili, con $R_c=4/7$ e tre bit di ridondanza. Nel $(3,2)$ si usano solo $2^2=4$ delle $2^3=8$ stringhe possibili. Con un bit di parità pari si aggiunge 1 se il numero di uno è dispari, 0 altrimenti.
+
+### Algebra e distanza · [[13 - Codifica_canale.pdf#page=6|p. 6]]–[[13 - Codifica_canale.pdf#page=11|p. 11]]
+
+In $\mathbb F_2^n$ la somma è XOR, il prodotto fra bit è AND. Un codice lineare a blocchi (LBC) è un sottospazio, contiene lo zero ed è chiuso per somma. Il peso $w$ conta gli uno, la distanza $d$ conta le posizioni diverse. Per esempio $00101+10011=10110$ ha peso 3, mentre $w(00101)=2$ e $w(00000)=0$.
+
+$$
+d(c_i,c_j)=w(c_i+c_j),\qquad d_{\min}=\min_{c\ne0}w(c)\le n-k+1.
+$$
+
+L'uguaglianza nel limite di Singleton definisce i codici MDS. Esempi binari sono la ripetizione e la singola parità. Nel $(4,3)$, in ordine da 000 a 111, si ottengono 0000, 0011, 0101, 0110, 1001, 1010, 1100, 1111. Il peso minimo non nullo è 2, proprio $4-3+1$.
+
+### Generazione e controllo · [[13 - Codifica_canale.pdf#page=12|p. 12]]–[[13 - Codifica_canale.pdf#page=16|p. 16]]
+
+Per vettori riga $c=uG=\sum_{m=1}^k u_m g_m$. Le $k$ righe indipendenti di $G$ formano una base non unica. Con operazioni sulle righe e permutazioni di colonne si ottiene la forma sistematica
+
+$$
+G=[I_k\ P],\quad c=[u\ uP],\quad (uP)_j=\sum_m u_m P_{mj},\quad H=[P^T\ I_{n-k}].
+$$
+
+$GH^T=P+P=0$ in aritmetica binaria, quindi ogni parola valida soddisfa $cH^T=0$.
+
+### Sindrome · [[13 - Codifica_canale.pdf#page=17|p. 17]]–[[13 - Codifica_canale.pdf#page=19|p. 19]]
+
+Con errore $e$ si riceve $r=c+e$. La sindrome $s=rH^T=eH^T$ dipende solo dall'errore. Se è nulla il vettore ricevuto è valido, ma potrebbe essere un'altra parola. Se è diversa da zero si è certamente verificato un errore.
+
+La matrice di controllo non si può invertire per ricavare direttamente $e$. Le $n-k$ equazioni lasciano $k$ bit liberi.
+
+Per ciascuna delle $2^{n-k}$ sindromi si tabula l'errore di peso minimo fra i $2^k$ compatibili. Si legge la riga di $s$ e si restituisce $\hat c=r+e_{\min}$. La scelta privilegia gli errori più probabili sul canale binario simmetrico con probabilità di inversione inferiore a metà.
+
+### Codici ciclici · [[13 - Codifica_canale.pdf#page=20|p. 20]]–[[13 - Codifica_canale.pdf#page=22|p. 22]]
+
+Le rotazioni restano nel codice, come in $01001\to10010\to00101\to01010\to10100$. Con il primo bit come coefficiente costante, $u(X)=\sum_{i=0}^{k-1}u_iX^i$ genera $c(X)=u(X)g(X)$, dove $\deg g=n-k$. Per verificare una parola si divide per $g$ e si controlla il resto.
+
+Con $g=1+X^2+X^3$, $1+X^2+X^5+X^6=(1+X^3)g$ è valida. Aggiungendo $X^3$ si ha resto $1+X^2$, quindi la seconda stringa non è valida.
+
+### Decisioni hard e soft · [[13 - Codifica_canale.pdf#page=23|p. 23]]–[[13 - Codifica_canale.pdf#page=27|p. 27]]
+
+**HDD** decide prima i singoli bit e poi minimizza la distanza di Hamming fra $r$ e le $2^k$ parole. Per un LBC equivale alla tabella delle sindromi. Le sfere di raggio $t=\lfloor(d_{\min}-1)/2\rfloor$ sono disgiunte. In modalità di sola rivelazione si garantiscono fino a $d_{\min}-1$ errori, in correzione fino a $t$. Per $d_{\min}=5$ sono rispettivamente 4 e 2. Notazione FEC $(n,k,t)$.
+
+**SDD** conserva l'affidabilità dei campioni e decide congiuntamente in distanza euclidea su AWGN. In BPSK $0\mapsto-\sqrt{E_c}$, $1\mapsto+\sqrt{E_c}$, con $E_c=R_cE_b$ e rumore gaussiano di varianza $N_0/2$ per componente. Si confrontano $2^k$ correlazioni. Il ricevitore sceglie la parola che massimizza $\sum_{j=1}^n(2c_j-1)r_j$.
+
+![[tsd-13-p25.png|640]]
+
+*Le sfere rappresentano insiemi di stringhe. Oltre il raggio garantito, un errore può lasciare la parola ricevuta fuori da tutte le sfere oppure portarla nella sfera sbagliata.*
+
+### Costo e guadagno · [[13 - Codifica_canale.pdf#page=28|p. 28]]–[[13 - Codifica_canale.pdf#page=32|p. 32]]
+
+A parità di flusso utile, $T_c=R_cT_b$ e il rate fisico diventa $R_b/R_c$ bit/s. A modulazione invariata occorre moltiplicare la banda per $1/R_c$, oppure a banda fissata il flusso utile si riduce del fattore $R_c$. Aumenta la complessità ai due estremi.
+
+La figura confronta BPSK senza codifica, uscita del demodulatore e uscita del decodificatore hard di Hamming $(7,4)$. Prima della decodifica, in BPSK coerente $p=Q(\sqrt{2R_c E_b/N_0})$ peggiora rispetto al caso senza codice. Dopo la decodifica distinguere errore di parola ed errore sul bit informativo. Nei grafici la distanza verticale dà la riduzione di BER a SNR fissato, quella orizzontale il risparmio di SNR in dB a BER fissato. A basso SNR il guadagno può annullarsi o diventare negativo.
+
+La nota a margine indica di non approfondire queste approssimazioni. Le due stime differiscono di circa 3 dB a sfavore della HDD.
+
+$$
+G_{\rm SDD}\simeq10\log_{10}(R_cd_{\min}),\qquad
+G_{\rm HDD}\simeq10\log_{10}(R_cd_{\min}/2).
+$$
+
+![[tsd-13-p30.png|640]]
+
+*Il confronto a pari $E_b/N_0$ separa la perdita di energia per bit codificato dal recupero dovuto alla correzione. A BER fissata si leggono le due ascisse e si sottrae quella del sistema codificato da quella del sistema senza codice.*
+
+### Famiglie binarie · [[13 - Codifica_canale.pdf#page=33|p. 33]]–[[13 - Codifica_canale.pdf#page=36|p. 36]]
+
+- Hamming ciclico, $n=2^m-1$, $k=n-m$, $m\ge2$. Le colonne di $H$ sono tutti i vettori binari non nulli di lunghezza $m$. $d_{\min}=3$, $t=1$. La parità estesa porta la distanza a 4 e lascia $t=1$.
+- Golay ciclico $(23,12)$ con $g=1+X+X^5+X^6+X^7+X^9+X^{11}$. Distanza 7, correzione di tre errori o rivelazione fino a sei. Esteso $(24,12)$ con distanza 8, ancora $t=3$ e rate $1/2$.
+- BCH (Bose, Chaudhuri e Hocquenghem), ciclici con $n=2^m-1$, $n-k\le mt$, $d_{\min}\ge2t+1$. I generatori si cercano nelle tabelle. La slide segnala l'interesse per $k\le100$. Nel confronto AWGN leggere le curve a pari BER, perché l'ordine delle prestazioni può cambiare con $E_b/N_0$.
+
+![[tsd-13-p36.png|640]]
+
+*Il grafico confronta la trasmissione senza codice con Hamming $(7,4,1)$, $(15,11,1)$, $(31,26,1)$, Golay esteso $(24,12,3)$ e BCH $(127,36,15)$, $(127,64,10)$. Le terne indicano lunghezza, bit utili e numero di errori correggibili.*
+
+### Reed–Solomon · [[13 - Codifica_canale.pdf#page=37|p. 37]]–[[13 - Codifica_canale.pdf#page=38|p. 38]]
+
+Con $q=2^\ell$ ogni simbolo contiene $\ell$ bit. Il codice $(N,K)$ trasporta $K\ell$ bit in $N\ell$ bit. Reed–Solomon generalizza BCH al caso non binario, con $N=q-1$, $1\le K<N$, $d_{\min}=N-K+1$ (MDS), $t=\lfloor(N-K)/2\rfloor$ **simboli**. Il rate è $K/N$. Un burst di $\ell$ bit che cade interamente in un simbolo pesa come un solo errore. Se attraversa un confine fra simboli bisogna contare tutti i simboli colpiti. Applicazioni a CD/DVD, DVB, modem ADSL e comunicazioni spaziali.
+
+### Codici convoluzionali · [[13 - Codifica_canale.pdf#page=39|p. 39]]–[[13 - Codifica_canale.pdf#page=43|p. 43]]
+
+Gli appunti segnalano di studiare i codici convoluzionali. A ogni passo entrano $k$ bit ed escono $n$ bit, funzione dei $K$ gruppi nel registro. La lunghezza di vincolo è $K$, lo stato contiene i $k(K-1)$ bit precedenti. Descrizioni equivalenti mediante convoluzione, diagramma di stato, albero e trellis. La distanza libera è la minima distanza di Hamming tra sequenze codificate distinte di lunghezza illimitata. A parità di rate, la slide mette in evidenza il vantaggio prestazionale dei convoluzionali e il maggior costo della decodifica con memoria.
+
+Esempio sistematico $k=1,n=3,K=3$. Ingresso $s_1$, stato $s_2s_3$, stato successivo $s_1s_2$. Il primo bit in uscita è il bit utile, gli altri due sono ridondanti. I quattro stati sono raggiungibili dopo due passi. Ogni ramo rappresenta un intervallo e porta la terna
+
+$$
+(c_1,c_2,c_3)=(s_1,s_1+s_2+s_3,s_1+s_3).
+$$
+
+![[tsd-13-p43.png|640]]
+
+*Nel trellis la linea continua indica ingresso 0 e quella tratteggiata ingresso 1. Le etichette delle linee sono le uscite.*
+
+### ML di sequenza e Viterbi · [[13 - Codifica_canale.pdf#page=44|p. 44]]–[[13 - Codifica_canale.pdf#page=48|p. 48]]
+
+Ogni sequenza corrisponde a un cammino. In AWGN i campioni sono indipendenti condizionatamente al trasmesso, quindi $p(r\mid c)=\prod_i\prod_j p(r_{ij}\mid c_{ij})$. Il logaritmo trasforma il prodotto in una somma di metriche di ramo.
+
+Viterbi (1967) procede da sinistra a destra. **Add** somma il costo del ramo al costo precedente. **Compare** confronta i cammini entranti nello stesso stato. **Select** conserva il migliore per stato, perché avranno le stesse continuazioni possibili. Alla fine si risale lungo i predecessori del vincitore. Vale per HDD, SDD e rivelazione di sequenze con ISI.
+
+### Esempio HDD e complessità · [[13 - Codifica_canale.pdf#page=49|p. 49]]–[[13 - Codifica_canale.pdf#page=58|p. 58]]
+
+Ricezione $100,\ 110,\ 111,\ 000,\ 000$. Con partenza in 00, la sequenza stimata è $10000$. Il cammino $00\to10\to01\to00\to00\to00$ produce $111,\ 010,\ 011,\ 000,\ 000$ a distanza totale $2+1+1+0+0=4$.
+
+Per ognuno dei $2^{k(K-1)}$ stati si confrontano $2^k$ rami entranti. Costo lineare nella lunghezza $L$, esponenziale nella memoria. Si conservano i cammini superstiti. La slide indica come esempio praticabile $K\le10$. Per grandi $K$ si può ricorrere alla decodifica sequenziale subottima.
+
+![[tsd-13-p57.png|640]]
+
+*In verde il cammino ricostruito dal minimo finale. Le quattro metriche finali, in ordine di stato 00, 01, 10, 11, sono 4, 6, 5, 7.*
+
+### Fading e interleaving · [[13 - Codifica_canale.pdf#page=59|p. 59]]–[[13 - Codifica_canale.pdf#page=62|p. 62]]
+
+Il rumore bianco tende a produrre errori isolati. Un'attenuazione profonda può invece compromettere molti simboli consecutivi. Fra codificatore e modulatore si scrive per righe in una matrice $d\times n$ e si legge per colonne. Fra demodulatore e decodificatore si inverte la permutazione.
+
+I bit della stessa parola distano $d$ posizioni. Nella figura $n=4$. Un burst di tre errori nelle posizioni 1, 5, 9 della numerazione originale diventa un errore per ciascuna di tre parole, correggibile con $t=1$. Per ottenere diversità temporale si richiede $dT_s\gtrsim T_{\rm coh}\simeq1/B_D$, con periodo di simbolo in secondi e Doppler spread in Hz.
+
+*Approfondimenti nel wiki — [[codici-a-blocchi]], [[decodifica-di-sequenza]], [[esempi-codifica-canale]].*

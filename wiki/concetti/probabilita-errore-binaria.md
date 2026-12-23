@@ -2,12 +2,12 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["ricevitore-ottimo-awgn", "variabile-aleatoria-gaussiana"]
-fonti_pdf: ["Lezione 10-28.pdf#page=1", "Lezione 10-28.pdf#page=2", "Lezione 10-28.pdf#page=3"]
+fonti_pdf: ["08 - Detection.pdf#page=19", "08 - Detection.pdf#page=20", "08 - Detection.pdf#page=21"]
 ---
 
 # Probabilità d'errore delle modulazioni binarie
 
-## Definizione · [[Lezione 10-28.pdf#page=1|p. 1]]–[[Lezione 10-28.pdf#page=3|3]]
+## Definizione · [[08 - Detection.pdf#page=19|p. 19]]–[[08 - Detection.pdf#page=21|p. 21]]
 
 Per due segnali $s_1(t)$, $s_2(t)$ equiprobabili in AWGN, con ricevitore ML (a minima distanza), la probabilità d'errore dipende solo dalla **distanza** $d=\lVert s_1-s_2\rVert$ tra i due punti della costellazione:
 
@@ -15,7 +15,7 @@ $$P(e)=\frac12\,\text{erfc}\Big(\frac{d}{2\sqrt{N_0}}\Big)$$
 
 Ne derivano i casi on-off, antipodale e ortogonale, e il caso generale con coefficiente di correlazione $\rho$. La $P(e)$ non cambia per traslazioni e rotazioni della costellazione, mentre l'energia media sì: è minima con baricentro nell'origine.
 
-## Formule · [[Lezione 10-28.pdf#page=1|p. 1]]–[[Lezione 10-28.pdf#page=3|3]]
+## Formule · [[08 - Detection.pdf#page=19|p. 19]]–[[08 - Detection.pdf#page=21|p. 21]]
 
 | Modulazione | $d$ | $P(e)$ |
 |---|---|---|
@@ -30,8 +30,8 @@ Simboli: $E_s$ [J] energia del segnale (per l'on-off, energia di $s_1$); $N_0/2$
 
 ## Derivazioni
 
-### Derivazione — On-off · [[Lezione 10-28.pdf#page=1|p. 1]]
-**Fonte:** appunti del 28/10, p. 1.
+### Derivazione — On-off · [[08 - Detection.pdf#page=19|p. 19]]
+**Fonte:** appunti del 28/10, p. 19.
 **Si parte da:** $\lambda(r)=\frac{2\sqrt{E_s}}{N_0}r-\frac{E_s}{N_0}\gtrless0$ (ML, [[rivelazione-map-ml]]).
 
 $$
@@ -46,8 +46,8 @@ $$
 
 Gli appunti ottengono $P(e\mid H_1)$ con $\text{erfc}(-x)=2-\text{erfc}(x)$; il risultato è lo stesso perché le regioni di decisione sono **congruenti**.
 
-### Derivazione — Antipodale · [[Lezione 10-28.pdf#page=2|p. 2]]
-**Fonte:** appunti p. 2.
+### Derivazione — Antipodale · [[08 - Detection.pdf#page=20|p. 20]]
+**Fonte:** appunti p. 20.
 
 $$
 \begin{aligned}
@@ -56,8 +56,8 @@ P(e)=P(e\mid H_2)&=P(-\sqrt{E_s}+n>0)=P(n>\sqrt{E_s})=\frac12\text{erfc}\Big(\sq
 \end{aligned}
 $$
 
-### Derivazione — Formula generale in funzione della distanza · [[Lezione 10-28.pdf#page=2|p. 2]], [[Lezione 10-28.pdf#page=3|3]]
-**Fonte:** appunti p. 2 («si può dimostrare che») e p. 3.
+### Derivazione — Formula generale in funzione della distanza · [[08 - Detection.pdf#page=20|p. 20]]–[[08 - Detection.pdf#page=21|p. 21]]
+**Fonte:** appunti p. 20 («si può dimostrare che») e p. 21.
 
 > 🧩 Derivazione mia del passaggio «si può dimostrare». Si sceglie un asse lungo il segmento $\mathbf s_1\mathbf s_2$: per l'invarianza per rotazioni e traslazioni il problema diventa quello di due punti a distanza $d$ su una retta, con soglia nel punto medio. Il rumore proiettato su quell'asse è $\mathcal N(0,N_0/2)$, quindi:
 
@@ -73,8 +73,8 @@ $$
 **Verifica:** $\rho=-1$ ridà l'antipodale, $\rho=0$ l'ortogonale; l'on-off ($E_{s_1}=0$) dà $d=\sqrt{E_s}$ e la formula iniziale.
 **Ipotesi:** AWGN, simboli equiprobabili, ricevitore ML.
 
-### Derivazione — Energia minima con baricentro nell'origine · [[Lezione 10-28.pdf#page=2|p. 2]]
-**Fonte:** appunti p. 2 («$E_s$ è minima se $\sum_i\mathbf s_i=0$»).
+### Derivazione — Energia minima con baricentro nell'origine · [[08 - Detection.pdf#page=20|p. 20]]
+**Fonte:** appunti p. 20 («$E_s$ è minima se $\sum_i\mathbf s_i=0$»).
 
 > 🧩 Derivazione mia. Traslo tutta la costellazione di $\mathbf c$ (la $P(e)$ non cambia):
 
@@ -84,7 +84,7 @@ $$
 
 è una parabola in $\mathbf c$ con minimo in $\mathbf c=\bar{\mathbf s}$: conviene spostare il baricentro nell'origine. Esempio: l'on-off è un'antipodale spostata, con la stessa $d$ ma energia media maggiore.
 
-## Spiegazione · [[Lezione 10-28.pdf#page=1|p. 1]]–[[Lezione 10-28.pdf#page=3|3]]
+## Spiegazione · [[08 - Detection.pdf#page=19|p. 19]]–[[08 - Detection.pdf#page=21|p. 21]]
 
 Con il ricevitore ML in AWGN tutto si riduce a geometria: il ricevitore sbaglia quando il rumore, proiettato lungo la retta che unisce i due punti, supera metà della distanza. Per questo conta solo $d$, e $P(e)$ è la coda di una gaussiana oltre $d/2$.
 
@@ -107,8 +107,8 @@ Sono i mattoni di tutte le prestazioni del corso: la QPSK si calcola con due ant
 - [[probabilita-errore-m-aria]] — QPSK, union bound, primi vicini.
 - [[parametri-globali-modulazioni]] — gli stessi esempi OOK, antipodale, ortogonale con $\eta_P$.
 
-## Fonti · [[Lezione 10-28.pdf#page=1|p. 1]]–[[Lezione 10-28.pdf#page=3|3]]
+## Fonti · [[08 - Detection.pdf#page=19|p. 19]]–[[08 - Detection.pdf#page=21|p. 21]]
 
 [[appunti-lezione-28-ottobre]] — Lezione 10-28.pdf.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Lezione 10-28.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Lezione 10-28.pdf_

@@ -314,3 +314,31 @@ Verificati i numeri: $\ln2=-1.59$ dB, $R_s\approx15$ Msimboli/s, $\text{SNR}_{re
 - 44 pagine = le 44 slide della versione (new) senza appunti a mano e senza le pagine di soli appunti 14 e 16; confronto del testo pagina per pagina e pixel per pixel: nessun inchiostro presente solo in (new2), differenze solo di codifica dei simboli e testo delle figure ora estraibile
 - nessun contenuto nuovo: la Lezione 15 contiene già tutto il materiale delle tre versioni; registrata in [[corso-completo]] (intestazione), [[signaling-ofdm]], [[lezioni]], [[index]]
 
+
+## [2026-12-23] ingest | 07 - Modulazione.pdf | pagine coperte: 1-39
+
+Riferimenti al consolidato della Lezione 8.
+
+## [2026-12-23] ingest | 08 - Detection.pdf | pagine coperte: 1-24
+
+Lezioni 9–11. Appunti del 28 ottobre e del 2 novembre alle pp. 19–24.
+
+## [2026-12-23] ingest | 09 - Confronto new.pdf | pagine coperte: 1-35
+
+Allineamento di slide e appunti della Lezione 12.
+
+## [2026-12-23] ingest | 10 - Synchro_Kay_example.pdf | pagine coperte: 1-47
+
+Lezione 13. Appunti del 9 novembre a p. 2 e sviluppo della stima blind.
+
+## [2026-12-23] ingest | 11 - signaling_bandlimited_channel_NEW.pdf | pagine coperte: 1-85
+
+Lezione 14. Training e feedback, sovracampionamento ed equalizzazione MMSE.
+
+## [2026-12-23] ingest | 12 - ofdm_goldsmith_slides.pdf | pagine coperte: 1-72
+
+Lezione 15. Consolidato di 44 slide e appunti, esempi aggiornati di banda e prefisso.
+
+## [2026-12-23] ingest | 13 - Codifica_canale.pdf | pagine coperte: 1-62
+
+Lezione 16. Codici a blocchi e convoluzionali, esercizi, Viterbi HDD e interleaving.

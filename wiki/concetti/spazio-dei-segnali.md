@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["teorema-del-campionamento", "inviluppo-complesso"]
-fonti_pdf: ["Modulazione.pdf#page=12", "Modulazione.pdf#page=14", "Modulazione.pdf#page=16", "Modulazione.pdf#page=20", "Detection.pdf#page=14"]
+fonti_pdf: ["07 - Modulazione.pdf#page=12", "07 - Modulazione.pdf#page=14", "07 - Modulazione.pdf#page=16", "07 - Modulazione.pdf#page=20", "08 - Detection.pdf#page=14"]
 ---
 
 # Spazio dei segnali
 
-## Definizione · [[Modulazione.pdf#page=12|p. 12]]–[[Modulazione.pdf#page=22|22]]
+## Definizione · [[07 - Modulazione.pdf#page=12|p. 12]]–[[07 - Modulazione.pdf#page=22|p. 22]]
 
 Le $M$ forme d'onda $\mathcal S=\{s_i(t)\}_{i=1}^M$ di un modulatore, limitate in durata e in banda, stanno in uno spazio vettoriale di dimensione finita $n\le M$. Scelta una **base ortonormale** $\psi_1(t),\dots,\psi_n(t)$ di quello spazio, ogni forma d'onda è rappresentata dal vettore dei suoi coefficienti $\mathbf s_i=[s_i(1),\dots,s_i(n)]^T$. Il passaggio conserva prodotti scalari e distanze, quindi energia, rumore e decisioni si studiano con la **geometria** dei punti della costellazione.
 
-## Formule · [[Modulazione.pdf#page=14|p. 14]], [[Modulazione.pdf#page=16|p. 16]], [[Modulazione.pdf#page=20|p. 20]]
+## Formule · [[07 - Modulazione.pdf#page=14|p. 14]], [[07 - Modulazione.pdf#page=16|p. 16]], [[07 - Modulazione.pdf#page=20|p. 20]]
 
 | Formula | Significato |
 |---|---|
@@ -27,7 +27,7 @@ Simboli: $W$ [Hz] banda del canale complesso; $T_0$ [s] durata considerata; $n\l
 
 ## Derivazioni
 
-### Derivazione — Conservazione del prodotto scalare · [[Modulazione.pdf#page=20|p. 20]], [[Modulazione.pdf#page=22|22]]
+### Derivazione — Conservazione del prodotto scalare · [[07 - Modulazione.pdf#page=20|p. 20]], [[07 - Modulazione.pdf#page=22|p. 22]]
 **Fonte:** la slide dice «it can be easily proven»; gli appunti di p. 22 svolgono il conto.
 
 $$
@@ -40,7 +40,7 @@ $$
 
 Con $i=j$ si ottiene $E_i=\lVert s_i(t)\rVert^2=\lVert\mathbf s_i\rVert^2$; sviluppando $\lVert s_i-s_j\rVert^2$ anche le distanze si conservano.
 
-### Derivazione — Gradi di libertà $D=WT_0$ · [[Modulazione.pdf#page=16|p. 16]], [[Modulazione.pdf#page=17|17]]
+### Derivazione — Gradi di libertà $D=WT_0$ · [[07 - Modulazione.pdf#page=16|p. 16]]–[[07 - Modulazione.pdf#page=17|p. 17]]
 **Fonte:** slide 9 e appunti p. 17.
 
 $$
@@ -52,8 +52,8 @@ $$
 
 È lo stesso conteggio $N=2WT$ della banda di Shannon ([[parametri-globali-modulazioni]]). Vale solo in modo approssimato: un segnale di durata finita non è a banda limitata ($X_{T_0}(f)=X(f)\ast T_0\,\text{sinc}(fT_0)$), ma per $T_0$ grande lo è quasi.
 
-### Derivazione — Procedura di Gram-Schmidt · [[Detection.pdf#page=14|p. 14]], [[Detection.pdf#page=6|p. 6]]
-**Fonte:** dispense p. 5 (la nomina) e appunti p. 6 (i primi passi).
+### Derivazione — Procedura di Gram-Schmidt · [[08 - Detection.pdf#page=6|p. 6]], [[08 - Detection.pdf#page=14|p. 14]]
+**Fonte:** dispense a p. 13 (la nomina) e appunti p. 6 (i primi passi).
 
 $$
 \begin{aligned}
@@ -65,7 +65,7 @@ $$
 
 Se un $\psi_k'$ risulta nullo, $s_k$ è combinazione lineare dei precedenti e non aggiunge una dimensione: per questo $n\le M$.
 
-## Spiegazione · appunti [[Modulazione.pdf#page=13|p. 13]], [[Modulazione.pdf#page=18|18]], [[Modulazione.pdf#page=19|19]], [[Modulazione.pdf#page=22|22]]
+## Spiegazione · [[07 - Modulazione.pdf#page=13|p. 13]], [[07 - Modulazione.pdf#page=18|p. 18]]–[[07 - Modulazione.pdf#page=19|p. 19]], [[07 - Modulazione.pdf#page=22|p. 22]]
 
 Lavorare con funzioni del tempo è scomodo: integrali, convoluzioni, forme diverse per ogni modulazione. L'idea è rappresentare ogni forma d'onda con **pochi numeri**.
 
@@ -87,8 +87,8 @@ Lavorare con funzioni del tempo è scomodo: integrali, convoluzioni, forme diver
 - [[parametri-globali-modulazioni]] — $N=2WT$ e la banda di Shannon.
 - [[ricevitore-ottimo-awgn]] — la decisione a minima distanza nello spazio dei segnali.
 
-## Fonti · [[Modulazione.pdf#page=12|p. 12]]–[[Modulazione.pdf#page=22|22]] · Detection [[Detection.pdf#page=6|p. 6]], [[Detection.pdf#page=14|14]]
+## Fonti · [[07 - Modulazione.pdf#page=12|p. 12]]–[[07 - Modulazione.pdf#page=22|p. 22]], [[08 - Detection.pdf#page=6|p. 6]], [[08 - Detection.pdf#page=14|p. 14]]
 
 [[principles-of-modulation]] — Modulazione.pdf, slide 7–10 e appunti; [[elementi-teoria-rivelazione]] — Gram-Schmidt.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Modulazione.pdf e Detection.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Modulazione.pdf e Detection.pdf_

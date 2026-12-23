@@ -90,6 +90,10 @@ LEZIONI = [
          concetti=["ofdm", "prefisso-ciclico", "ofdm-con-fft", "equalizzazione-ofdm", "limiti-dell-ofdm", "entità/ieee-802-11a", "entità/fft"],
          fonte="signaling-ofdm", esercizi=["dimensionamento-ofdm"],
          approfondimento=("multiportante-ofdm-dmt-gelli", "le note di G. Gelli su multiportante, OFDM e DMT (prestazioni QAM, bit loading, water filling)")),
+    dict(n=16, slug="lezione-16", data="", titolo="Codifica di canale",
+         breve="Codici a blocchi, decisioni hard e soft, codici convoluzionali, Viterbi e interleaving.",
+         concetti=["codici-a-blocchi", "decodifica-di-sequenza"],
+         fonte="codifica-canale", esercizi=["esempi-codifica-canale"]),
 ]
 for _c in LEZIONI:
     _c.setdefault("inizio", None)
@@ -561,7 +565,7 @@ def pagina_lezione(cfg, corso, out, precedente, successiva):
     nav += f'<a href="{successiva["slug"]}.html">Lezione {successiva["n"]} →</a>' if successiva else "<span></span>"
     nav += "</nav>"
     corpo_pagina = f"""
-<p class="crumb"><a href="index.html">Home</a> · <a href="index.html#lezioni">Lezioni</a> · Lezione {cfg['n']} · {cfg["data"]}</p>
+<p class="crumb"><a href="index.html">Home</a> · <a href="index.html#lezioni">Lezioni</a> · Lezione {cfg['n']}{(" · " + cfg["data"]) if cfg["data"] else ""}</p>
 <h1>{html.escape(cfg['titolo'])}</h1>
 <p class="breve">{html.escape(cfg['breve'])}</p>
 {indice}
@@ -589,7 +593,7 @@ def pagina_indice(out):
     """Home: due strade, il percorso della prima prova intercorso oppure le lezioni una per una."""
     card = []
     for c in LEZIONI:
-        card.append(f'<a class="card" href="{c["slug"]}.html"><span class="num">Lezione {c["n"]} · {c["data"]}</span>'
+        card.append(f'<a class="card" href="{c["slug"]}.html"><span class="num">Lezione {c["n"]}{(" · " + c["data"]) if c["data"] else ""}</span>'
                     f'<strong>{html.escape(c["titolo"])}</strong><span class="b">{html.escape(c["breve"])}</span></a>')
     corpo = f"""
 <h1>Trasmissione dei Segnali Digitali</h1>

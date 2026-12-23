@@ -1,8 +1,8 @@
 ---
 tipo: fonte
 titolo: "Appunti della lezione del 2/11"
-file_raw: "goodnotes/Lezione 11-2.pdf"
-pagine: "1-3"
+file_raw: "consolidati/08 - Detection.pdf"
+pagine: "23-24"
 data_ingest: 2026-11-16
 formato: appunti
 argomenti: ["union bound", "pairwise error probability", "approssimazione dei primi vicini", "16-QAM", "modulazione ortogonale M-aria"]
@@ -10,11 +10,11 @@ argomenti: ["union bound", "pairwise error probability", "approssimazione dei pr
 
 # Appunti della lezione del 2/11 (Lezione 11)
 
-## Sommario · [[Lezione 11-2.pdf#page=2|p. 2]], [[Lezione 11-2.pdf#page=3|3]]
+## Sommario · [[08 - Detection.pdf#page=23|p. 23]]–[[08 - Detection.pdf#page=24|p. 24]]
 
-Tre pagine (primo caricamento 02/11; p. 1 è la copertina del quaderno). Per modulazioni più complesse introducono lo union bound, che maggiora la $P(e)$ con la somma delle pairwise error probability, e l'approssimazione dei primi vicini. Applicazioni: 16-QAM ($\bar N_{d_{min}}=3$, $E_s=\frac52d^2$, $P(e)\approx\frac32\text{erfc}\sqrt{\frac25E_b/N_0}$) e $M$ segnali ortogonali ($P(e)\le\frac{M-1}{2}\text{erfc}\sqrt{E_b\log_2M/(2N_0)}$). L'ultima pagina rimanda a due figure da vedere.
+Le due pagine di appunti del 2 novembre seguono quelle del 28 ottobre. Per modulazioni più complesse introducono lo union bound, che maggiora la $P(e)$ con la somma delle pairwise error probability, e l'approssimazione dei primi vicini. Applicazioni: 16-QAM ($\bar N_{d_{min}}=3$, $E_s=\frac52d^2$, $P(e)\approx\frac32\text{erfc}\sqrt{\frac25E_b/N_0}$) e $M$ segnali ortogonali ($P(e)\le\frac{M-1}{2}\text{erfc}\sqrt{E_b\log_2M/(2N_0)}$). L'ultima pagina rimanda a due figure da vedere.
 
-## Punti chiave · [[Lezione 11-2.pdf#page=2|p. 2]]
+## Punti chiave · [[08 - Detection.pdf#page=23|p. 23]]
 
 1. Union bound: $P(e)\le\frac{1}{2M}\sum_k\sum_{i\neq k}\text{erfc}\frac{d_{ik}}{2\sqrt{N_0}}$.
 2. Primi vicini: $P(e)\approx\frac{\bar N_{d_{min}}}{2}\text{erfc}\frac{d_{min}}{2\sqrt{N_0}}$.
@@ -25,9 +25,9 @@ Tre pagine (primo caricamento 02/11; p. 1 è la copertina del quaderno). Per mod
 
 - [[probabilita-errore-m-aria]]
 
-## Domande aperte
+## Domande aperte · [[08 - Detection.pdf#page=24|p. 24]]
 
-- p. 3: «vedi immagine nel $P(e)$ rispetto al contrasto di energia» e «vedi perché a basso SNR i vicini più lontani sono poco affidabili» rimandano a figure non presenti negli appunti (probabilmente del libro di testo).
+- «vedi immagine nel $P(e)$ rispetto al contrasto di energia» e «vedi perché a basso SNR i vicini più lontani sono poco affidabili» rimandano a figure non presenti negli appunti (probabilmente del libro di testo).
 
 ## Domande da esame
 
@@ -36,4 +36,4 @@ Tre pagine (primo caricamento 02/11; p. 1 è la copertina del quaderno). Per mod
 - Calcolare la $P(e)$ della 16-QAM in funzione di $E_b/N_0$.
 - Maggiorare la $P(e)$ di $M$ segnali ortogonali e commentare l'effetto di $M$.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Lezione 11-2.pdf_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-16 — creazione da ingest Lezione 11-2.pdf_

@@ -2,19 +2,19 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["ofdm", "teorema-del-campionamento", "conversione-ad-da"]
-fonti_pdf: ["ofdm_goldsmith_slides.pdf#page=33", "ofdm_goldsmith_slides.pdf#page=34", "ofdm_goldsmith_slides.pdf#page=35", "ofdm_goldsmith_slides.pdf#page=46", "ofdm_goldsmith_slides.pdf#page=47"]
+fonti_pdf: ["12 - ofdm_goldsmith_slides.pdf#page=46", "12 - ofdm_goldsmith_slides.pdf#page=51", "12 - ofdm_goldsmith_slides.pdf#page=52", "12 - ofdm_goldsmith_slides.pdf#page=60", "12 - ofdm_goldsmith_slides.pdf#page=61"]
 ---
 
 # Realizzazione numerica dell'OFDM: IFFT e FFT
 
-## Definizione · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]], [[ofdm_goldsmith_slides.pdf#page=34|34]], [[ofdm_goldsmith_slides.pdf#page=46|46]], [[ofdm_goldsmith_slides.pdf#page=47|47]]
+## Definizione · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]], [[12 - ofdm_goldsmith_slides.pdf#page=51|p. 51]], [[12 - ofdm_goldsmith_slides.pdf#page=60|p. 60]]–[[12 - ofdm_goldsmith_slides.pdf#page=61|p. 61]]
 
 Campionando il blocco utile OFDM a passo $T_c=T_u/N$ si ottiene esattamente la **IDFT** degli $N$ simboli: il banco di $N$ modulatori a tempo continuo diventa una **IFFT** in trasmissione, e il banco di $N$ correlatori diventa una **FFT** in ricezione. FFT e IFFT sono algoritmi veloci per calcolare DFT e IDFT, non trasformate diverse ([[fft]]).
 
-- **Trasmettitore** (slide 41): bit → S/P → mapping QAM/PSK (alcune posizioni possono essere riservate a toni nulli o piloti) → IFFT su $N$ punti ($N$ campioni) → aggiunta del prefisso ciclico ($P=N+L_{cp}$ campioni) → P/S → DAC → $x(t)$, poi filtraggio e upconversion.
-- **Ricevitore** (slide 42): $r(t)$ → ADC → S/P ($P$ campioni per blocco) → allineamento della finestra FFT e rimozione del CP ($P\to N$) → FFT su $N$ punti → equalizzazione a una presa per sottoportante (con stima di $H[k]$) → decisione e P/S → bit.
+- **Trasmettitore** (slide 34): bit → S/P → mapping QAM/PSK (alcune posizioni possono essere riservate a toni nulli o piloti) → IFFT su $N$ punti ($N$ campioni) → aggiunta del prefisso ciclico ($P=N+L_{cp}$ campioni) → P/S → DAC → $x(t)$, poi filtraggio e upconversion.
+- **Ricevitore** (slide 35): $r(t)$ → ADC → S/P ($P$ campioni per blocco) → allineamento della finestra FFT e rimozione del CP ($P\to N$) → FFT su $N$ punti → equalizzazione a una presa per sottoportante (con stima di $H[k]$) → decisione e P/S → bit.
 
-## Formule · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]], [[ofdm_goldsmith_slides.pdf#page=34|34]], [[ofdm_goldsmith_slides.pdf#page=35|35]]
+## Formule · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]], [[12 - ofdm_goldsmith_slides.pdf#page=51|p. 51]]–[[12 - ofdm_goldsmith_slides.pdf#page=52|p. 52]]
 
 | Formula | Significato |
 |---|---|
@@ -32,9 +32,9 @@ Simboli: $\mathbf a_n=[a_0[n],\dots,a_{N-1}[n]]^T$ simboli in frequenza; $\mathb
 
 ## Derivazioni
 
-### Derivazione — Il campionamento uniforme fa comparire la IDFT · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]] · nuova versione [[ofdm_goldsmith_slides(new).pdf#page=26|p. 26]]
+### Derivazione — Il campionamento uniforme fa comparire la IDFT · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]]
 
-**Fonte:** slide 28, "dopo un aggiustamento di guadagno costante". **Si parte da:** $f_n(t)=\frac{1}{\sqrt{T_u}}\sum_ia_i[n]e^{j2\pi it/T_u}$, $0\le t<T_u$ ([[prefisso-ciclico]]).
+**Fonte:** slide 24, "dopo un aggiustamento di guadagno costante". **Si parte da:** $f_n(t)=\frac{1}{\sqrt{T_u}}\sum_ia_i[n]e^{j2\pi it/T_u}$, $0\le t<T_u$ ([[prefisso-ciclico]]).
 
 $$
 \begin{aligned}
@@ -50,9 +50,9 @@ Il guadagno costante $1/\sqrt{T_c}$ tra $f_n(qT_c)$ e $x_n[q]$ lo assorbe il gua
 **Sanity check:** $f_s=N/T_u=N\Delta f$ (la nuova versione lo scrive così: $N$ volte la spaziatura) è proprio la larghezza (circa $N\Delta f$) dello spettro del blocco, la somma di sinc² di [[ofdm]]: si campiona alla frequenza di Nyquist di un segnale complesso che occupa circa $N/T_u$.
 **Ipotesi:** campionamento sincrono con l'inizio del blocco utile. La IFFT calcola la IDFT in $O(N\log N)$ operazioni invece di $N$ oscillatori separati.
 
-### Derivazione — DFT unitaria, inversa e Parseval · [[ofdm_goldsmith_slides.pdf#page=34|p. 34]]
+### Derivazione — DFT unitaria, inversa e Parseval · [[12 - ofdm_goldsmith_slides.pdf#page=51|p. 51]]
 
-**Fonte:** slide 29, risultati dati. **Si parte da:** $[\mathbf F_N]_{k,q}=\frac{1}{\sqrt N}e^{-j2\pi kq/N}$.
+**Fonte:** slide 25, risultati dati. **Si parte da:** $[\mathbf F_N]_{k,q}=\frac{1}{\sqrt N}e^{-j2\pi kq/N}$.
 
 $$
 \begin{aligned}
@@ -66,21 +66,21 @@ $$
 
 **Sanity check:** è la versione discreta dell'ortonormalità delle sottoportanti: le righe di $\mathbf F_N$ sono le sottoportanti campionate, e sono ortonormali.
 
-### Derivazione — Serializzazione dell'uscita IFFT · [[ofdm_goldsmith_slides.pdf#page=35|p. 35]]
+### Derivazione — Serializzazione dell'uscita IFFT · [[12 - ofdm_goldsmith_slides.pdf#page=52|p. 52]]
 
-**Fonte:** slide 30. La IFFT produce blocchi $x_n[0],\dots,x_n[N-1]$; senza prefisso il flusso seriale è $A[\ell]=x_n[q]$ con $\ell=nN+q$, $0\le q<N$: è l'inverso della decomposizione polifase degli appunti di p. 4 ($d(mN+i)=d_i(m)$). Per esempio $\ell=2N+5$ è il campione $q=5$ del blocco $n=2$. Il DAC ricostruisce $x(t)=\sum_\ell A[\ell]p_{DAC}(t-\ell T_c)$: IFFT, serializzazione e ricostruzione sono la controparte numerica del banco di modulatori a tempo continuo. Con il CP ogni blocco contiene invece $P=N+L_{cp}$ campioni e l'indicizzazione seriale cambia di conseguenza (🧩 per esempio $\ell=nP+L_{cp}+q$ con $q=-L_{cp},\dots,N-1$, così il blocco $n$ comincia dal suo prefisso in $\ell=nP$).
+**Fonte:** slide 26. La IFFT produce blocchi $x_n[0],\dots,x_n[N-1]$; senza prefisso il flusso seriale è $A[\ell]=x_n[q]$ con $\ell=nN+q$, $0\le q<N$: è l'inverso della decomposizione polifase degli appunti di p. 6 ($d(mN+i)=d_i(m)$). Per esempio $\ell=2N+5$ è il campione $q=5$ del blocco $n=2$. Il DAC ricostruisce $x(t)=\sum_\ell A[\ell]p_{DAC}(t-\ell T_c)$: IFFT, serializzazione e ricostruzione sono la controparte numerica del banco di modulatori a tempo continuo. Con il CP ogni blocco contiene invece $P=N+L_{cp}$ campioni e l'indicizzazione seriale cambia di conseguenza (🧩 per esempio $\ell=nP+L_{cp}+q$ con $q=-L_{cp},\dots,N-1$, così il blocco $n$ comincia dal suo prefisso in $\ell=nP$).
 
-## Spiegazione · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]], [[ofdm_goldsmith_slides.pdf#page=46|46]], [[ofdm_goldsmith_slides.pdf#page=47|47]]
+## Spiegazione · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]], [[12 - ofdm_goldsmith_slides.pdf#page=60|p. 60]]–[[12 - ofdm_goldsmith_slides.pdf#page=61|p. 61]]
 
-- **Cosa cambia rispetto al banco analogico.** Il banco di $N$ oscillatori a frequenze $i/T_u$, che dovevano essere precisissimi (appunti di p. 14), è sostituito da un calcolo: la IFFT genera direttamente i campioni della somma delle sottoportanti. In ricezione la FFT calcola in un colpo solo le $N$ proiezioni $r_i[n]$ dei correlatori.
+- **Cosa cambia rispetto al banco analogico.** Il banco di $N$ oscillatori a frequenze $i/T_u$, che dovevano essere precisissimi (appunti di p. 24), è sostituito da un calcolo: la IFFT genera direttamente i campioni della somma delle sottoportanti. In ricezione la FFT calcola in un colpo solo le $N$ proiezioni $r_i[n]$ dei correlatori.
 - **Dove sta il prefisso.** Nel trasmettitore il CP si aggiunge **dopo** la IFFT (si copiano campioni nel tempo); nel ricevitore si toglie **prima** della FFT. La FFT lavora sempre su $N$ campioni, il canale vede $P=N+L_{cp}$ campioni.
 - **Cosa fa il ricevitore dopo la FFT.** Ottiene $Y_n[k]$ su ogni sottoportante, stima $H[k]$, equalizza gli $N$ canali scalari e decide ([[equalizzazione-ofdm]]).
 
 > 🎯 Esame: disegnare lo schema a blocchi di trasmettitore e ricevitore OFDM in banda base, con IFFT/FFT, aggiunta/rimozione del CP, P/S e DAC/ADC; spiegare perché campionando a $T_c=T_u/N$ compare la IDFT.
 
-## Perché importa · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]], [[ofdm_goldsmith_slides.pdf#page=14|14]]
+## Perché importa · [[12 - ofdm_goldsmith_slides.pdf#page=24|p. 24]], [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]]
 
-È la ragione per cui l'OFDM è diventato pratico: la FFT costa $O(N\log N)$ ed è precisa per costruzione, mentre un banco analogico di oscillatori a spaziatura esatta era irrealizzabile (appunti di p. 14).
+È la ragione per cui l'OFDM è diventato pratico: la FFT costa $O(N\log N)$ ed è precisa per costruzione, mentre un banco analogico di oscillatori a spaziatura esatta era irrealizzabile (appunti di p. 24).
 
 ## Connessioni
 
@@ -91,8 +91,8 @@ $$
 
 > 📚 Approfondimento (non d'esame): [[multiportante-ofdm-dmt-gelli]] — la stessa costruzione con IDFT normalizzata $1/N$, convertitori A/D e D/A ideali e il calcolo della varianza del rumore dopo la DFT.
 
-## Fonti · [[ofdm_goldsmith_slides.pdf#page=33|p. 33]]–[[ofdm_goldsmith_slides.pdf#page=35|35]], [[ofdm_goldsmith_slides.pdf#page=46|46]], [[ofdm_goldsmith_slides.pdf#page=47|47]]
+## Fonti · [[12 - ofdm_goldsmith_slides.pdf#page=46|p. 46]]–[[12 - ofdm_goldsmith_slides.pdf#page=52|p. 52]], [[12 - ofdm_goldsmith_slides.pdf#page=60|p. 60]]–[[12 - ofdm_goldsmith_slides.pdf#page=61|p. 61]]
 
-- [[signaling-ofdm]] — Lezione 15, slide 28–30, 41–42; nuova versione, slide 24.
+- [[signaling-ofdm]] — Lezione 15, consolidato OFDM.
 
-_Aggiornato: 2026-11-30 — $f_s=N\Delta f$ dalla nuova versione delle slide; 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-30 — $f_s=N\Delta f$ dalla nuova versione delle slide; 2026-11-27 — creazione (ingest della Lezione 15, ofdm_goldsmith_slides.pdf)_

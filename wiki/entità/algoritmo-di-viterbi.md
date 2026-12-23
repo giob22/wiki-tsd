@@ -5,7 +5,7 @@ categoria: algoritmo
 
 # Algoritmo di Viterbi
 
-## Cos'è · [[signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]], [[signaling_bandlimited_channel_NEW.pdf#page=51|51]]–[[signaling_bandlimited_channel_NEW.pdf#page=54|54]]
+## Cos'è · [[11 - signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=71|p. 71]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=77|p. 77]]
 
 L'**algoritmo di Viterbi** (VA) trova, tra tutti i cammini che attraversano da sinistra a destra un **traliccio** (trellis) finito, quello con metrica totale massima (o minima). Ogni ramo ha una **metrica di ramo** $m(\sigma_k,\sigma_{k+1})$; le metriche sono additive, e la metrica di un cammino è la somma delle etichette dei suoi rami:
 
@@ -17,7 +17,7 @@ con $\sigma_k\in\{S_1,\dots,S_{N_\sigma}\}$ stato al tempo $k$ e $K$ profondità
 - **VA**: complessità **lineare in $K$**. La versione **troncata** decide con ritardo molto minore di $K$.
 - Appunti della slide 36: la complessità del VA è lineare in $K$ ed esponenziale nella memoria $L$, e il VA **introduce latenza**, perché la decisione su un simbolo arriva solo dopo aver visto i simboli successivi.
 
-## Come funziona: Add, Compare, Select · [[signaling_bandlimited_channel_NEW.pdf#page=54|p. 54]], [[signaling_bandlimited_channel_NEW.pdf#page=55|55]]
+## Come funziona: Add, Compare, Select · [[11 - signaling_bandlimited_channel_NEW.pdf#page=77|p. 77]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=79|p. 79]]
 
 Per ogni stato $\sigma_{k+1}$, a ogni passo:
 1. **Add**: per ogni ramo entrante, somma la metrica accumulata nello stato di partenza $\sigma_k$ e la metrica del ramo;
@@ -48,9 +48,13 @@ $$
 
 Risalendo i sopravvissuti: A → A → B → A, metrica $1+1+1=3$. **Verifica a forza bruta:** i quattro cammini da A ad A valgono AAAA $=6$, AABA $=3$, ABAA $=7$, ABBA $=7$: il minimo è 3, lo stesso. Il VA ha fatto 3 confronti invece di valutare tutti i cammini; con $K$ grande la differenza diventa enorme.
 
-## Come si usa nel corso · [[signaling_bandlimited_channel_NEW.pdf#page=56|p. 56]]–[[signaling_bandlimited_channel_NEW.pdf#page=58|58]], [[signaling_bandlimited_channel_NEW.pdf#page=60|60]], [[signaling_bandlimited_channel_NEW.pdf#page=61|61]]
+## Come si usa nel corso · [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 
 Nella [[equalizzazione]] a massima verosimiglianza (MLSE) la log-verosimiglianza della sequenza si scompone come $\lambda(y)=U_{L-1}(\sigma_L)+\sum_{k=L}^KV_k(\sigma_k,\sigma_{k+1})$: gli stati $\sigma_\ell=(s(\ell-1),\dots,s(\ell-L))$ sono gli ultimi $L$ simboli ($M^L$ stati), $U_{L-1}$ è la metrica di partenza («metrica aggregata» negli appunti) e le metriche di ramo sono le $V_k$. Il numero di stati dipende dalla memoria del canale perché i coefficienti $\beta(\ell)$ che legano i simboli tra loro sono nulli per $\lvert\ell\rvert\ge L$ (slide 55). La MLSE diventa la ricerca del cammino di metrica **massima**, e il VA ne riduce la complessità da $M^{K+1}$ a circa $KM^{L+1}$.
+
+## Decodifica convoluzionale · [[13 - Codifica_canale.pdf#page=42|p. 42]]–[[13 - Codifica_canale.pdf#page=58|p. 58]]
+
+Nella [[decodifica-di-sequenza]] la memoria è nel registro del codificatore. Si minimizza la distanza cumulativa dalle terne ricevute. In [[esempi-codifica-canale]] il traceback parte dal costo 4 e restituisce 10000. Per la MLSE del canale lo stato rappresenta invece i simboli precedenti ancora presenti nella risposta del canale.
 
 ## Concetti correlati
 
@@ -58,8 +62,9 @@ Nella [[equalizzazione]] a massima verosimiglianza (MLSE) la log-verosimiglianza
 - [[interferenza-intersimbolica]]: la memoria $L$ del canale fissa il numero di stati.
 - [[rivelazione-map-ml]]: il VA massimizza la stessa verosimiglianza, su sequenze.
 
-## Fonti · [[signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]], [[signaling_bandlimited_channel_NEW.pdf#page=50|50]]–[[signaling_bandlimited_channel_NEW.pdf#page=58|58]], [[signaling_bandlimited_channel_NEW.pdf#page=60|60]], [[signaling_bandlimited_channel_NEW.pdf#page=61|61]]
+## Fonti · [[11 - signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=69|p. 69]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 
+- [[codifica-canale]]
 - [[signaling-bandlimited-channels]]
 
-_Aggiornato: 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): nuovi indici della scomposizione U/V, latenza dagli appunti, numeri di slide; 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): nuovi indici della scomposizione U/V, latenza dagli appunti, numeri di slide; 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_

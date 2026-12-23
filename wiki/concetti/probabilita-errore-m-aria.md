@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["probabilita-errore-binaria", "modulazione-lineare", "ricevitore-ottimo-awgn"]
-fonti_pdf: ["Lezione 10-28.pdf#page=3", "Lezione 10-28.pdf#page=4", "Lezione 11-2.pdf#page=2", "Lezione 11-2.pdf#page=3"]
+fonti_pdf: ["08 - Detection.pdf#page=21", "08 - Detection.pdf#page=22", "08 - Detection.pdf#page=23", "08 - Detection.pdf#page=24"]
 ---
 
 # Probabilità d'errore delle modulazioni M-arie
 
-## Definizione · [[Lezione 10-28.pdf#page=4|p. 4]] · 11-2 [[Lezione 11-2.pdf#page=2|p. 2]]
+## Definizione · [[08 - Detection.pdf#page=22|p. 22]]–[[08 - Detection.pdf#page=23|p. 23]]
 
 Per $M>2$ la probabilità d'errore sul simbolo (SER) si calcola esattamente solo in casi semplici, come la QPSK, passando per la **probabilità di corretta decisione**. In generale si usano lo **union bound**, che maggiora $P(e)$ con la somma delle probabilità d'errore tra coppie di punti, e l'**approssimazione dei primi vicini**, che tiene solo i punti a distanza minima. Con il mapping di Gray, ad alto SNR, $\text{BER}\approx\text{SER}/\log_2M$.
 
-## Formule · [[Lezione 10-28.pdf#page=4|p. 4]] · 11-2 [[Lezione 11-2.pdf#page=2|p. 2]]
+## Formule · [[08 - Detection.pdf#page=22|p. 22]]–[[08 - Detection.pdf#page=23|p. 23]]
 
 | Formula | Significato |
 |---|---|
@@ -29,8 +29,8 @@ Simboli: $d_{ik}=\lVert\mathbf s_i-\mathbf s_k\rVert$; $d_{min}$ distanza minima
 
 ## Derivazioni
 
-### Derivazione — SER della QPSK · [[Lezione 10-28.pdf#page=3|p. 3]], [[Lezione 10-28.pdf#page=4|4]]
-**Fonte:** appunti del 28/10, p. 3–4.
+### Derivazione — SER della QPSK · [[08 - Detection.pdf#page=21|p. 21]]–[[08 - Detection.pdf#page=22|p. 22]]
+**Fonte:** appunti del 28/10, p. 21–22.
 
 $$
 \begin{aligned}
@@ -49,7 +49,7 @@ $$
 
 È il doppio della $P(e)$ dell'antipodale; ma ogni simbolo porta 2 bit e, con Gray, un errore di simbolo è quasi sempre un solo bit sbagliato: $\text{BER}=\frac{\text{SER}}{2}=\frac12\text{erfc}\sqrt{E_b/N_0}$, **uguale all'antipodale**.
 
-### Derivazione — Union bound · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Derivazione — Union bound · [[08 - Detection.pdf#page=23|p. 23]]
 **Fonte:** appunti del 2/11.
 
 $$
@@ -61,7 +61,7 @@ P(e)&=\frac1M\sum_kP(e\mid H_k)\le\frac{1}{2M}\sum_k\sum_{i\neq k}\text{erfc}\Bi
 \end{aligned}
 $$
 
-### Derivazione — 16-QAM con i primi vicini · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Derivazione — 16-QAM con i primi vicini · [[08 - Detection.pdf#page=23|p. 23]]
 **Fonte:** appunti del 2/11.
 
 $$
@@ -75,7 +75,7 @@ $$
 
 **Verifica:** $\frac25=0.4$ è proprio l'$\eta_P$ della 16-QAM in [[parametri-globali-modulazioni]].
 
-### Derivazione — $M$ segnali ortogonali · [[Lezione 11-2.pdf#page=2|p. 2]]
+### Derivazione — $M$ segnali ortogonali · [[08 - Detection.pdf#page=23|p. 23]]
 **Fonte:** appunti del 2/11 (esempio con $M=3$).
 
 $$
@@ -89,7 +89,7 @@ $$
 
 A $E_b$ fisso, aumentando $M$ l'argomento cresce come $\sqrt{\log_2M}$ e la erfc scende più in fretta di quanto cresca $M-1$: $P(e)$ diminuisce. A $E_s$ fisso, invece, $P(e)$ aumenta con $M$.
 
-## Spiegazione · 10-28 [[Lezione 10-28.pdf#page=4|p. 4]] · 11-2 [[Lezione 11-2.pdf#page=2|p. 2]], [[Lezione 11-2.pdf#page=3|3]]
+## Spiegazione · [[08 - Detection.pdf#page=22|p. 22]]–[[08 - Detection.pdf#page=24|p. 24]]
 
 Con più di due simboli le regioni di decisione hanno forme complicate e l'integrale della gaussiana su di esse raramente si calcola in forma chiusa.
 
@@ -111,8 +111,8 @@ Sono le formule con cui si confrontano le modulazioni: l'approssimazione dei pri
 - [[modulazione-ortogonale]] — distanze uguali tra tutti i segnali.
 - [[parametri-globali-modulazioni]] — (5)–(6) e $\eta_P$.
 
-## Fonti · 10-28 [[Lezione 10-28.pdf#page=3|p. 3]], [[Lezione 10-28.pdf#page=4|4]] · 11-2 [[Lezione 11-2.pdf#page=2|p. 2]], [[Lezione 11-2.pdf#page=3|3]]
+## Fonti · [[08 - Detection.pdf#page=21|p. 21]]–[[08 - Detection.pdf#page=24|p. 24]]
 
 [[appunti-lezione-28-ottobre]], [[appunti-lezione-2-novembre]].
 
-_Aggiornato: 2026-11-16 — creazione da ingest Lezione 10-28.pdf e Lezione 11-2.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Lezione 10-28.pdf e Lezione 11-2.pdf_

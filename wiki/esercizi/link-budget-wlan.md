@@ -6,7 +6,7 @@ difficoltà: media
 
 # Link budget di un collegamento WLAN
 
-## Metodo · [[Confronto_new.pdf#page=24|p. 24]]–[[Confronto_new.pdf#page=27|27]]
+## Metodo · [[09 - Confronto new.pdf#page=26|p. 26]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 
 Si applica quando, dati modulazione, banda, BER obiettivo, cifra di rumore, potenza e antenne, si chiedono bit rate, sensibilità e portata. L'idea è una catena: **dalla banda si ricava quanto si trasmette, dalla BER quanto il segnale deve stare sopra il rumore, da Friis quanto lontano si può arrivare.**
 
@@ -28,7 +28,7 @@ Si applica quando, dati modulazione, banda, BER obiettivo, cifra di rumore, pote
 
 ## Casi svolti
 
-### Caso 1 — WLAN a 5 GHz con QPSK · [[Confronto_new.pdf#page=28|p. 28]]–[[Confronto_new.pdf#page=31|31]]
+### Caso 1 — WLAN a 5 GHz con QPSK · [[09 - Confronto new.pdf#page=30|p. 30]]–[[09 - Confronto new.pdf#page=33|p. 33]]
 
 **Traccia.** Portante $f_c=5$ GHz, banda del canale $W=20$ MHz, QPSK, eccesso di banda $a=0.33$, cifra di rumore $F=6$ dB. Determinare:
 1. il bit rate;
@@ -49,7 +49,7 @@ Si applica quando, dati modulazione, banda, BER obiettivo, cifra di rumore, pote
 | $L_{margin}$ | 20 dB | margine di sicurezza |
 | $f_c$ | 5 GHz | portante, serve per $\lambda$ |
 
-#### Passo 1 — Symbol rate · [[Confronto_new.pdf#page=29|p. 29]]
+#### Passo 1 — Symbol rate · [[09 - Confronto new.pdf#page=31|p. 31]]
 
 Gli impulsi con eccesso di banda $a$ occupano una banda **più larga** del minimo di Nyquist: in banda passante la banda occupata è $R_s(1+a)$. Il canale ha 20 MHz, quindi il massimo symbol rate che ci sta è quello che la riempie tutta.
 
@@ -61,7 +61,7 @@ R_s&=\frac{W}{1+a} && \text{isolo } R_s\\
 \end{aligned}
 $$
 
-#### Passo 2 — Bit rate · [[Confronto_new.pdf#page=29|p. 29]]
+#### Passo 2 — Bit rate · [[09 - Confronto new.pdf#page=31|p. 31]]
 
 Ogni simbolo QPSK porta $\log_2M=\log_24=2$ bit.
 
@@ -71,7 +71,7 @@ $$
 
 **Risultato (1):** $R_b=30$ Mbit/s. L'efficienza spettrale è $\eta_B=R_b/W=30/20=1.5$ bit/s/Hz, servirà al passo 4.
 
-#### Passo 3 — $E_b/N_0$ richiesto · [[Confronto_new.pdf#page=30|p. 30]]
+#### Passo 3 — $E_b/N_0$ richiesto · [[09 - Confronto new.pdf#page=32|p. 32]]
 
 Per la QPSK con codifica di Gray la BER è $Q\big(\sqrt{2E_b/N_0}\big)$ (nota a mano della slide 30: $Q(x)=\frac12\text{erfc}(x/\sqrt2)$). Si impone la BER voluta e si risolve per $E_b/N_0$.
 
@@ -86,7 +86,7 @@ $$
 
 > ⚠️ Contraddizione: la slide 30 usa $(E_b/N_0)_{req}\approx10.2$ dB; dalla formula esatta risulta circa $10.5$ dB. Per seguire la slide i conti che seguono usano $10.2$ dB; alla fine c'è la variante con $10.5$ dB, che sposta tutto di 0.3 dB.
 
-#### Passo 4 — SNR richiesto · [[Confronto_new.pdf#page=24|p. 24]], [[Confronto_new.pdf#page=30|30]]
+#### Passo 4 — SNR richiesto · [[09 - Confronto new.pdf#page=26|p. 26]], [[09 - Confronto new.pdf#page=32|p. 32]]
 
 Il ricevitore non «vede» $E_b/N_0$, vede il rapporto tra la potenza del segnale e la potenza del rumore nella sua banda. Il legame è:
 
@@ -102,7 +102,7 @@ $$
 
 Il segnale deve stare **12 dB sopra il rumore**, cioè avere una potenza circa $10^{1.2}\approx16$ volte quella del rumore.
 
-#### Passo 5 — Potenza di rumore · [[Confronto_new.pdf#page=25|p. 25]], [[Confronto_new.pdf#page=30|30]]
+#### Passo 5 — Potenza di rumore · [[09 - Confronto new.pdf#page=27|p. 27]], [[09 - Confronto new.pdf#page=32|p. 32]]
 
 La slide dà direttamente $P_n=-95$ dBm. Si ricava da $P_n=kT_0\,10^{F/10}\,W$ (slide 25):
 
@@ -115,7 +115,7 @@ P_{n,\text{dBm}}&=-174+F_{\text{dB}}+10\log_{10}W && \text{prodotto} \to \text{s
 \end{aligned}
 $$
 
-#### Passo 6 — Sensibilità · [[Confronto_new.pdf#page=25|p. 25]], [[Confronto_new.pdf#page=30|30]]
+#### Passo 6 — Sensibilità · [[09 - Confronto new.pdf#page=27|p. 27]], [[09 - Confronto new.pdf#page=32|p. 32]]
 
 La sensibilità è la **minima potenza che deve arrivare** al ricevitore perché la BER sia quella voluta: il rumore più l'SNR richiesto.
 
@@ -129,7 +129,7 @@ $$
 
 **Risultato (2):** sensibilità $-83$ dBm, cioè $10^{-8.3}$ mW $\approx5\cdot10^{-9}$ mW. È negativa perché è una frazione minuscola di milliwatt.
 
-#### Passo 7 — Da Friis alla formula del path loss massimo · [[Confronto_new.pdf#page=26|p. 26]], [[Confronto_new.pdf#page=27|27]] · appunti [[Confronto new.pdf#page=28|p. 28]], [[Confronto new.pdf#page=29|29]]
+#### Passo 7 — Da Friis alla formula del path loss massimo · [[09 - Confronto new.pdf#page=28|p. 28]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 
 La slide 27 scrive la formula del path loss massimo senza passaggi. Si ricava da Friis in quattro mosse.
 
@@ -172,7 +172,7 @@ Il valore più grande ammesso, con l'uguale, è la formula della slide 27.
 
 > 💡 Connessione: la stessa disuguaglianza, risolta per $P_{tx}$ invece che per $L_{path}$, dà la **minima potenza trasmessa** per coprire una distanza data, $P_{tx,\text{dBm}}\ge P_{rx,min,\text{dBm}}+L_{margin,\text{dB}}+L_{path,\text{dB}}-G_{tx,\text{dBi}}-G_{rx,\text{dBi}}$: è l'altro uso che la slide 27 indica.
 
-#### Passo 8 — Path loss massimo con i numeri · [[Confronto_new.pdf#page=31|p. 31]]
+#### Passo 8 — Path loss massimo con i numeri · [[09 - Confronto new.pdf#page=33|p. 33]]
 
 $$
 \begin{aligned}
@@ -184,7 +184,7 @@ $$
 
 Il segnale può perdere al massimo 87 dB nel tragitto, cioè ridursi di un fattore $10^{8.7}\approx5\cdot10^8$.
 
-#### Passo 9 — Dal path loss alla distanza · [[Confronto_new.pdf#page=31|p. 31]]
+#### Passo 9 — Dal path loss alla distanza · [[09 - Confronto new.pdf#page=33|p. 33]]
 
 Gli appunti della slide 27 legano il path loss alla distanza: $L_{path}=\big(\frac{4\pi R}{\lambda}\big)^2$. Si inverte per $R$.
 
@@ -206,7 +206,7 @@ $$
 - **Bilancio completo:** a 107 m arrivano $P_{rx}=20+2-87+2=-63$ dBm, esattamente 20 dB (il margine) sopra la sensibilità di $-83$ dBm. È il disegno del bilancio di potenza della Lezione 12 sul sito.
 - **Ordine di grandezza:** un access point Wi-Fi a 5 GHz copre decine di metri all'aperto senza ostacoli; 107 m è plausibile.
 
-**Variante con $(E_b/N_0)_{req}=10.5$ dB (valore esatto).** $\text{SNR}_{req}=10.5+1.76\approx12.3$ dB, sensibilità $-95+12.3=-82.7$ dBm, $L_{path}=20+82.7+4-20=86.7$ dB, $R=4.77\cdot10^{-3}\cdot10^{86.7/20}\approx104$ m. Cambia poco: 0.3 dB in più di SNR costano circa il 3% della portata.
+**Variante con la soglia ricavata dalla BER.** Da $Q^{-1}(10^{-6})\approx4.753424$ si ottiene $(E_b/N_0)_{req}=10\log_{10}(4.753424^2/2)\approx10.5298$ dB. Quindi $\text{SNR}_{req}=10.5298+10\log_{10}(1.5)\approx12.2907$ dB. Con rumore di circa $-94.99$ dBm la sensibilità è $-82.70$ dBm e $L_{path}\approx20+82.70+4-20=86.70$ dB. Mantenendo le cifre intermedie, $R=\frac{0.06}{4\pi}10^{L_{path}/20}\approx103.25$ m. Rispetto ai 107.25 m ottenuti con la soglia di 10.2 dB delle slide, la portata diminuisce di circa il 3.7%.
 
 **Ipotesi:** propagazione in spazio libero (collegamento LOS ideale, Friis), rumore AWGN, BER della QPSK ideale senza codifica, banda del canale tutta occupata dagli impulsi.
 
@@ -221,4 +221,4 @@ $$
 - **Il margine si sottrae** dal path loss ammissibile: riduce la portata.
 - **Inversione di Friis**: $20\log_{10}$ (non $10\log_{10}$), perché la distanza è al quadrato.
 
-_Aggiornato: 2026-11-22 — esercizio riscritto passo per passo, con la derivazione della formula del path loss massimo da Friis e la variante a 10.5 dB; 2026-11-15 — creazione da ingest Confronto_new.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-22 — esercizio riscritto passo per passo, con la derivazione della formula del path loss massimo da Friis e la variante a 10.5 dB; 2026-11-15 — creazione da ingest Confronto_new.pdf_

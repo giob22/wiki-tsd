@@ -2,12 +2,12 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["interferenza-intersimbolica", "criterio-di-nyquist", "ricevitore-ottimo-awgn", "rivelazione-map-ml"]
-fonti_pdf: ["signaling_bandlimited_channel_NEW.pdf#page=33", "signaling_bandlimited_channel_NEW.pdf#page=34", "signaling_bandlimited_channel_NEW.pdf#page=35", "signaling_bandlimited_channel_NEW.pdf#page=36", "signaling_bandlimited_channel_NEW.pdf#page=37", "signaling_bandlimited_channel_NEW.pdf#page=38", "signaling_bandlimited_channel_NEW.pdf#page=39", "signaling_bandlimited_channel_NEW.pdf#page=40", "signaling_bandlimited_channel_NEW.pdf#page=41", "signaling_bandlimited_channel_NEW.pdf#page=42", "signaling_bandlimited_channel_NEW.pdf#page=43", "signaling_bandlimited_channel_NEW.pdf#page=44", "signaling_bandlimited_channel_NEW.pdf#page=45", "signaling_bandlimited_channel_NEW.pdf#page=46", "signaling_bandlimited_channel_NEW.pdf#page=47", "signaling_bandlimited_channel_NEW.pdf#page=48", "signaling_bandlimited_channel_NEW.pdf#page=49", "signaling_bandlimited_channel_NEW.pdf#page=50", "signaling_bandlimited_channel_NEW.pdf#page=51", "signaling_bandlimited_channel_NEW.pdf#page=56", "signaling_bandlimited_channel_NEW.pdf#page=57", "signaling_bandlimited_channel_NEW.pdf#page=58", "signaling_bandlimited_channel_NEW.pdf#page=59", "signaling_bandlimited_channel_NEW.pdf#page=60", "signaling_bandlimited_channel_NEW.pdf#page=61"]
+fonti_pdf: ["11 - signaling_bandlimited_channel_NEW.pdf#page=40", "11 - signaling_bandlimited_channel_NEW.pdf#page=43", "11 - signaling_bandlimited_channel_NEW.pdf#page=45", "11 - signaling_bandlimited_channel_NEW.pdf#page=46", "11 - signaling_bandlimited_channel_NEW.pdf#page=47", "11 - signaling_bandlimited_channel_NEW.pdf#page=48", "11 - signaling_bandlimited_channel_NEW.pdf#page=49", "11 - signaling_bandlimited_channel_NEW.pdf#page=51", "11 - signaling_bandlimited_channel_NEW.pdf#page=52", "11 - signaling_bandlimited_channel_NEW.pdf#page=53", "11 - signaling_bandlimited_channel_NEW.pdf#page=54", "11 - signaling_bandlimited_channel_NEW.pdf#page=55", "11 - signaling_bandlimited_channel_NEW.pdf#page=57", "11 - signaling_bandlimited_channel_NEW.pdf#page=59", "11 - signaling_bandlimited_channel_NEW.pdf#page=62", "11 - signaling_bandlimited_channel_NEW.pdf#page=65", "11 - signaling_bandlimited_channel_NEW.pdf#page=67", "11 - signaling_bandlimited_channel_NEW.pdf#page=69", "11 - signaling_bandlimited_channel_NEW.pdf#page=71", "11 - signaling_bandlimited_channel_NEW.pdf#page=80", "11 - signaling_bandlimited_channel_NEW.pdf#page=81", "11 - signaling_bandlimited_channel_NEW.pdf#page=82", "11 - signaling_bandlimited_channel_NEW.pdf#page=83", "11 - signaling_bandlimited_channel_NEW.pdf#page=84", "11 - signaling_bandlimited_channel_NEW.pdf#page=85"]
 ---
 
 # Equalizzazione e stima di sequenza a massima verosimiglianza (MLSE)
 
-## Definizione · [[signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]–[[signaling_bandlimited_channel_NEW.pdf#page=36|36]], [[signaling_bandlimited_channel_NEW.pdf#page=46|46]]
+## Definizione · [[11 - signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=59|p. 59]]
 
 **Equalizzazione** è qualunque tecnica di elaborazione o filtraggio progettata per eliminare o ridurre l'ISI. Serve quando non si può soddisfare il criterio di Nyquist, perché la risposta del canale non è nota al trasmettitore o varia nel tempo: i filtri di trasmissione e ricezione si progettano senza conoscere il canale (filtri a radice di coseno rialzato) e l'equalizzatore, al ricevitore, si occupa dell'ISI introdotta da $h(t)$.
 
@@ -18,7 +18,7 @@ Un equalizzatore lineare è un **filtro digitale** (appunti) che combina i campi
 
 La **MLSE** non filtra: sceglie l'intera **sequenza** di simboli che massimizza la verosimiglianza del segnale ricevuto, e si realizza in modo efficiente con l'[[algoritmo-di-viterbi]].
 
-## Formule · [[signaling_bandlimited_channel_NEW.pdf#page=37|p. 37]], [[signaling_bandlimited_channel_NEW.pdf#page=39|39]]–[[signaling_bandlimited_channel_NEW.pdf#page=46|46]], [[signaling_bandlimited_channel_NEW.pdf#page=48|48]]–[[signaling_bandlimited_channel_NEW.pdf#page=51|51]], [[signaling_bandlimited_channel_NEW.pdf#page=56|56]], [[signaling_bandlimited_channel_NEW.pdf#page=58|58]], [[signaling_bandlimited_channel_NEW.pdf#page=60|60]], [[signaling_bandlimited_channel_NEW.pdf#page=61|61]]
+## Formule · [[11 - signaling_bandlimited_channel_NEW.pdf#page=47|p. 47]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=59|p. 59]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=65|p. 65]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=71|p. 71]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 
 **Equalizzatori lineari (campioni del segnale ricevuto)**
 
@@ -51,7 +51,7 @@ Simboli: $s(k)$ simbolo $k$-esimo, a media nulla e potenza $\sigma_s^2=E\{\lvert
 
 ## Derivazioni
 
-### Derivazione — ISI con memoria finita · [[signaling_bandlimited_channel_NEW.pdf#page=37|p. 37]], [[signaling_bandlimited_channel_NEW.pdf#page=38|38]]
+### Derivazione — ISI con memoria finita · [[11 - signaling_bandlimited_channel_NEW.pdf#page=47|p. 47]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=48|p. 48]]
 **Si parte da:** $y(t)=\sum_ns(n)p(t-nT)$, con $p(t)=0$ fuori da $[0,LT]$ (dopo troncamento e un ritardo opportuno). Gli appunti: «stiamo assumendo che il canale abbia memoria finita».
 
 $$
@@ -65,7 +65,7 @@ $$
 
 Anche se $g\ast c$ è un impulso di Nyquist, il canale rovina la condizione: $p(mT)$ non è nullo per $m\neq0$. Ogni campione contiene il simbolo attuale e gli $L$ precedenti.
 
-### Derivazione — Perché sovracampionare: il caso L = 1 · [[signaling_bandlimited_channel_NEW.pdf#page=39|p. 39]]–[[signaling_bandlimited_channel_NEW.pdf#page=41|41]]
+### Derivazione — Perché sovracampionare: il caso L = 1 · [[11 - signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=52|p. 52]]
 **Si parte da:** un equalizzatore che usa solo i campioni di **un** intervallo di simbolo e vuole guadagno utile 1 e ISI nulla.
 
 **Un campione per simbolo ($S=1$).** Il coefficiente è uno scalare $c$:
@@ -92,7 +92,7 @@ y(kT+\ell T_c)&=\sum_{n=k-L}^ks(n)\,p\big((k-n)T+\ell T_c\big)=\sum_{m=0}^Ls(k-m
 \end{aligned}
 $$
 
-### Derivazione — Equalizzatore zero-forcing · [[signaling_bandlimited_channel_NEW.pdf#page=42|p. 42]], [[signaling_bandlimited_channel_NEW.pdf#page=43|43]]
+### Derivazione — Equalizzatore zero-forcing · [[11 - signaling_bandlimited_channel_NEW.pdf#page=53|p. 53]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=54|p. 54]]
 **Si parte da:** $z(k)=\mathbf c^H\mathbf y(k)=s(k)\,\mathbf c^H\mathbf p_0+\sum_{m=1}^Ls(k-m)\,\mathbf c^H\mathbf p_m$.
 
 $$
@@ -125,7 +125,7 @@ I vincoli ZF possono portare ad **amplificazione del rumore** (*noise enhancemen
 
 > 🧩 Perché. Con rumore bianco, $\mathbf R_{nn}=\sigma_n^2\mathbf I$, la potenza del rumore in uscita è $\sigma_n^2\lVert\mathbf c\rVert^2$: per questo, tra gli ZF, conviene quello di norma minima. Ma se $\mathbf p_0$ è quasi parallelo a un $\mathbf p_m$, un $\mathbf c$ ortogonale a $\mathbf p_m$ è quasi ortogonale anche a $\mathbf p_0$, e per avere $\mathbf c^H\mathbf p_0=1$ va allungato molto: $\lVert\mathbf c\rVert$ cresce e con lei il rumore. Lo ZF elimina l'ISI **a qualunque costo** in rumore. Nell'esempio sopra $\lVert\mathbf c\rVert^2=1.33^2+0.67^2\approx2.2$: il rumore esce più che raddoppiato.
 
-### Derivazione — Equalizzatore MMSE · [[signaling_bandlimited_channel_NEW.pdf#page=44|p. 44]], [[signaling_bandlimited_channel_NEW.pdf#page=45|45]]
+### Derivazione — Equalizzatore MMSE · [[11 - signaling_bandlimited_channel_NEW.pdf#page=55|p. 55]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=58|p. 58]]
 **Si parte da:** $z(k)=\mathbf c^H\mathbf r(k)$ e dal costo $J(\mathbf c)=E\{\lvert\mathbf c^H\mathbf r(k)-s(k)\rvert^2\}$: invece di imporre ISI nulla, si vuole l'uscita il più vicina possibile al simbolo, rumore compreso.
 
 $$
@@ -158,7 +158,7 @@ $$
 
 > 🧩 Cosa c'è dentro $\mathbf R_{rr}$ (passaggi miei, stesse ipotesi): $\mathbf R_{rr}=E\{\mathbf r\mathbf r^H\}=\sigma_s^2\sum_{m=0}^L\mathbf p_m\mathbf p_m^H+\mathbf R_{nn}$, perché i prodotti incrociati tra simboli diversi e tra simboli e rumore hanno media nulla. L'MMSE quindi «vede» sia l'ISI (i $\mathbf p_m$) sia il rumore ($\mathbf R_{nn}$) e li bilancia: non annulla del tutto l'ISI se farlo costerebbe troppo rumore. 📚 Ad alto SNR ($\mathbf R_{nn}\to\mathbf 0$) l'MMSE tende allo ZF.
 
-### Derivazione — Log-verosimiglianza in funzione di α e β (14) · [[signaling_bandlimited_channel_NEW.pdf#page=48|p. 48]]–[[signaling_bandlimited_channel_NEW.pdf#page=50|50]]
+### Derivazione — Log-verosimiglianza in funzione di α e β (14) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=65|p. 65]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=69|p. 69]]
 **Si parte da:** (13) con $y(t)=\sum_{n=0}^Ks(n)q(t-nT)$ ([[ricevitore-ottimo-awgn]]).
 
 $$
@@ -169,7 +169,7 @@ r(t)\ast q^\ast(-t)\big|_{t=nT}&=\int r(\tau)\,q^\ast(\tau-nT)\,d\tau=\alpha(n) 
 \end{aligned}
 $$
 
-### Derivazione — I coefficienti β(ℓ) e la memoria del canale · [[signaling_bandlimited_channel_NEW.pdf#page=56|p. 56]], [[signaling_bandlimited_channel_NEW.pdf#page=57|57]]
+### Derivazione — I coefficienti β(ℓ) e la memoria del canale · [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=81|p. 81]]
 **Fonte:** le slide 55–56 della versione aggiornata (prima la proprietà $\beta_{m,n}=\beta_{m-n}$ era solo enunciata).
 
 $$
@@ -199,7 +199,7 @@ $$
 
 **Numeri ($L=3$):** $\beta(0)=3\lvert A\rvert^2T$, $\beta(\pm1)=2\lvert A\rvert^2T$, $\beta(\pm2)=\lvert A\rvert^2T$, $\beta(\pm3)=0$. La sovrapposizione è necessaria ma non sufficiente: per un $q(t)$ generico qualche $\beta(\ell)$ può annullarsi anche con $\lvert\ell\rvert<L$.
 
-### Derivazione — Separazione dell'ultimo simbolo (15)–(16) · [[signaling_bandlimited_channel_NEW.pdf#page=58|p. 58]], [[signaling_bandlimited_channel_NEW.pdf#page=59|59]]
+### Derivazione — Separazione dell'ultimo simbolo (15)–(16) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=83|p. 83]]
 **Si parte da:** la regola MLSE con $n,m\in\{0,\dots,K\}$; separo i termini con $s(K)$. La pagina di appunti 59 fa lo stesso conto per la doppia somma.
 
 $$
@@ -215,14 +215,14 @@ $$
 
 > ⚠️ Contraddizione risolta: la versione precedente delle slide scriveva l'ultimo termine come $+\lvert s(K)\rvert^2\beta(0)$; la versione aggiornata lo corregge in $-\frac12\lvert s(K)\rvert^2\beta(0)$, il valore che dà il conto qui sopra. Anche $\beta(n-m)$ è diventato $\beta(m-n)$, coerente con la nuova definizione $\beta_{m,n}=\beta(m-n)$.
 
-### Derivazione — Ricorsione U/V e traliccio · [[signaling_bandlimited_channel_NEW.pdf#page=60|p. 60]], [[signaling_bandlimited_channel_NEW.pdf#page=61|61]]
+### Derivazione — Ricorsione U/V e traliccio · [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 **Si parte da:** le definizioni della slide 58: stato $\sigma_\ell=(s(\ell-1),\dots,s(\ell-L))$, $\ell=L,\dots,K+1$; $U_k(\sigma_L,\dots,\sigma_{k+1})$ è la log-verosimiglianza troncata al simbolo $k$ ($k=L-1,\dots,K$); $V_k(\sigma_k,\sigma_{k+1})=\text{Re}[s^\ast(k)\alpha(k)]-\text{Re}\big[s(k)\sum_{m=k-L}^{k-1}s^\ast(m)\beta(m-k)\big]-\frac12\lvert s(k)\rvert^2\beta(0)$ ($k=L,\dots,K$).
 
 $$
 \begin{aligned}
 \lambda(y)&=U_K(\sigma_L,\dots,\sigma_{K+1}) && \text{tutti i simboli } s(0),\dots,s(K)\\
 U_K&=U_{K-1}(\sigma_L,\dots,\sigma_K)+V_K(\sigma_K,\sigma_{K+1}) && \text{(16) con le definizioni di } U, V\\
-&=U_{K-2}+V_{K-1}+V_K=\dots && \text{«posso reiterare il ragionamento» (appunti)}\\
+&=U_{K-2}+V_{K-1}+V_K=\dots && \text{si ripete la scomposizione (appunti)}\\
 \lambda(y)&=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+\dots+V_K(\sigma_K,\sigma_{K+1}) && \text{fino a } k=L-1
 \end{aligned}
 $$
@@ -235,7 +235,7 @@ $$
 
 **Dimensioni:** gli stati sono $M^L$ (le possibili $L$-uple di simboli), da ogni stato escono $M$ rami. Per ogni simbolo si fanno $M^{L+1}$ somme: complessità $\propto KM^{L+1}$, lineare in $K$ ed esponenziale in $L$ (appunti della slide 36: la complessità del VA è lineare in $K$, esponenziale in $L$, e introduce latenza). Con 1000 simboli QPSK e $L=2$: $1000\cdot4^3=64\,000$ operazioni ACS invece di $4^{1000}$ sequenze.
 
-## Spiegazione · [[signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]–[[signaling_bandlimited_channel_NEW.pdf#page=37|37]], [[signaling_bandlimited_channel_NEW.pdf#page=39|39]], [[signaling_bandlimited_channel_NEW.pdf#page=43|43]], [[signaling_bandlimited_channel_NEW.pdf#page=46|46]], [[signaling_bandlimited_channel_NEW.pdf#page=47|47]]–[[signaling_bandlimited_channel_NEW.pdf#page=51|51]]
+## Spiegazione · [[11 - signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=47|p. 47]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=54|p. 54]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=59|p. 59]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=62|p. 62]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=71|p. 71]]
 
 - **Perché equalizzare.** Il criterio di Nyquist richiede che $g\ast h\ast c$ sia un coseno rialzato: servirebbe conoscere $h(t)$ al trasmettitore e riprogettare i filtri a ogni variazione del canale. In pratica si rinuncia all'ISI nulla: $g$ e $c$ sono filtri a radice di coseno rialzato fissi, e l'equalizzatore al ricevitore toglie l'ISI del canale.
 - **Albero degli equalizzatori (slide 35).** Tipi: lineari, non lineari (DFE e MLSE). Strutture: transversal e lattice (lineari e DFE), transversal channel estimator (MLSE, che deve stimare $q(t)$). Algoritmi di aggiornamento dei coefficienti: LMS, RLS, Fast RLS, Square-Root LS per le strutture transversal, Gradient RLS per le lattice.
@@ -260,8 +260,8 @@ Su canali dispersivi (multipath, cavi lunghi) l'ISI non si può evitare con il s
 - [[quantizzazione-non-uniforme]]: lo stesso criterio MMSE (minimo errore quadratico medio) del quantizzatore di Lloyd-Max, qui applicato ai coefficienti di un filtro.
 - [[equalizzazione-ofdm]]: nella Lezione 15 ZF e MMSE diventano scalari, un coefficiente per sottoportante, perché dopo prefisso ciclico e FFT la matrice del canale è diagonale.
 
-## Fonti · [[signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]–[[signaling_bandlimited_channel_NEW.pdf#page=51|51]], [[signaling_bandlimited_channel_NEW.pdf#page=56|56]]–[[signaling_bandlimited_channel_NEW.pdf#page=61|61]]
+## Fonti · [[11 - signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=71|p. 71]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 
 - [[signaling-bandlimited-channels]]
 
-_Aggiornato: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-24 — chiarimenti 🧩 sulla MLSE (filtro di ricezione, un solo blocco, verosimiglianza, lettura di U_k e degli stati, perché Viterbi non ripercorre la storia); 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): equalizzazione frazionaria, ZF e MMSE con derivazioni, coefficienti β(ℓ) e memoria del canale, (15)–(16) corrette e nuovi indici della ricorsione U/V, appunti a lezione; 2026-11-20 — revisione della traduzione delle slide; 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-24 — chiarimenti 🧩 sulla MLSE (filtro di ricezione, un solo blocco, verosimiglianza, lettura di U_k e degli stati, perché Viterbi non ripercorre la storia); 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): equalizzazione frazionaria, ZF e MMSE con derivazioni, coefficienti β(ℓ) e memoria del canale, (15)–(16) corrette e nuovi indici della ricorsione U/V, appunti a lezione; 2026-11-20 — revisione della traduzione delle slide; 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_

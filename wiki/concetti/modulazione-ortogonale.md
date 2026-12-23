@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: media
 prerequisiti: ["spazio-dei-segnali", "inviluppo-complesso"]
-fonti_pdf: ["Modulazione.pdf#page=38", "Modulazione.pdf#page=39"]
+fonti_pdf: ["07 - Modulazione.pdf#page=38", "07 - Modulazione.pdf#page=39"]
 ---
 
 # Modulazione ortogonale (FSK)
 
-## Definizione · [[Modulazione.pdf#page=38|p. 38]]
+## Definizione · [[07 - Modulazione.pdf#page=38|p. 38]]
 
 Nella **modulazione ortogonale** le $M$ forme d'onda sono mutuamente ortogonali, quindi lo spazio dei segnali ha dimensione $n=M$. L'esempio classico è la **FSK** (frequency shift keying), modulazione **non lineare** in cui l'informazione sta nella frequenza: $s_i(t)=e^{j2\pi f_it}g_{TX}(t)$, con spaziature $\lvert f_i-f_k\rvert$ scelte per l'ortogonalità.
 
-## Formule · [[Modulazione.pdf#page=38|p. 38]], [[Modulazione.pdf#page=39|39]]
+## Formule · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 | Formula | Significato |
 |---|---|
@@ -26,7 +26,7 @@ Simboli: $f_i$ [Hz] frequenza del tono $i$; $T$ [s] durata del simbolo; $\phi_0,
 
 ## Derivazioni
 
-### Derivazione — Spaziatura minima dei toni (esercizio 2.25) · [[Modulazione.pdf#page=39|p. 39]]
+### Derivazione — Spaziatura minima dei toni (esercizio 2.25) · [[07 - Modulazione.pdf#page=39|p. 39]]
 **Fonte:** la slide riporta il testo dell'esercizio 2.25 del Madhow: con $\phi_0=\phi_1=0$ la minima separazione è $1/(2T)$, per fasi arbitrarie è $1/T$. La soluzione non è svolta.
 
 > 🧩 Derivazione mia. $s_0=\cos(2\pi f_0t+\phi_0)$, $s_1=\cos(2\pi f_1t+\phi_1)$ su $[0,T]$, $f_1>f_0\gg1/T$, $\Delta f=f_1-f_0$.
@@ -44,7 +44,7 @@ $$
 
 **Sanity check:** nel segnale della slide le frequenze sono $b_k/(2T)$ con $b_k$ dispari e passo 2: toni distanti $2\cdot\frac{1}{2T}=\frac1T$. Con $\frac{1}{2T}$ si risparmia metà banda, ma serve un riferimento di fase accurato.
 
-## Spiegazione · appunti [[Modulazione.pdf#page=38|p. 38]], [[Modulazione.pdf#page=39|39]]
+## Spiegazione · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 Nelle modulazioni lineari i punti della costellazione stanno in poche dimensioni (1 o 2). Nella modulazione ortogonale ogni segnale ha la **sua** dimensione: con la FSK, un tono diverso per ogni simbolo. I segnali sono tutti alla stessa distanza $\sqrt{2E_s}$ l'uno dall'altro, e aumentando $M$ la distanza non si riduce: per questo le ortogonali sono **efficienti in potenza**. Il prezzo è la banda, che cresce con $M$ perché servono $M$ toni distanziati di almeno $1/(2T)$.
 
@@ -64,8 +64,8 @@ Nelle modulazioni lineari i punti della costellazione stanno in poche dimensioni
 - [[probabilita-errore-m-aria]] — union bound per $M$ ortogonali.
 - [[ofdm]] — le sottoportanti OFDM sono esponenziali complessi ortogonali su $T_u$ con spaziatura minima $1/T_u$, la stessa idea dell'ortogonalità in frequenza della FSK (Lezione 15).
 
-## Fonti · [[Modulazione.pdf#page=38|p. 38]], [[Modulazione.pdf#page=39|39]]
+## Fonti · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 [[principles-of-modulation]] — Modulazione.pdf, slide 22–23.
 
-_Aggiornato: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-16 — creazione da ingest Modulazione.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-16 — creazione da ingest Modulazione.pdf_

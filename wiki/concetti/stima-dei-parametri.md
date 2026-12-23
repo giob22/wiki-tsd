@@ -2,12 +2,12 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["variabile-aleatoria-gaussiana", "probabilita-totale-e-bayes", "rivelazione-map-ml", "media-e-varianza"]
-fonti_pdf: ["Synchro_Kay_example (1).pdf#page=12", "Synchro_Kay_example (1).pdf#page=13", "Synchro_Kay_example (1).pdf#page=14", "Synchro_Kay_example (1).pdf#page=15", "Synchro_Kay_example (1).pdf#page=16", "Synchro_Kay_example (1).pdf#page=17", "Synchro_Kay_example (1).pdf#page=18", "Synchro_Kay_example (1).pdf#page=19", "Synchro_Kay_example (1).pdf#page=20", "Synchro_Kay_example (1).pdf#page=21", "Synchro_Kay_example (1).pdf#page=22", "Synchro_Kay_example (1).pdf#page=23", "Synchro_Kay_example (1).pdf#page=24"]
+fonti_pdf: ["10 - Synchro_Kay_example.pdf#page=14", "10 - Synchro_Kay_example.pdf#page=16", "10 - Synchro_Kay_example.pdf#page=18", "10 - Synchro_Kay_example.pdf#page=20", "10 - Synchro_Kay_example.pdf#page=22", "10 - Synchro_Kay_example.pdf#page=24", "10 - Synchro_Kay_example.pdf#page=25", "10 - Synchro_Kay_example.pdf#page=26", "10 - Synchro_Kay_example.pdf#page=28", "10 - Synchro_Kay_example.pdf#page=29", "10 - Synchro_Kay_example.pdf#page=30", "10 - Synchro_Kay_example.pdf#page=32", "10 - Synchro_Kay_example.pdf#page=33"]
 ---
 
 # Stima dei parametri
 
-## Definizione · [[Synchro_Kay_example (1).pdf#page=12|p. 12]], [[Synchro_Kay_example (1).pdf#page=13|13]], [[Synchro_Kay_example (1).pdf#page=15|15]], [[Synchro_Kay_example (1).pdf#page=16|16]]
+## Definizione · [[10 - Synchro_Kay_example.pdf#page=14|p. 14]], [[10 - Synchro_Kay_example.pdf#page=16|p. 16]], [[10 - Synchro_Kay_example.pdf#page=20|p. 20]], [[10 - Synchro_Kay_example.pdf#page=22|p. 22]]
 
 Dato un insieme di $K$ dati $\mathbf y=[y(0),\dots,y(K-1)]$ che dipende da un parametro incognito $\theta$, uno **stimatore** è una funzione dei dati $\hat\theta=g(\mathbf y)$. I dati si descrivono con una **famiglia di pdf** $f(\mathbf y;\theta)$, una per ogni valore del parametro.
 
@@ -15,7 +15,7 @@ Dato un insieme di $K$ dati $\mathbf y=[y(0),\dots,y(K-1)]$ che dipende da un pa
 - **Approccio bayesiano**: $\theta$ è una variabile aleatoria con pdf $f(\theta)$; dati e parametro hanno la pdf congiunta $f(\mathbf y,\theta)=f(\mathbf y\mid\theta)f(\theta)$.
 - **Stima a massima verosimiglianza** (MLE), nel quadro classico: $\hat\theta=\arg\max_\theta f(\mathbf y;\theta)=\arg\max_\theta\log f(\mathbf y;\theta)$. La pdf vista come funzione di $\theta$ a dati fissati è la **funzione di verosimiglianza** $\Lambda_\theta(\mathbf y)$.
 
-## Formule · [[Synchro_Kay_example (1).pdf#page=14|p. 14]], [[Synchro_Kay_example (1).pdf#page=19|19]]–[[Synchro_Kay_example (1).pdf#page=22|22]], [[Synchro_Kay_example (1).pdf#page=24|24]]
+## Formule · [[10 - Synchro_Kay_example.pdf#page=18|p. 18]], [[10 - Synchro_Kay_example.pdf#page=26|p. 26]]–[[10 - Synchro_Kay_example.pdf#page=30|p. 30]], [[10 - Synchro_Kay_example.pdf#page=33|p. 33]]
 
 | Formula | Significato |
 |---|---|
@@ -32,7 +32,7 @@ Simboli: $y(k)$ campioni all'uscita di filtro adattato e campionatore (stessa un
 
 ## Derivazioni
 
-### Derivazione — Media e varianza della media campionaria · [[Synchro_Kay_example (1).pdf#page=14|p. 14]]
+### Derivazione — Media e varianza della media campionaria · [[10 - Synchro_Kay_example.pdf#page=18|p. 18]]
 **Fonte:** la slide dà $E[\hat A]=A$ e $\text{Var}(\hat A)=\sigma^2/K$ senza passaggi.
 **Si parte da:** $y(k)=A+n(k)$, $n(k)$ i.i.d. $\mathcal N(0,\sigma^2)$ ([[media-e-varianza]]).
 
@@ -50,7 +50,7 @@ $$
 
 La media campionaria è anche la MLE di $A$: massimizzare $\sum_k\log\mathcal N(y(k);A,\sigma^2)$ equivale a minimizzare $\sum_k(y(k)-A)^2$, la cui derivata $-2\sum_k(y(k)-A)$ si annulla per $A=\frac1K\sum_ky(k)$ (🧩 osservazione mia, la slide non lo dice).
 
-### Derivazione — Stima training-based · [[Synchro_Kay_example (1).pdf#page=20|p. 20]]
+### Derivazione — Stima training-based · [[10 - Synchro_Kay_example.pdf#page=28|p. 28]]
 **Fonte:** la slide dà il risultato «derivando rispetto ad $A$».
 **Si parte da:** (3) con $f(y(k);A)=\mathcal N(y(k);Ab(k),\sigma^2)$.
 
@@ -67,7 +67,7 @@ $$
 **Sanity check:** senza rumore $y(k)b(k)=Ab^2(k)=A$ per ogni $k$, e la media dà esattamente $A$.
 **Ipotesi:** simboli noti e antipodali ($b^2=1$); rumore gaussiano bianco (campioni indipendenti). Per simboli complessi qualunque (🧩) lo stesso conto con $|y-Ab|^2$ dà $\hat A=\text{Re}\big\{\sum_kb^\ast(k)y(k)\big\}/\sum_k|b(k)|^2$ per $A$ reale.
 
-### Derivazione — Stima blind e funzione tanh · [[Synchro_Kay_example (1).pdf#page=21|p. 21]], [[Synchro_Kay_example (1).pdf#page=22|22]]
+### Derivazione — Stima blind e funzione tanh · [[10 - Synchro_Kay_example.pdf#page=29|p. 29]]–[[10 - Synchro_Kay_example.pdf#page=31|p. 31]]
 **Fonte:** la slide scrive «it can be shown» e dà l'equazione trascendente.
 **Si parte da:** la miscela (7) ([[probabilita-totale-e-bayes]]).
 
@@ -90,12 +90,12 @@ $$
 **Ipotesi:** simboli indipendenti ed equiprobabili, rumore gaussiano di varianza $\sigma^2$ **nota** (serve nella tanh: è la «PSD del disturbo» citata nelle conclusioni della slide 20).
 
 ![[grafico-l13-verosimiglianza-blind.png]]
-*🧩 Grafico mio (script `output/grafici/genera_grafici_lezioni13_14.py`). A sinistra la miscela (7) di p. 22 con $A=1$, $\sigma^2=0.25$: due gaussiane di peso ½ centrate in $\pm A$. A destra la log-verosimiglianza di 200 campioni simulati in funzione dell'$A$ di prova: con questo SNR la curva blind e quella training hanno lo stesso massimo, e l'iterazione di punto fisso della tanh converge allo stesso $\hat A$.*
+*🧩 Grafico mio (script `output/grafici/genera_grafici_lezioni13_14.py`). A sinistra la miscela (7) di p. 30 con $A=1$, $\sigma^2=0.25$: due gaussiane di peso ½ centrate in $\pm A$. A destra la log-verosimiglianza di 200 campioni simulati in funzione dell'$A$ di prova: con questo SNR la curva blind e quella training hanno lo stesso massimo, e l'iterazione di punto fisso della tanh converge allo stesso $\hat A$.*
 
-### Derivazione — Indipendenza e somma dei logaritmi · [[Synchro_Kay_example (1).pdf#page=19|p. 19]]
-Con campioni indipendenti $f(\mathbf y;A)=\prod_kf(y(k);A)$, e il logaritmo trasforma il prodotto in somma: $\log f(\mathbf y;A)=\sum_k\log f(y(k);A)$. Il logaritmo è crescente, quindi non sposta il massimo. Lo annotano gli appunti di p. 19.
+### Derivazione — Indipendenza e somma dei logaritmi · [[10 - Synchro_Kay_example.pdf#page=26|p. 26]]
+Con campioni indipendenti $f(\mathbf y;A)=\prod_kf(y(k);A)$, e il logaritmo trasforma il prodotto in somma: $\log f(\mathbf y;A)=\sum_k\log f(y(k);A)$. Il logaritmo è crescente, quindi non sposta il massimo. Lo annotano gli appunti di p. 26.
 
-### Derivazione — Verosimiglianza della segnalazione M-aria (8) · [[Synchro_Kay_example (1).pdf#page=24|p. 24]]
+### Derivazione — Verosimiglianza della segnalazione M-aria (8) · [[10 - Synchro_Kay_example.pdf#page=33|p. 33]]
 **Fonte:** la (8) è data senza passaggi.
 **Si parte da:** $H_k:\ y(t)=s_k(t)+n(t)$, rumore gaussiano complesso con varianza $\sigma^2$ per componente reale; ipotesi ausiliaria $H_0:\ y=n$ come nella [[ricevitore-ottimo-awgn|rivelazione]].
 
@@ -116,7 +116,7 @@ $$
 **Ipotesi:** rumore gaussiano bianco complesso, circolare, indipendente dal segnale; segnali $s_k$ noti al ricevitore.
 **Lettura:** $\arg\max_k\Lambda_k$ equivale a $\arg\min_k\lVert y-s_k\rVert$, cioè decisione a minima distanza; $\text{Re}\langle y,s_k\rangle$ è il correlatore, $-\frac12\lVert s_k\rVert^2$ la correzione per l'energia.
 
-## Spiegazione · [[Synchro_Kay_example (1).pdf#page=17|p. 17]], [[Synchro_Kay_example (1).pdf#page=23|23]], [[Synchro_Kay_example (1).pdf#page=24|24]]
+## Spiegazione · [[10 - Synchro_Kay_example.pdf#page=24|p. 24]], [[10 - Synchro_Kay_example.pdf#page=32|p. 32]]–[[10 - Synchro_Kay_example.pdf#page=33|p. 33]]
 
 - **Rivelazione come stima.** La rivelazione ML della Lezione 9 è una stima ML in cui il parametro (il simbolo trasmesso) può assumere solo $M$ valori: la massimizzazione è un confronto tra $M$ numeri, fatto con un banco di correlatori. Nella stima il parametro è continuo e si massimizza annullando la derivata.
 - **Training (DA) e blind (NDA).** Con il training la stima è semplice e robusta, ma una parte della trasmissione è occupata da simboli noti (perdita di risorse). La stima blind non spreca simboli ma richiede la statistica dei simboli e del rumore ed è più complessa: si risolve un'equazione trascendente (per esempio iterando $\hat A\leftarrow\frac1K\sum y\tanh(\hat Ay/\sigma^2)$).
@@ -133,8 +133,8 @@ Le stime di ampiezza, fase, ritardo e frequenza servono al ricevitore per riport
 - [[phase-locked-loop]]: realizza in modo iterativo la massimizzazione della log-verosimiglianza.
 - [[probabilita-totale-e-bayes]]: la verosimiglianza blind è una probabilità totale.
 
-## Fonti · [[Synchro_Kay_example (1).pdf#page=12|p. 12]]–[[Synchro_Kay_example (1).pdf#page=24|24]]
+## Fonti · [[10 - Synchro_Kay_example.pdf#page=14|p. 14]]–[[10 - Synchro_Kay_example.pdf#page=33|p. 33]]
 
 - [[parameter-estimation-synchronization]]
 
-_Aggiornato: 2026-11-25 — derivazione della verosimiglianza M-aria (8); 2026-11-16 — creazione da ingest Synchro_Kay_example (1).pdf (Lezione 13)_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-25 — derivazione della verosimiglianza M-aria (8); 2026-11-16 — creazione da ingest Synchro_Kay_example (1).pdf (Lezione 13)_

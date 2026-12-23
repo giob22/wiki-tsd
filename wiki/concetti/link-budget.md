@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: media
 prerequisiti: ["parametri-globali-modulazioni", "rumore-in-banda-passante"]
-fonti_pdf: ["Confronto_new.pdf#page=24", "Confronto_new.pdf#page=25", "Confronto_new.pdf#page=26", "Confronto_new.pdf#page=27", "Confronto_new.pdf#page=32", "Confronto_new.pdf#page=33"]
+fonti_pdf: ["09 - Confronto new.pdf#page=26", "09 - Confronto new.pdf#page=27", "09 - Confronto new.pdf#page=28", "09 - Confronto new.pdf#page=29", "09 - Confronto new.pdf#page=34", "09 - Confronto new.pdf#page=35"]
 ---
 
 # Link budget
 
-## Definizione · [[Confronto_new.pdf#page=24|p. 24]], [[Confronto_new.pdf#page=27|27]]
+## Definizione · [[09 - Confronto new.pdf#page=26|p. 26]], [[09 - Confronto new.pdf#page=29|p. 29]]
 
 Il **link budget** è il bilancio delle potenze di un collegamento: parte dalla potenza trasmessa, aggiunge i guadagni d'antenna, sottrae le perdite di propagazione e confronta la potenza ricevuta con la **sensibilità** del ricevitore, cioè la minima potenza ricevuta che garantisce la BER richiesta. Serve a ricavare la potenza trasmessa necessaria o, a potenza fissata, la massima distanza raggiungibile.
 
-## Formule · [[Confronto_new.pdf#page=24|p. 24]]–[[Confronto_new.pdf#page=27|27]]
+## Formule · [[09 - Confronto new.pdf#page=26|p. 26]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 
 | Formula | Significato |
 |---|---|
@@ -28,7 +28,7 @@ Simboli: $k=1.38\cdot10^{-23}$ J/K costante di Boltzmann; $T_0=290$ K temperatur
 
 ## Derivazioni
 
-### Derivazione — Potenza di rumore in dBm · [[Confronto_new.pdf#page=25|p. 25]]
+### Derivazione — Potenza di rumore in dBm · [[09 - Confronto new.pdf#page=27|p. 27]]
 **Fonte:** slide 25 dà $P_n=kT_0\,10^{F/10}\,W$; il valore numerico $-174$ dBm/Hz non è sulle slide.
 
 > 🧩 Derivazione mia, utile per tutti i conti in dB.
@@ -43,7 +43,7 @@ $$
 
 **Sanity check:** con $F=6$ dB e $W=20$ MHz, $10\log_{10}(2\cdot10^7)=73$ dB, quindi $P_n=-174+6+73=-95$ dBm, proprio il valore usato nell'esempio della slide 30 ([[link-budget-wlan]]).
 
-### Derivazione — Sensibilità in dB · [[Confronto_new.pdf#page=24|p. 24]], [[Confronto_new.pdf#page=25|25]]
+### Derivazione — Sensibilità in dB · [[09 - Confronto new.pdf#page=26|p. 26]]–[[09 - Confronto new.pdf#page=27|p. 27]]
 **Fonte:** procedura della slide 24, formule della slide 25.
 
 $$
@@ -56,7 +56,7 @@ $$
 
 La sensibilità è un numero **negativo** in dBm (frazioni di mW): più è negativo, migliore è il ricevitore.
 
-### Derivazione — Friis e path loss in dB · [[Confronto_new.pdf#page=26|p. 26]], [[Confronto_new.pdf#page=27|27]]
+### Derivazione — Friis e path loss in dB · [[09 - Confronto new.pdf#page=28|p. 28]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 **Fonte:** slide 26 (Friis) e 27 (formula del path loss, data senza passaggi).
 
 $$
@@ -71,7 +71,7 @@ $$
 
 **Lettura:** in spazio libero la potenza cala con $R^2$. Raddoppiare la distanza costa $20\log_{10}2\approx6$ dB, quindi ogni 6 dB guadagnati (più potenza, antenne migliori, ricevitore più sensibile) raddoppiano la portata.
 
-## Spiegazione · appunti [[Confronto new.pdf#page=27|p. 27]]–[[Confronto new.pdf#page=29|29]]
+## Spiegazione · [[09 - Confronto new.pdf#page=27|p. 27]]–[[09 - Confronto new.pdf#page=29|p. 29]]
 
 Il link budget porta i concetti astratti della lezione (capacità, $E_b/N_0$, efficienza spettrale) nel mondo delle potenze in dBm e delle distanze in metri. La catena è:
 
@@ -106,8 +106,8 @@ Il link budget porta i concetti astratti della lezione (capacità, $E_b/N_0$, ef
 - [[limite-di-shannon]] — il minimo teorico di $E_b/N_0$, sotto cui nessun link budget può scendere.
 - [[link-budget-wlan]] — l'esempio svolto.
 
-## Fonti · [[Confronto_new.pdf#page=24|p. 24]]–[[Confronto_new.pdf#page=27|27]], [[Confronto_new.pdf#page=32|32]], [[Confronto_new.pdf#page=33|33]]
+## Fonti · [[09 - Confronto new.pdf#page=26|p. 26]]–[[09 - Confronto new.pdf#page=29|p. 29]], [[09 - Confronto new.pdf#page=34|p. 34]]–[[09 - Confronto new.pdf#page=35|p. 35]]
 
 [[parametri-globali-e-capacita]] — Confronto_new.pdf, slide 24–27, 32–33.
 
-_Aggiornato: 2026-11-22 — cos'è un collegamento LOS (e NLOS) e da dove viene il $1/R^2$ di Friis; 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-22 — cos'è un collegamento LOS (e NLOS) e da dove viene il $1/R^2$ di Friis; 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_

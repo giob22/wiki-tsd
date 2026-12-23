@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["modulazione-digitale", "inviluppo-complesso"]
-fonti_pdf: ["Modulazione.pdf#page=2", "Modulazione.pdf#page=4", "Modulazione.pdf#page=6", "Modulazione.pdf#page=8"]
+fonti_pdf: ["07 - Modulazione.pdf#page=2", "07 - Modulazione.pdf#page=4", "07 - Modulazione.pdf#page=6", "07 - Modulazione.pdf#page=8"]
 ---
 
 # Principi di modulazione
 
-## Definizione · [[Modulazione.pdf#page=2|p. 2]]–[[Modulazione.pdf#page=5|5]]
+## Definizione · [[07 - Modulazione.pdf#page=2|p. 2]]–[[07 - Modulazione.pdf#page=5|p. 5]]
 
 Il **modulatore digitale** trasforma una sequenza di bit in una sequenza di forme d'onda trasmissibili. È composto da due stadi in cascata: il **mapper**, che raggruppa i bit in **simboli** (blocchi di $h$ bit, $M=2^h$ valori possibili), e il **generatore di forme d'onda**, che associa a ogni simbolo una delle $M$ forme d'onda disponibili. La corrispondenza può essere **senza memoria** (la forma d'onda dipende solo dal simbolo corrente) o **con memoria** (dipende anche dagli $L$ simboli precedenti).
 
-## Formule · [[Modulazione.pdf#page=2|p. 2]], [[Modulazione.pdf#page=4|p. 4]], [[Modulazione.pdf#page=6|p. 6]]
+## Formule · [[07 - Modulazione.pdf#page=2|p. 2]], [[07 - Modulazione.pdf#page=4|p. 4]], [[07 - Modulazione.pdf#page=6|p. 6]]
 
 | Formula | Significato |
 |---|---|
@@ -27,7 +27,7 @@ Simboli: $b_k$ bit; $h$ bit per simbolo; $T_b$ [s] periodo di bit; $A$ [V] ampie
 
 ## Derivazioni
 
-### Derivazione — Baud rate · [[Modulazione.pdf#page=4|p. 4]]
+### Derivazione — Baud rate · [[07 - Modulazione.pdf#page=4|p. 4]]
 **Fonte:** slide 3.
 
 $$
@@ -40,7 +40,7 @@ $$
 **Numeri** (esempio della slide 4): con $M=8$ ($h=3$) il simbolo dura $3T_b$ e $R_s=R_b/3$.
 **Sanity check:** $M=2$ dà $R_s=R_b$: un simbolo per bit.
 
-### Derivazione — Perché $M$ grande riduce la banda e costa potenza · [[Modulazione.pdf#page=8|p. 8]]–[[Modulazione.pdf#page=11|11]]
+### Derivazione — Perché $M$ grande riduce la banda e costa potenza · [[07 - Modulazione.pdf#page=8|p. 8]]–[[07 - Modulazione.pdf#page=11|p. 11]]
 **Fonte:** slide 6 e appunti p. 9–11, enunciati qualitativi.
 
 > 🧩 Derivazione mia, con i numeri dell'esempio. Impulsi rettangolari di durata $T$ hanno spettro $\propto\text{sinc}^2(fT)$, con primo zero a $1/T$ (appunti p. 11):
@@ -55,7 +55,7 @@ $$
 
 A potenza media fissata, $A^2=3\,\overline{s^2}/(M^2-1)$: con più livelli la distanza tra quelli adiacenti si riduce come $1/\sqrt{M^2-1}$ e il rumore li confonde più facilmente. È il **compromesso potenza-banda**.
 
-## Spiegazione · appunti [[Modulazione.pdf#page=3|p. 3]], [[Modulazione.pdf#page=5|5]], [[Modulazione.pdf#page=9|9]]–[[Modulazione.pdf#page=11|11]]
+## Spiegazione · [[07 - Modulazione.pdf#page=3|p. 3]], [[07 - Modulazione.pdf#page=5|p. 5]], [[07 - Modulazione.pdf#page=9|p. 9]]–[[07 - Modulazione.pdf#page=11|p. 11]]
 
 Il modulatore è il punto in cui i bit diventano segnale. Prima i bit vengono **raggruppati**: con $h$ bit per simbolo si ha un alfabeto di $M=2^h$ simboli, e ne parte uno ogni $T=hT_b$ secondi. Poi ogni simbolo diventa una **forma d'onda**. Il bit rate che entra è «raw»: conta anche i bit di ridondanza della codifica di canale e quelli di protocollo.
 
@@ -77,8 +77,8 @@ Tutte le lezioni successive scelgono costellazioni (PAM, PSK, QAM, FSK) e ne mis
 - [[modulazione-lineare]] — il caso $s(t)=\sum_k\xi_kg_{TX}(t-kT)$, a cui appartiene l'esempio.
 - [[parametri-globali-modulazioni]] — il compromesso potenza-banda in forma quantitativa.
 
-## Fonti · [[Modulazione.pdf#page=2|p. 2]]–[[Modulazione.pdf#page=11|11]]
+## Fonti · [[07 - Modulazione.pdf#page=2|p. 2]]–[[07 - Modulazione.pdf#page=11|p. 11]]
 
 [[principles-of-modulation]] — Modulazione.pdf, slide 2–6 e appunti.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Modulazione.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Modulazione.pdf_

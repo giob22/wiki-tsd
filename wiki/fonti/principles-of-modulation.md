@@ -1,7 +1,7 @@
 ---
 tipo: fonte
 titolo: "Principles of modulation"
-file_raw: "goodnotes/Modulazione.pdf"
+file_raw: "consolidati/07 - Modulazione.pdf"
 pagine: "1-39"
 data_ingest: 2026-11-16
 formato: slide-pdf
@@ -10,11 +10,11 @@ argomenti: ["modulatore digitale", "baud rate", "compromesso potenza-banda", "sp
 
 # Principles of modulation (Lezione 8)
 
-## Sommario · [[Modulazione.pdf#page=1|p. 1]]–[[Modulazione.pdf#page=39|39]]
+## Sommario · [[07 - Modulazione.pdf#page=1|p. 1]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 23 slide in inglese con 16 pagine di appunti presi a lezione (copia GoodNotes, 39 pagine; primo caricamento 16/10). La lezione descrive il modulatore digitale (mapper e generatore di forme d'onda, bit rate «raw», baud rate $R_s=R_b/\log_2M$, modulazione con e senza memoria) e, con l'esempio di Benedetto-Biglieri, il compromesso tra banda, potenza e complessità. Introduce la rappresentazione discreta dei segnali: campioni di Nyquist, gradi di libertà $D=WT_0$, base ortonormale e conservazione dei prodotti scalari (spazio dei segnali). Poi la modulazione lineare $s(t)=\sum_k\xi_kg_{TX}(t-kT)$: codici di linea NRZ/RZ in banda base, I/Q in banda passante, PSK, QAM, PAM con mapping di Gray, PSD $\frac{E[|\xi|^2]}{T}|G_{TX}(f)|^2$. Chiude con la modulazione ortogonale FSK e la spaziatura minima dei toni.
 
-## Punti chiave · [[Modulazione.pdf#page=2|p. 2]]–[[Modulazione.pdf#page=39|39]]
+## Punti chiave · [[07 - Modulazione.pdf#page=2|p. 2]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 1. Modulatore = mapper + generatore; $T=hT_b$, $R_s=R_b/\log_2M$.
 2. Aumentare $M$ riduce la banda ma, a potenza fissa, avvicina i livelli: compromesso potenza-banda; la memoria smussa le transizioni e stringe lo spettro.
@@ -47,4 +47,4 @@ argomenti: ["modulatore digitale", "baud rate", "compromesso potenza-banda", "sp
 - Scrivere la PSD di un segnale modulato linearmente e commentarla.
 - Definire la modulazione ortogonale FSK e ricavare la spaziatura minima tra i toni.
 
-_Aggiornato: 2026-11-19 — revisione pagina per pagina: segnalato l'errore nella figura della slide 5; 2026-11-16 — creazione da ingest Modulazione.pdf_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-19 — revisione pagina per pagina: segnalato l'errore nella figura della slide 5; 2026-11-16 — creazione da ingest Modulazione.pdf_

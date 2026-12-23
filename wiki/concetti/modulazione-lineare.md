@@ -2,12 +2,12 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["principi-di-modulazione", "spazio-dei-segnali", "upconversion-e-downconversion", "densita-spettrale-di-potenza"]
-fonti_pdf: ["Modulazione.pdf#page=23", "Modulazione.pdf#page=26", "Modulazione.pdf#page=28", "Modulazione.pdf#page=30", "Modulazione.pdf#page=31", "Modulazione.pdf#page=33", "Modulazione.pdf#page=34", "Modulazione.pdf#page=36"]
+fonti_pdf: ["07 - Modulazione.pdf#page=23", "07 - Modulazione.pdf#page=26", "07 - Modulazione.pdf#page=28", "07 - Modulazione.pdf#page=30", "07 - Modulazione.pdf#page=31", "07 - Modulazione.pdf#page=33", "07 - Modulazione.pdf#page=34", "07 - Modulazione.pdf#page=36"]
 ---
 
 # Modulazione lineare
 
-## Definizione · [[Modulazione.pdf#page=23|p. 23]]
+## Definizione · [[07 - Modulazione.pdf#page=23|p. 23]]
 
 Una modulazione è **lineare** quando l'inviluppo complesso trasmesso è una somma di copie traslate di un unico impulso, pesate dai simboli:
 
@@ -15,7 +15,7 @@ $$s(t)=\sum_{k=-\infty}^{+\infty}\xi_k\,g_{TX}(t-kT)$$
 
 $\xi_k$ sono i simboli (valori di una **costellazione**, inviati a rate $1/T$), $g_{TX}(t)$ è un impulso deterministico in banda base. In banda base fisica i simboli sono reali (**codici di linea**: NRZ, RZ, PAM); in banda passante sono complessi e si dispongono su un piano (PSK, QAM).
 
-## Formule · [[Modulazione.pdf#page=28|p. 28]]–[[Modulazione.pdf#page=36|36]]
+## Formule · [[07 - Modulazione.pdf#page=28|p. 28]]–[[07 - Modulazione.pdf#page=36|p. 36]]
 
 | Formula | Significato |
 |---|---|
@@ -32,7 +32,7 @@ Simboli: $T$ [s] periodo di simbolo; $A$ ampiezza; $d$ distanza tra livelli PAM;
 
 ## Derivazioni
 
-### Derivazione — PSD di un segnale modulato linearmente · [[Modulazione.pdf#page=36|p. 36]]
+### Derivazione — PSD di un segnale modulato linearmente · [[07 - Modulazione.pdf#page=36|p. 36]]
 **Fonte:** la slide 20 dà il risultato («it can be proven»); gli appunti ricordano $E[\xi_k\xi_{k-m}^\ast]=\sigma_\xi^2\delta(m)+\lvert\mu_\xi\rvert^2$. Il calcolo è lo stesso dell'esempio della Lezione 6 ([[calcolo-densita-spettrale]]).
 
 > 🧩 Derivazione mia (con un ritardo casuale uniforme che rende il processo WSS, come in [[densita-spettrale-di-potenza]]).
@@ -49,7 +49,7 @@ $$
 **Numeri:** impulso rettangolare di durata $T$ e ampiezza 1, $G_{TX}(f)=T\,\text{sinc}(fT)$, quindi $S_{ss}(f)=E[\lvert\xi\rvert^2]\,T\,\text{sinc}^2(fT)$: primo zero in $f=1/T$, come nella figura della slide.
 **Ipotesi:** simboli i.i.d. a **media nulla**; con media non nulla si aggiungono righe spettrali.
 
-### Derivazione — Componenti I/Q della PSK · [[Modulazione.pdf#page=30|p. 30]], [[Modulazione.pdf#page=31|31]]
+### Derivazione — Componenti I/Q della PSK · [[07 - Modulazione.pdf#page=30|p. 30]]–[[07 - Modulazione.pdf#page=31|p. 31]]
 **Fonte:** eq. (1)–(4).
 
 $$
@@ -60,7 +60,7 @@ s_s(t)&=\sum_k\text{Im}(A\,\xi_k)\,g_{TX}(t-kT)=A\sum_k\sin(\Phi_k)\,g_{TX}(t-kT
 \end{aligned}
 $$
 
-### Derivazione — Livelli PAM · [[Modulazione.pdf#page=34|p. 34]]
+### Derivazione — Livelli PAM · [[07 - Modulazione.pdf#page=34|p. 34]]
 **Fonte:** slide 18.
 
 $$
@@ -69,7 +69,7 @@ $$
 
 Livelli adiacenti distano $a_{i+1}-a_i=d$; i livelli sono simmetrici attorno a 0 (baricentro nell'origine, quindi energia minima per la distanza data).
 
-## Spiegazione · appunti [[Modulazione.pdf#page=24|p. 24]], [[Modulazione.pdf#page=25|25]], [[Modulazione.pdf#page=27|27]], [[Modulazione.pdf#page=32|32]]
+## Spiegazione · [[07 - Modulazione.pdf#page=24|p. 24]]–[[07 - Modulazione.pdf#page=25|p. 25]], [[07 - Modulazione.pdf#page=27|p. 27]], [[07 - Modulazione.pdf#page=32|p. 32]]
 
 Nella modulazione lineare il segnale è costruito come un treno di impulsi tutti uguali, ciascuno moltiplicato per il simbolo del suo intervallo. Due scelte lo definiscono: l'**impulso** $g_{TX}$, che fissa la forma dello spettro, e la **costellazione**, che fissa dove stanno i simboli.
 
@@ -97,8 +97,8 @@ Nella modulazione lineare il segnale è costruito come un treno di impulsi tutti
 - [[modulazione-ortogonale]] — l'alternativa non lineare (FSK).
 - [[probabilita-errore-m-aria]] — prestazioni di QPSK e 16-QAM.
 
-## Fonti · [[Modulazione.pdf#page=23|p. 23]]–[[Modulazione.pdf#page=37|37]]
+## Fonti · [[07 - Modulazione.pdf#page=23|p. 23]]–[[07 - Modulazione.pdf#page=37|p. 37]]
 
 [[principles-of-modulation]] — Modulazione.pdf, slide 11–21 e appunti.
 
-_Aggiornato: 2026-11-19 — derivazione I/Q della PSK resa coerente con la slide ($\xi_k=e^{j\Phi_k}$ di modulo 1 e fattore $A$ separato); 2026-11-16 — creazione da ingest Modulazione.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-19 — derivazione I/Q della PSK resa coerente con la slide ($\xi_k=e^{j\Phi_k}$ di modulo 1 e fattore $A$ separato); 2026-11-16 — creazione da ingest Modulazione.pdf_

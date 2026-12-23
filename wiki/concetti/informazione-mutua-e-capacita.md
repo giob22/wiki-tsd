@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["coppie-di-variabili-aleatorie", "rumore-in-banda-passante", "processo-gaussiano"]
-fonti_pdf: ["Confronto_new.pdf#page=3", "Confronto_new.pdf#page=4", "Confronto_new.pdf#page=5", "Confronto_new.pdf#page=6", "Confronto_new.pdf#page=7", "Confronto_new.pdf#page=8", "Confronto_new.pdf#page=9"]
+fonti_pdf: ["09 - Confronto new.pdf#page=3", "09 - Confronto new.pdf#page=4", "09 - Confronto new.pdf#page=6", "09 - Confronto new.pdf#page=7", "09 - Confronto new.pdf#page=8", "09 - Confronto new.pdf#page=9", "09 - Confronto new.pdf#page=10"]
 ---
 
 # Informazione mutua e capacità di canale
 
-## Definizione · [[Confronto_new.pdf#page=3|p. 3]]–[[Confronto_new.pdf#page=7|7]]
+## Definizione · [[09 - Confronto new.pdf#page=3|p. 3]]–[[09 - Confronto new.pdf#page=8|p. 8]]
 
 L'**informazione mutua** $I(X;Y)$ tra l'ingresso $X$ e l'uscita $Y$ di un canale senza memoria è la quantità media di informazione che l'osservazione di $Y$ fornisce su $X$, cioè la riduzione media dell'incertezza su $X$ dovuta all'osservazione dell'uscita. La **capacità** $C$ è il massimo dell'informazione mutua al variare della distribuzione dell'ingresso. Per il **secondo teorema di Shannon** è la massima velocità a cui si può trasmettere con probabilità d'errore piccola a piacere, senza vincoli di complessità o ritardo.
 
-## Formule · [[Confronto_new.pdf#page=4|p. 4]]–[[Confronto_new.pdf#page=9|9]]
+## Formule · [[09 - Confronto new.pdf#page=4|p. 4]]–[[09 - Confronto new.pdf#page=10|p. 10]]
 
 | Formula | Significato |
 |---|---|
@@ -28,7 +28,7 @@ Simboli: $p(x,y)$ distribuzione congiunta di ingresso e uscita, $p(x)$ e $p(y)$ 
 
 ## Derivazioni
 
-### Derivazione — Informazione mutua ed entropie · [[Confronto_new.pdf#page=5|p. 5]]
+### Derivazione — Informazione mutua ed entropie · [[09 - Confronto new.pdf#page=5|p. 5]]–[[09 - Confronto new.pdf#page=6|p. 6]]
 **Fonte:** la slide dà il risultato «usando $p(x,y)=p(y\mid x)p(x)$».
 **Si parte da:** la definizione di $I(X;Y)$ e dalle entropie $H(Y)=-\sum_yp(y)\log_2p(y)$, $H(Y\mid X)=-\sum_{x,y}p(x,y)\log_2p(y\mid x)$.
 
@@ -46,13 +46,13 @@ Scrivendo invece $p(x,y)=p(x\mid y)\,p(y)$ gli stessi passaggi danno $I(X;Y)=H(X
 **Sanity check:** canale perfetto $Y=X$: $H(X\mid Y)=0$ e $I=H(X)$, tutta l'informazione passa. Canale inutile ($Y$ indipendente da $X$): $H(X\mid Y)=H(X)$ e $I=0$.
 **Ipotesi:** canale senza memoria, variabili discrete (per variabili continue le somme diventano integrali).
 
-### Derivazione — Simmetria e indipendenza · [[Confronto_new.pdf#page=4|p. 4]]
+### Derivazione — Simmetria e indipendenza · [[09 - Confronto new.pdf#page=4|p. 4]]
 **Fonte:** proprietà enunciate senza passaggi.
 
 - **Simmetria.** Nella definizione $x$ e $y$ compaiono in modo simmetrico: $p(x,y)=p(y,x)$ e il denominatore $p(x)p(y)$ non cambia scambiandoli, quindi $I(X;Y)=I(Y;X)$.
 - **Indipendenza.** Se $p(x,y)=p(x)\,p(y)$, ogni logaritmo vale $\log_21=0$ e quindi $I(X;Y)=0$: osservare $Y$ non dice nulla su $X$.
 
-### Derivazione — Banda contro potenza nella capacità AWGN · [[Confronto_new.pdf#page=9|p. 9]]
+### Derivazione — Banda contro potenza nella capacità AWGN · [[09 - Confronto new.pdf#page=10|p. 10]]
 **Fonte:** la slide afferma che per aumentare molto la capacità conviene spesso aumentare la banda piuttosto che solo la potenza.
 
 > 🧩 Derivazione mia: confronto a SNR alto ($\gamma\gg1$, quindi $\log_2(1+\gamma)\approx\log_2\gamma$).
@@ -76,7 +76,7 @@ usando $\log_2(1+\epsilon)\approx\epsilon\log_2e$ per $\epsilon\to0$. Da questo 
 
 **Ipotesi:** canale AWGN, potenza media $P$ fissata.
 
-## Spiegazione · appunti [[Confronto new.pdf#page=4|p. 4]]–[[Confronto new.pdf#page=10|10]]
+## Spiegazione · [[09 - Confronto new.pdf#page=4|p. 4]]–[[09 - Confronto new.pdf#page=10|p. 10]]
 
 Si parte da una domanda pratica: dato un canale rumoroso, quanto velocemente si può trasmettere senza sbagliare? Shannon risponde con un numero, la **capacità**, che non dipende dalla modulazione scelta ma solo dal canale.
 
@@ -111,8 +111,8 @@ La capacità è il **riferimento assoluto** con cui si misurano tutte le modulaz
 - [[coppie-di-variabili-aleatorie]] — distribuzioni congiunte, marginali e condizionate usate nella definizione.
 - [[processo-gaussiano]] — il rumore del canale AWGN.
 
-## Fonti · [[Confronto_new.pdf#page=3|p. 3]]–[[Confronto_new.pdf#page=9|9]]
+## Fonti · [[09 - Confronto new.pdf#page=3|p. 3]]–[[09 - Confronto new.pdf#page=10|p. 10]]
 
 [[parametri-globali-e-capacita]] — Confronto_new.pdf, slide 3–9.
 
-_Aggiornato: 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_

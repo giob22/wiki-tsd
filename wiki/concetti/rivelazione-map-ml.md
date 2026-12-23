@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["spazio-dei-segnali", "processo-gaussiano", "probabilita-totale-e-bayes"]
-fonti_pdf: ["Detection.pdf#page=1", "Detection.pdf#page=10", "Detection.pdf#page=11", "Detection.pdf#page=12", "Detection.pdf#page=13", "Detection.pdf#page=14"]
+fonti_pdf: ["08 - Detection.pdf#page=1", "08 - Detection.pdf#page=10", "08 - Detection.pdf#page=11", "08 - Detection.pdf#page=12", "08 - Detection.pdf#page=13", "08 - Detection.pdf#page=14"]
 ---
 
 # Rivelazione: criteri MAP e ML
 
-## Definizione · [[Detection.pdf#page=10|p. 10]]–[[Detection.pdf#page=12|12]]
+## Definizione · [[08 - Detection.pdf#page=10|p. 10]]–[[08 - Detection.pdf#page=12|p. 12]]
 
 La **rivelazione** (detection) simbolo a simbolo è il problema di decidere quale tra le $M$ forme d'onda possibili è stata trasmessa, osservando il segnale ricevuto $r(t)=s(t;\xi)+n(t)$ in un intervallo di simbolo, con $n(t)$ rumore AWGN. Proiettando $r(t)$ su una base ortonormale il problema diventa un **test di ipotesi** su vettori. La regola che minimizza la probabilità d'errore è il criterio **MAP** (massima probabilità a posteriori); con simboli equiprobabili diventa il criterio **ML** (massima verosimiglianza).
 
-## Formule · [[Detection.pdf#page=11|p. 11]]–[[Detection.pdf#page=14|14]]
+## Formule · [[08 - Detection.pdf#page=11|p. 11]]–[[08 - Detection.pdf#page=14|p. 14]]
 
 | Formula | Significato |
 |---|---|
@@ -28,8 +28,8 @@ Simboli: $p=P(m_1)$, $q=P(m_0)$ probabilità a priori; $E_s$ [J] energia del seg
 
 ## Derivazioni
 
-### Derivazione — Proiezioni del rumore bianco · [[Detection.pdf#page=11|p. 11]], [[Detection.pdf#page=3|p. 3]]
-**Fonte:** dispense p. 3 e appunti p. 3.
+### Derivazione — Proiezioni del rumore bianco · [[08 - Detection.pdf#page=3|p. 3]], [[08 - Detection.pdf#page=11|p. 11]]
+**Fonte:** dispense a p. 11 e appunti p. 3.
 
 $$
 \begin{aligned}
@@ -41,8 +41,8 @@ $$
 
 Le $n_i$ sono combinazioni lineari di un processo gaussiano, quindi congiuntamente gaussiane; essendo incorrelate sono **indipendenti** ([[processo-gaussiano]]).
 
-### Derivazione — Criterio MAP (I.3)–(I.4) · [[Detection.pdf#page=12|p. 12]], [[Detection.pdf#page=4|p. 4]]
-**Fonte:** dispense p. 4 e appunti p. 4.
+### Derivazione — Criterio MAP (I.3)–(I.4) · [[08 - Detection.pdf#page=4|p. 4]], [[08 - Detection.pdf#page=12|p. 12]]
+**Fonte:** dispense a p. 12 e appunti p. 4.
 
 $$
 \begin{aligned}
@@ -55,8 +55,8 @@ $$
 
 Per renderla minima si mette in $Z_1$ ogni punto in cui l'integranda è positiva: $p\,f_{\mathbf r\mid H_1}>q\,f_{\mathbf r\mid H_0}$, cioè $\frac{f_{\mathbf r\mid H_1}}{f_{\mathbf r\mid H_0}}>\frac qp$. Per Bayes $p\,f_{\mathbf r\mid H_1}\propto P(H_1\mid\mathbf r)$: si sceglie l'ipotesi con la **probabilità a posteriori** maggiore, da cui il nome MAP.
 
-### Derivazione — Teorema dell'irrilevanza (I.5) · [[Detection.pdf#page=12|p. 12]], [[Detection.pdf#page=4|p. 4]]
-**Fonte:** dispense p. 4 e appunti p. 4.
+### Derivazione — Teorema dell'irrilevanza (I.5) · [[08 - Detection.pdf#page=4|p. 4]], [[08 - Detection.pdf#page=12|p. 12]]
+**Fonte:** dispense a p. 12 e appunti p. 4.
 
 $$
 \frac{f_{\mathbf r_N\mid H_1}}{f_{\mathbf r_N\mid H_0}}=\frac{f_{r_1\mid H_1}(r_1)\,f_{n_2}(r_2)\cdots f_{n_N}(r_N)}{f_{r_1\mid H_0}(r_1)\,f_{n_2}(r_2)\cdots f_{n_N}(r_N)}=\frac{f_{r_1\mid H_1}(r_1)}{f_{r_1\mid H_0}(r_1)}
@@ -64,8 +64,8 @@ $$
 
 Le componenti sono indipendenti e, da $i=2$ in poi, sono solo rumore con la stessa pdf nelle due ipotesi: i fattori si semplificano. $(r_2,\dots,r_N)$ sono irrilevanti, $r_1$ è la **statistica sufficiente**.
 
-### Derivazione — Rapporto di verosimiglianza gaussiano (I.8)–(I.9) · [[Detection.pdf#page=12|p. 12]], [[Detection.pdf#page=13|13]], [[Detection.pdf#page=5|p. 5]]
-**Fonte:** dispense p. 4–5 e appunti p. 5.
+### Derivazione — Rapporto di verosimiglianza gaussiano (I.8)–(I.9) · [[08 - Detection.pdf#page=5|p. 5]], [[08 - Detection.pdf#page=12|p. 12]]–[[08 - Detection.pdf#page=13|p. 13]]
+**Fonte:** dispense a p. 12–13 e appunti p. 5.
 
 $$
 \begin{aligned}
@@ -76,8 +76,8 @@ $$
 \end{aligned}
 $$
 
-### Derivazione — Rapporto di verosimiglianza M-ario (II.9)–(II.11) · [[Detection.pdf#page=14|p. 14]], [[Detection.pdf#page=15|15]], [[Detection.pdf#page=7|p. 7]]
-**Fonte:** dispense p. 6–7 e appunti p. 7.
+### Derivazione — Rapporto di verosimiglianza M-ario (II.9)–(II.11) · [[08 - Detection.pdf#page=7|p. 7]], [[08 - Detection.pdf#page=14|p. 14]]–[[08 - Detection.pdf#page=15|p. 15]]
+**Fonte:** dispense a p. 14–15 e appunti p. 7.
 
 $$
 \begin{aligned}
@@ -88,7 +88,7 @@ $$
 \end{aligned}
 $$
 
-## Spiegazione · appunti [[Detection.pdf#page=2|p. 2]]–[[Detection.pdf#page=7|7]]
+## Spiegazione · [[08 - Detection.pdf#page=2|p. 2]]–[[08 - Detection.pdf#page=7|p. 7]]
 
 Il ricevitore vede una forma d'onda rumorosa e deve indovinare il simbolo. Il ragionamento segue tre passi.
 
@@ -110,8 +110,8 @@ Il ricevitore vede una forma d'onda rumorosa e deve indovinare il simbolo. Il ra
 - [[rumore-in-banda-passante]] — perché il rumore bianco è un modello lecito se il ricevitore filtra.
 - [[ricevitore-ottimo-awgn]] — come si realizza il criterio ML.
 
-## Fonti · [[Detection.pdf#page=1|p. 1]]–[[Detection.pdf#page=7|7]], [[Detection.pdf#page=10|10]]–[[Detection.pdf#page=15|15]]
+## Fonti · [[08 - Detection.pdf#page=1|p. 1]]–[[08 - Detection.pdf#page=7|p. 7]], [[08 - Detection.pdf#page=10|p. 10]]–[[08 - Detection.pdf#page=15|p. 15]]
 
-[[elementi-teoria-rivelazione]] — Detection.pdf, dispense p. 1–7 e appunti.
+[[elementi-teoria-rivelazione]] — dispense e appunti sulla rivelazione.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Detection.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Detection.pdf_

@@ -2,18 +2,18 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["interferenza-intersimbolica", "teorema-del-campionamento", "parametri-globali-modulazioni"]
-fonti_pdf: ["signaling_bandlimited_channel_NEW.pdf#page=14", "signaling_bandlimited_channel_NEW.pdf#page=15", "signaling_bandlimited_channel_NEW.pdf#page=16", "signaling_bandlimited_channel_NEW.pdf#page=17", "signaling_bandlimited_channel_NEW.pdf#page=18", "signaling_bandlimited_channel_NEW.pdf#page=22", "signaling_bandlimited_channel_NEW.pdf#page=25", "signaling_bandlimited_channel_NEW.pdf#page=26", "signaling_bandlimited_channel_NEW.pdf#page=27", "signaling_bandlimited_channel_NEW.pdf#page=29", "signaling_bandlimited_channel_NEW.pdf#page=30", "signaling_bandlimited_channel_NEW.pdf#page=31", "signaling_bandlimited_channel_NEW.pdf#page=32"]
+fonti_pdf: ["11 - signaling_bandlimited_channel_NEW.pdf#page=15", "11 - signaling_bandlimited_channel_NEW.pdf#page=17", "11 - signaling_bandlimited_channel_NEW.pdf#page=18", "11 - signaling_bandlimited_channel_NEW.pdf#page=19", "11 - signaling_bandlimited_channel_NEW.pdf#page=20", "11 - signaling_bandlimited_channel_NEW.pdf#page=25", "11 - signaling_bandlimited_channel_NEW.pdf#page=28", "11 - signaling_bandlimited_channel_NEW.pdf#page=29", "11 - signaling_bandlimited_channel_NEW.pdf#page=30", "11 - signaling_bandlimited_channel_NEW.pdf#page=32", "11 - signaling_bandlimited_channel_NEW.pdf#page=33", "11 - signaling_bandlimited_channel_NEW.pdf#page=36", "11 - signaling_bandlimited_channel_NEW.pdf#page=38"]
 ---
 
 # Criterio di Nyquist e coseno rialzato
 
-## Definizione · [[signaling_bandlimited_channel_NEW.pdf#page=14|p. 14]], [[signaling_bandlimited_channel_NEW.pdf#page=15|15]], [[signaling_bandlimited_channel_NEW.pdf#page=17|17]] · appunti [[signaling_bandlimited_channel.pdf#page=14|p. 14]]
+## Definizione · [[11 - signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=17|p. 17]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=19|p. 19]]
 
 Il **criterio di Nyquist** è la condizione sull'impulso complessivo $p(t)=g\ast h\ast c$ perché l'ISI sia nulla negli istanti di campionamento: $p(kT)=1$ per $k=0$ e $0$ per $k\neq0$. Un impulso che lo soddisfa è un **impulso di Nyquist**; ce ne sono infiniti. In frequenza la condizione è che le repliche di $P(f)$ traslate di multipli di $R_s=1/T$ sommino a una costante: $\sum_kP(f-kR_s)=T$.
 
 Con ISI nulla, la rivelazione simbolo per simbolo, ottima in AWGN, resta ottima anche sul canale a banda limitata.
 
-## Formule · [[signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]]–[[signaling_bandlimited_channel_NEW.pdf#page=18|18]], [[signaling_bandlimited_channel_NEW.pdf#page=25|25]]–[[signaling_bandlimited_channel_NEW.pdf#page=27|27]], [[signaling_bandlimited_channel_NEW.pdf#page=31|31]], [[signaling_bandlimited_channel_NEW.pdf#page=32|32]] · appunti [[signaling_bandlimited_channel.pdf#page=18|p. 18]]
+## Formule · [[11 - signaling_bandlimited_channel_NEW.pdf#page=17|p. 17]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=20|p. 20]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]
 
 | Formula | Significato |
 |---|---|
@@ -33,7 +33,7 @@ Simboli: $T$ [s] periodo di simbolo; $R_s=1/T$ [simboli/s]; $W_N$ [Hz]; $\alpha$
 
 ## Derivazioni
 
-### Derivazione — Dal tempo alla frequenza (6) · [[signaling_bandlimited_channel_NEW.pdf#page=16|p. 16]], [[signaling_bandlimited_channel_NEW.pdf#page=17|17]]
+### Derivazione — Dal tempo alla frequenza (6) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=18|p. 18]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=19|p. 19]]
 **Fonte:** la slide scrive «taking the Fourier transform of both sides of (16)»: il numero è un refuso, si trasforma l'uguaglianza appena scritta.
 **Si parte da:** (4) con $k=0$ e il treno di delta (5) ([[teorema-del-campionamento]]).
 
@@ -48,7 +48,7 @@ $$
 
 **Lettura:** è la stessa matematica del campionamento: campionare $p(t)$ ogni $T$ crea repliche dello spettro ogni $1/T$, e chiedere che i campioni siano «una delta» equivale a chiedere che le repliche sommino a una costante.
 
-### Derivazione — Impulso ideale e banda minima · [[signaling_bandlimited_channel_NEW.pdf#page=18|p. 18]]–[[signaling_bandlimited_channel_NEW.pdf#page=21|21]] · appunti [[signaling_bandlimited_channel.pdf#page=18|p. 18]]
+### Derivazione — Impulso ideale e banda minima · [[11 - signaling_bandlimited_channel_NEW.pdf#page=20|p. 20]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=24|p. 24]]
 
 $$
 \begin{aligned}
@@ -59,9 +59,9 @@ p(kT)&=\frac{\sin(\pi k)}{\pi k}=0\ (k\neq0),\quad p(0)=1 && \text{zeri nei mult
 \end{aligned}
 $$
 
-**Perché è la banda minima (🧩):** se $P(f)$ fosse nullo oltre una frequenza $W<\frac1{2T}$, le repliche distanti $1/T>2W$ lascerebbero buchi in cui la somma vale 0, e la (6) non potrebbe valere. Quindi $W_N=\frac1{2T}$ è la banda più piccola compatibile con ISI nulla (appunti di p. 18: soddisfa il criterio con la minima occupazione di banda).
+**Perché è la banda minima (🧩):** se $P(f)$ fosse nullo oltre una frequenza $W<\frac1{2T}$, le repliche distanti $1/T>2W$ lascerebbero buchi in cui la somma vale 0, e la (6) non potrebbe valere. Quindi $W_N=\frac1{2T}$ è la banda più piccola compatibile con ISI nulla (appunti di p. 20: soddisfa il criterio con la minima occupazione di banda).
 
-### Derivazione — Errore di timing con la sinc · [[signaling_bandlimited_channel_NEW.pdf#page=22|p. 22]]–[[signaling_bandlimited_channel_NEW.pdf#page=24|24]]
+### Derivazione — Errore di timing con la sinc · [[11 - signaling_bandlimited_channel_NEW.pdf#page=25|p. 25]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=27|p. 27]]
 **Fonte:** la slide dice che la serie dell'ISI «può divergere».
 
 > 🧩 Derivazione mia:
@@ -79,7 +79,7 @@ Con il coseno rialzato le code decrescono come $1/|t|^3$ (sinc per $1/|t|^2$) e 
 ![[grafico-l14-errore-timing.png]]
 *🧩 Grafico mio. ISI di caso peggiore per un errore di timing del 10% di $T$, in funzione del numero di simboli interferenti considerati per lato (scala logaritmica). Con la sinc (blu) cresce come $\ln N$ senza fermarsi; con il coseno rialzato $\alpha=0.5$ (arancio) si stabilizza dopo pochi simboli.*
 
-### Derivazione — Il coseno rialzato soddisfa la (10) · [[signaling_bandlimited_channel_NEW.pdf#page=25|p. 25]], [[signaling_bandlimited_channel_NEW.pdf#page=26|26]]
+### Derivazione — Il coseno rialzato soddisfa la (10) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=29|p. 29]]
 > 🧩 Verifica mia, per $0<f<\frac1{2T}$ nella zona di roll-off; pongo $x=f-\frac1{2T}\in\big[-\frac{\alpha}{2T},0\big]$.
 
 $$
@@ -92,7 +92,7 @@ $$
 
 Nella parte piatta $P(f)=T$ e le repliche sono nulle. Il roll-off è **antisimmetrico** attorno a $\frac1{2T}$, dove vale $T/2$: quello che una replica perde l'altra lo aggiunge.
 
-### Derivazione — Impulso a coseno rialzato · [[signaling_bandlimited_channel_NEW.pdf#page=27|p. 27]], [[signaling_bandlimited_channel_NEW.pdf#page=29|29]]
+### Derivazione — Impulso a coseno rialzato · [[11 - signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]
 **Fonte:** la slide dà $p(t)$ senza calcolo.
 > 🧩 Derivazione mia, con un trucco: lo spettro a coseno rialzato è la convoluzione del rettangolo ideale con un mezzo coseno di area 1, $P(f)=T\,\text{rect}(fT)\ast h(f)$, con $h(f)=\frac{a}{2}\cos(af)$ per $|f|\le\frac{\pi}{2a}$ e $a=\pi T/\alpha$ (area: $\frac a2\cdot\frac2a=1$; larghezza $\pi/a=\alpha/T$, cioè tutta la zona di roll-off). La convoluzione nel dominio della frequenza è un prodotto nel tempo:
 
@@ -110,9 +110,9 @@ $$
 **Sanity check:** con $\alpha=0$ il secondo fattore vale 1 e si ritrova la sinc ideale; $p(0)=1$ (area di $P$ pari a $T\cdot\frac1T=1$); il fattore $\frac{1}{1-(2\alpha t/T)^2}$ decresce come $1/t^2$, come dice la slide. In $t=\pm\frac{T}{2\alpha}$ numeratore e denominatore si annullano insieme e il limite è finito ($\frac\pi4\text{sinc}\frac1{2\alpha}$).
 
 ![[grafico-l14-coseno-rialzato.png]]
-*🧩 Grafico mio (formule di p. 26–27). A sinistra lo spettro: piatto fino a $\frac{1-\alpha}{2T}$, nullo oltre $\frac{1+\alpha}{2T}$, sempre $T/2$ in $\frac{1}{2T}$. A destra l'impulso: tutti si annullano nei multipli di $T$, ma con $\alpha$ grande le code sono molto più basse. Corrisponde alla figura di p. 28.*
+*🧩 Grafico mio (formule di p. 29–30). A sinistra lo spettro: piatto fino a $\frac{1-\alpha}{2T}$, nullo oltre $\frac{1+\alpha}{2T}$, sempre $T/2$ in $\frac{1}{2T}$. A destra l'impulso: tutti si annullano nei multipli di $T$, ma con $\alpha$ grande le code sono molto più basse. Corrisponde alla figura di p. 31.*
 
-### Derivazione — Filtri a radice di coseno rialzato · [[signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]], [[signaling_bandlimited_channel_NEW.pdf#page=31|31]]
+### Derivazione — Filtri a radice di coseno rialzato · [[11 - signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]]
 **Fonte:** slide 31 della versione aggiornata. Si sceglie il filtro di ricezione **adattato** a quello di trasmissione, $c(t)=g^\ast(-t)$, e si chiede che la cascata dei due sia un coseno rialzato.
 
 $$
@@ -130,12 +130,12 @@ $p_{RC}(t)$ è un impulso di Nyquist; il solo impulso RRC $g(t)$ **no**.
 
 > 🧩 Perché $g(t)$ da solo non è di Nyquist: la (6) chiede che le repliche di $G(f)=\sqrt{P_{RC}(f)}$ sommino a una costante. Nella zona di roll-off due repliche si sovrappongono: per il coseno rialzato $P_{RC}(f)+P_{RC}(f-\frac1T)=T$, ma per le radici $\sqrt{P_{RC}(f)}+\sqrt{P_{RC}(f-\frac1T)}$ non è costante (a $f=\frac1{2T}$ ciascuna vale $\sqrt{T/2}$ e la somma $\sqrt{2T}$, mentre nella parte piatta si ha $\sqrt T$). Quindi $g(t)$ ha ISI propria; l'ISI sparisce solo dopo il filtro di ricezione.
 
-### Derivazione — Banda effettiva · [[signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]
+### Derivazione — Banda effettiva · [[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]
 **Si parte da:** $\eta_B=R_b/W$ ([[parametri-globali-modulazioni]]).
 
 > 🧩 Numeri miei: QPSK (bidimensionale, $M=4$) a $R_b=10$ Mbit/s ha $\eta_B=\log_24=2$ bit/s/Hz, quindi $W=R_b/\eta_B=5$ MHz attorno alla portante senza eccesso di banda (è la banda bilatera dell'inviluppo, $2W_N=R_s$); con roll-off $\alpha=0.25$, $W_{actual}=1.25\cdot5=6.25$ MHz. Con $\alpha=1$ la banda raddoppia (10 MHz).
 
-## Spiegazione · [[signaling_bandlimited_channel_NEW.pdf#page=22|p. 22]], [[signaling_bandlimited_channel_NEW.pdf#page=29|29]]–[[signaling_bandlimited_channel_NEW.pdf#page=31|31]]
+## Spiegazione · [[11 - signaling_bandlimited_channel_NEW.pdf#page=25|p. 25]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]]
 
 - **Perché non basta la sinc.** È la soluzione con la banda minima, ma ha uno spettro con spigoli: è non causale (viola il criterio di Paley-Wiener) e le sue code decrescono come $1/|t|$, quindi non c'è margine sugli istanti di campionamento.
 - **Il compromesso del roll-off.** Più $\alpha$ è grande, più lo spettro è dolce e più le code nel tempo sono corte: si paga con banda $W_N(1+\alpha)$. Le code corte e gli zeri nei $kT$ aiutano anche a estrarre il timing per la [[sincronizzazione]].
@@ -153,8 +153,8 @@ Il coseno rialzato è la forma d'impulso usata in pratica nella modulazione line
 - [[equalizzazione]]: cosa fare quando il canale rompe la condizione di Nyquist.
 - [[ofdm]]: anche l'OFDM usa impulsi ortogonali, ma tra sottoportanti diverse (in frequenza) oltre che tra blocchi successivi (nel tempo); l'esempio di banda della slide 17 della Lezione 15 usa sottocanali a coseno rialzato.
 
-## Fonti · [[signaling_bandlimited_channel_NEW.pdf#page=14|p. 14]]–[[signaling_bandlimited_channel_NEW.pdf#page=32|32]] · appunti [[signaling_bandlimited_channel.pdf#page=14|p. 14]], [[signaling_bandlimited_channel.pdf#page=18|18]]
+## Fonti · [[11 - signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]
 
 - [[signaling-bandlimited-channels]]
 
-_Aggiornato: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): filtri a radice di coseno rialzato (slide 31), banda effettiva «con impulsi a coseno rialzato»; 2026-11-20 — revisione della traduzione delle slide (banda base, banda passante del filtro, log-likelihood ratio, livello del BER floor); 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-27 — collegamento alla Lezione 15 (OFDM); 2026-11-23 — versione aggiornata delle slide (signaling_bandlimited_channel_NEW.pdf): filtri a radice di coseno rialzato (slide 31), banda effettiva «con impulsi a coseno rialzato»; 2026-11-20 — revisione della traduzione delle slide (banda base, banda passante del filtro, log-likelihood ratio, livello del BER floor); 2026-11-16 — creazione da ingest signaling_bandlimited_channel.pdf (Lezione 14)_

@@ -1,7 +1,7 @@
 ---
 tipo: fonte
 titolo: "Elementi di teoria della rivelazione"
-file_raw: "goodnotes/Detection.pdf"
+file_raw: "consolidati/08 - Detection.pdf"
 pagine: "1-18"
 data_ingest: 2026-11-16
 formato: appunti
@@ -10,11 +10,11 @@ argomenti: ["modulazione on-off", "test di ipotesi", "criterio MAP", "criterio M
 
 # Elementi di teoria della rivelazione (Lezione 9)
 
-## Sommario · [[Detection.pdf#page=1|p. 1]]–[[Detection.pdf#page=18|18]]
+## Sommario · [[08 - Detection.pdf#page=1|p. 1]]–[[08 - Detection.pdf#page=18|p. 18]]
 
 Dispense della docente (10 pagine in italiano, p. 1 e p. 10–18 della copia GoodNotes; primo caricamento 20/10) con 8 pagine di appunti a lezione (p. 2–9) che ne svolgono i passaggi. Parte dalla modulazione on-off in AWGN e formula la rivelazione come test di ipotesi su vettori, proiettando $r(t)$ su una base ortonormale con $\psi_1=s/\lVert s\rVert$; le proiezioni del rumore bianco sono gaussiane indipendenti di varianza $N_0/2$. Minimizzando $P(e)$ ricava il criterio MAP, il teorema dell'irrilevanza, la statistica sufficiente e il rapporto di verosimiglianza; con simboli equiprobabili il criterio ML, realizzato con il filtro adattato. Generalizza al caso M-ario (Gram-Schmidt, banco di correlatori e di filtri adattati), ai segnali passa-banda tramite inviluppo complesso e dà l'interpretazione geometrica: ricevitore a minima distanza e regioni di Voronoi.
 
-## Punti chiave · [[Detection.pdf#page=1|p. 1]]–[[Detection.pdf#page=18|18]]
+## Punti chiave · [[08 - Detection.pdf#page=1|p. 1]]–[[08 - Detection.pdf#page=18|p. 18]]
 
 1. Rumore bianco: $R_{nn}=\frac{N_0}{2}\delta(\tau)$, potenza infinita ma modello lecito perché il ricevitore filtra; $N_0=kT_0$.
 2. Proiezioni del rumore: $n_i\sim\mathcal N(0,N_0/2)$, indipendenti.
@@ -45,4 +45,4 @@ Dispense della docente (10 pagine in italiano, p. 1 e p. 10–18 della copia Goo
 - Disegnare il ricevitore ottimo a correlatori e a filtri adattati e dimostrarne l'equivalenza.
 - Mostrare che il ricevitore ML in AWGN è a minima distanza; definire le regioni di Voronoi.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Detection.pdf_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-16 — creazione da ingest Detection.pdf_

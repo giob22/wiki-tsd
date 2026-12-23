@@ -1,8 +1,8 @@
 ---
 tipo: fonte
 titolo: "Parameter estimation for synchronization (con gli appunti del 9/11)"
-file_raw: "goodnotes/Synchro_Kay_example (1).pdf; goodnotes/11-9.pdf"
-pagine: "Synchro 1-36; 11-9 1-2"
+file_raw: "consolidati/10 - Synchro_Kay_example.pdf"
+pagine: "1-47"
 data_ingest: 2026-11-16
 formato: slide-pdf
 argomenti: ["sincronizzazione di tempo e di portante", "modello con ritardo e offset dell'LO", "acquisizione e tracking", "decision-directed e blind", "stima classica e bayesiana", "stima ML", "stima d'ampiezza training-based e blind", "stima ML della fase", "steepest ascent", "PLL", "Costas loop"]
@@ -10,13 +10,13 @@ argomenti: ["sincronizzazione di tempo e di portante", "modello con ritardo e of
 
 # Parameter estimation for synchronization (Lezione 13)
 
-## Sommario · 11-9 [[11-9.pdf#page=2|p. 2]] · Synchro [[Synchro_Kay_example (1).pdf#page=2|p. 2]]–[[Synchro_Kay_example (1).pdf#page=36|36]]
+## Sommario · [[10 - Synchro_Kay_example.pdf#page=1|p. 1]]–[[10 - Synchro_Kay_example.pdf#page=47|p. 47]]
 
-Lezione del 9/11: una pagina di appunti (11-9.pdf, p. 2) e le 33 slide «Parameter estimation for synchronization» annotate a mano (Synchro_Kay_example (1).pdf, 36 pagine con 3 pagine di soli appunti alle p. 4, 7, 17). Il file `Synchro_Kay_example.pdf` (33 pagine, primo caricamento 09/11) è la versione meno annotata delle stesse slide; la copia «(1)», ricaricata il 15/11, contiene tutte le note e viene usata come fonte.
+Il consolidato apre con gli appunti del 9 novembre e alterna le 33 slide alle pagine di calcolo e alle annotazioni.
 
 La lezione toglie l'ipotesi di sincronizzazione perfetta. Un canale non dispersivo scala e ritarda il segnale, e l'LO del ricevitore ha un offset $\Delta f$: l'inviluppo ricevuto è $Ae^{j(2\pi\Delta ft+\theta)}u(t-\tau)+n(t)$, ricavato passo per passo dalla down-conversion. Il ricevitore deve stimare $\tau$ (timing) e $\Delta f$, $\theta$ (portante), in acquisizione e in tracking (decision-directed o blind). Seguono i fondamenti della stima (famiglia di pdf, approccio classico e bayesiano, MLE), l'esempio della stima d'ampiezza training-based e blind (equazione con la tanh), la rivelazione M-aria come stima, la stima ML della fase ($\arg\langle y,s\rangle$), lo steepest ascent e il PLL, e infine il Costas loop.
 
-## Punti chiave · Synchro [[Synchro_Kay_example (1).pdf#page=3|p. 3]], [[Synchro_Kay_example (1).pdf#page=10|10]], [[Synchro_Kay_example (1).pdf#page=16|16]], [[Synchro_Kay_example (1).pdf#page=20|20]]–[[Synchro_Kay_example (1).pdf#page=22|22]], [[Synchro_Kay_example (1).pdf#page=28|28]], [[Synchro_Kay_example (1).pdf#page=32|32]]
+## Punti chiave · [[10 - Synchro_Kay_example.pdf#page=4|p. 4]], [[10 - Synchro_Kay_example.pdf#page=11|p. 11]], [[10 - Synchro_Kay_example.pdf#page=22|p. 22]], [[10 - Synchro_Kay_example.pdf#page=28|p. 28]]–[[10 - Synchro_Kay_example.pdf#page=30|p. 30]], [[10 - Synchro_Kay_example.pdf#page=39|p. 39]], [[10 - Synchro_Kay_example.pdf#page=43|p. 43]]
 
 1. Il ritardo entra due volte: nell'inviluppo e nella fase $\theta=-2\pi f_c\tau$, molto sensibile perché $f_c\tau\gg1$.
 2. Un LO a $f_c-\Delta f$ fa ruotare la costellazione di $2\pi\Delta ft$: un errore che cresce nel tempo.
@@ -32,11 +32,11 @@ La lezione toglie l'ipotesi di sincronizzazione perfetta. Un canale non dispersi
 - [[stima-dei-parametri]]
 - [[phase-locked-loop]]
 
-## Domande aperte
+## Domande aperte · [[10 - Synchro_Kay_example.pdf#page=28|p. 28]], [[10 - Synchro_Kay_example.pdf#page=47|p. 47]]
 
-- Il Costas loop (p. 36) è solo disegnato: le slide non spiegano perché funzioni. Nel wiki c'è una spiegazione mia ([[phase-locked-loop]]); conviene confrontarla con il libro di testo.
+- Il Costas loop è solo disegnato: le slide non spiegano perché funzioni. Nel wiki c'è una spiegazione mia ([[phase-locked-loop]]); conviene confrontarla con il libro di testo.
 - La stima di $\tau$ e di $\Delta f$ non è trattata nelle slide (solo ampiezza e fase).
-- La generalizzazione a simboli complessi della stima training-based è «lasciata al lettore» (p. 20).
+- La generalizzazione a simboli complessi della stima training-based è «lasciata al lettore».
 
 ## Domande da esame
 
@@ -49,4 +49,4 @@ La lezione toglie l'ipotesi di sincronizzazione perfetta. Un canale non dispersi
 - Ricavare la stima ML della fase e disegnare lo schema a blocchi.
 - Ricavare l'aggiornamento del PLL dallo steepest ascent e commentare il termine d'errore.
 
-_Aggiornato: 2026-11-16 — creazione da ingest di 11-9.pdf e Synchro_Kay_example (1).pdf_
+_Aggiornato: 2026-12-23 — Allineamento ai consolidati della seconda intercorso. Storico: 2026-11-16 — creazione da ingest di 11-9.pdf e Synchro_Kay_example (1).pdf_

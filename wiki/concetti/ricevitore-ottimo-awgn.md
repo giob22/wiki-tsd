@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["rivelazione-map-ml", "spazio-dei-segnali", "inviluppo-complesso"]
-fonti_pdf: ["Detection.pdf#page=13", "Detection.pdf#page=15", "Detection.pdf#page=16", "Detection.pdf#page=17", "Detection.pdf#page=18"]
+fonti_pdf: ["08 - Detection.pdf#page=13", "08 - Detection.pdf#page=15", "08 - Detection.pdf#page=16", "08 - Detection.pdf#page=17", "08 - Detection.pdf#page=18"]
 ---
 
 # Ricevitore ottimo in AWGN
 
-## Definizione · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=15|15]]–[[Detection.pdf#page=18|18]]
+## Definizione · [[08 - Detection.pdf#page=13|p. 13]], [[08 - Detection.pdf#page=15|p. 15]]–[[08 - Detection.pdf#page=18|p. 18]]
 
 Il **ricevitore ottimo** (ML) in AWGN per modulazione senza memoria calcola, per ogni segnale $s_k(t)$, la correlazione $\langle r(t),s_k(t)\rangle$ meno metà dell'energia, e sceglie il massimo. Si realizza con un **banco di correlatori** o, in modo equivalente, con un **banco di filtri adattati** $h_k(t)=s_k(T-t)$ campionati in $t=T$. Geometricamente è un **ricevitore a minima distanza**: decide per il punto della costellazione più vicino al vettore ricevuto; le regioni di decisione sono le **regioni di Voronoi**.
 
-## Formule · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=15|p. 15]]–[[Detection.pdf#page=17|17]]
+## Formule · [[08 - Detection.pdf#page=13|p. 13]], [[08 - Detection.pdf#page=15|p. 15]]–[[08 - Detection.pdf#page=17|p. 17]]
 
 | Formula | Significato |
 |---|---|
@@ -27,7 +27,7 @@ Simboli: $T$ [s] durata del simbolo; $E_{s,k}$ [J] energia di $s_k$; $\tilde r$,
 
 ## Derivazioni
 
-### Derivazione — Filtro adattato · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=5|p. 5]], [[Detection.pdf#page=8|8]]
+### Derivazione — Filtro adattato · [[08 - Detection.pdf#page=5|p. 5]], [[08 - Detection.pdf#page=8|p. 8]], [[08 - Detection.pdf#page=13|p. 13]]
 **Fonte:** dispense (I.12) e appunti p. 5 e p. 8.
 
 $$
@@ -39,8 +39,8 @@ $$
 
 Il filtro adattato campionato in $T$ calcola esattamente la correlazione del correlatore: le due realizzazioni sono equivalenti.
 
-### Derivazione — Minima distanza (IV.1)–(IV.2) · [[Detection.pdf#page=17|p. 17]], [[Detection.pdf#page=9|p. 9]]
-**Fonte:** dispense p. 9 (che nella (IV.2) omettono un fattore $\frac12$) e appunti p. 9, che lo riportano.
+### Derivazione — Minima distanza (IV.1)–(IV.2) · [[08 - Detection.pdf#page=9|p. 9]], [[08 - Detection.pdf#page=17|p. 17]]
+**Fonte:** dispense a p. 17 (che nella (IV.2) omettono un fattore $\frac12$) e appunti p. 9, che lo riportano.
 
 $$
 \begin{aligned}
@@ -54,12 +54,12 @@ $$
 
 Il termine $\frac12\int r^2$ non dipende da $k$: massimizzare $\lambda_k$ equivale a minimizzare $\int_0^T[r-s_k]^2dt=\lVert\mathbf r-\mathbf s^{(k)}\rVert^2$.
 
-### Derivazione — Rumore in banda base complessa · [[Detection.pdf#page=16|p. 16]], [[Detection.pdf#page=8|p. 8]]
-**Fonte:** dispense p. 8 (Fig. 3) e appunti p. 8.
+### Derivazione — Rumore in banda base complessa · [[08 - Detection.pdf#page=8|p. 8]], [[08 - Detection.pdf#page=16|p. 16]]
+**Fonte:** dispense a p. 16 (Fig. 3) e appunti p. 8.
 
 Il rumore passa-banda ha PSD $N_0/2$ attorno a $\pm f_c$; il suo inviluppo complesso ha PSD $2\cdot\frac{N_0}{2}=N_0$ in banda ([[rumore-in-banda-passante]]). Nel modello semplificato lo si estende a tutte le frequenze: rumore complesso **bianco** di PSD $N_0$. Inoltre $\langle r_p,s_{p,k}\rangle=\text{Re}\langle\tilde r,\tilde s_k\rangle$ ([[inviluppo-complesso]]), da cui la (III.1).
 
-## Spiegazione · appunti [[Detection.pdf#page=5|p. 5]], [[Detection.pdf#page=8|8]], [[Detection.pdf#page=9|9]]
+## Spiegazione · [[08 - Detection.pdf#page=5|p. 5]], [[08 - Detection.pdf#page=8|p. 8]]–[[08 - Detection.pdf#page=9|p. 9]]
 
 Il criterio ML diventa un circuito molto semplice. Per ogni segnale possibile si misura quanto il ricevuto gli **somiglia** (la correlazione $\int r\,s_k$), si toglie metà della sua energia (per non favorire i segnali più energetici) e si sceglie il più somigliante.
 
@@ -81,8 +81,8 @@ Le probabilità d'errore di tutte le modulazioni si calcolano con questo ricevit
 - [[inviluppo-complesso]], [[rumore-in-banda-passante]] — estensione ai segnali passa-banda.
 - [[probabilita-errore-binaria]] — prestazioni del ricevitore.
 
-## Fonti · [[Detection.pdf#page=13|p. 13]], [[Detection.pdf#page=15|15]]–[[Detection.pdf#page=18|18]], [[Detection.pdf#page=5|p. 5]], [[Detection.pdf#page=8|8]], [[Detection.pdf#page=9|9]]
+## Fonti · [[08 - Detection.pdf#page=5|p. 5]], [[08 - Detection.pdf#page=8|p. 8]]–[[08 - Detection.pdf#page=9|p. 9]], [[08 - Detection.pdf#page=13|p. 13]], [[08 - Detection.pdf#page=15|p. 15]]–[[08 - Detection.pdf#page=18|p. 18]]
 
-[[elementi-teoria-rivelazione]] — Detection.pdf, dispense p. 5–10 e appunti.
+[[elementi-teoria-rivelazione]] — Detection.pdf, dispense a p. 13–18 e appunti.
 
-_Aggiornato: 2026-11-16 — creazione da ingest Detection.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Detection.pdf_

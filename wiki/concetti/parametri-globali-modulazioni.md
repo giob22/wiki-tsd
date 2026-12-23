@@ -2,16 +2,16 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["informazione-mutua-e-capacita", "variabile-aleatoria-gaussiana"]
-fonti_pdf: ["Confronto_new.pdf#page=10", "Confronto_new.pdf#page=11", "Confronto_new.pdf#page=12", "Confronto_new.pdf#page=13", "Confronto_new.pdf#page=14", "Confronto_new.pdf#page=15", "Confronto_new.pdf#page=16", "Confronto_new.pdf#page=17", "Confronto_new.pdf#page=18", "Confronto_new.pdf#page=19"]
+fonti_pdf: ["09 - Confronto new.pdf#page=11", "09 - Confronto new.pdf#page=12", "09 - Confronto new.pdf#page=13", "09 - Confronto new.pdf#page=14", "09 - Confronto new.pdf#page=16", "09 - Confronto new.pdf#page=17", "09 - Confronto new.pdf#page=18", "09 - Confronto new.pdf#page=19", "09 - Confronto new.pdf#page=20", "09 - Confronto new.pdf#page=21"]
 ---
 
 # Parametri globali delle modulazioni
 
-## Definizione · [[Confronto_new.pdf#page=10|p. 10]]–[[Confronto_new.pdf#page=18|18]]
+## Definizione · [[09 - Confronto new.pdf#page=11|p. 11]]–[[09 - Confronto new.pdf#page=20|p. 20]]
 
 I **parametri globali** sono le grandezze con cui si confrontano schemi di modulazione diversi senza entrare nei dettagli delle forme d'onda, guardando solo alla **geometria della costellazione**: la **banda di Shannon** $W$, l'**energia per bit** $E_b$, il rapporto $E_b/N_0$, l'**efficienza spettrale** $\eta_B=R_b/W$ e l'**efficienza in potenza** $\eta_P=d_{min}^2/(4E_b)$. Fissata la probabilità d'errore, una modulazione è buona se usa poca banda (alto $\eta_B$) e poca energia per bit (alto $\eta_P$); in generale le due cose non si ottengono insieme.
 
-## Formule · [[Confronto_new.pdf#page=11|p. 11]]–[[Confronto_new.pdf#page=19|19]]
+## Formule · [[09 - Confronto new.pdf#page=12|p. 12]]–[[09 - Confronto new.pdf#page=21|p. 21]]
 
 | Formula | Significato |
 |---|---|
@@ -30,7 +30,7 @@ Simboli: $M$ cardinalità della costellazione; $N$ dimensionalità dello spazio 
 
 ## Derivazioni
 
-### Derivazione — Banda di Shannon · [[Confronto_new.pdf#page=11|p. 11]]
+### Derivazione — Banda di Shannon · [[09 - Confronto new.pdf#page=12|p. 12]]
 **Fonte:** la slide definisce $W=N/(2T)$ a partire da $N=2WT$ e dà l'esempio M-PSK.
 
 $$
@@ -44,7 +44,7 @@ $$
 
 **Unità:** $N$ è un numero puro e $T$ un tempo, quindi $W$ si misura in 1/s, cioè Hz o «dimensioni al secondo».
 
-### Derivazione — Potenza ed energia per bit, eq. (1)–(3) · [[Confronto_new.pdf#page=12|p. 12]]
+### Derivazione — Potenza ed energia per bit, eq. (1)–(3) · [[09 - Confronto new.pdf#page=13|p. 13]]
 **Fonte:** slide 12.
 
 $$
@@ -57,7 +57,7 @@ $$
 
 **Unità:** J · bit/s = W. **Sanity check:** a parità di $E_b$, trasmettere più bit al secondo costa proporzionalmente più potenza.
 
-### Derivazione — SNR ed efficienza spettrale · [[Confronto_new.pdf#page=13|p. 13]], [[Confronto_new.pdf#page=14|14]]
+### Derivazione — SNR ed efficienza spettrale · [[09 - Confronto new.pdf#page=14|p. 14]], [[09 - Confronto new.pdf#page=16|p. 16]]
 **Fonte:** slide 13–14, risultati senza passaggi.
 
 $$
@@ -71,7 +71,7 @@ $$
 **Numeri (slide 14):** $R_b=9.6$ kbit/s, $W=4.8$ kHz $\Rightarrow\eta_B=9.6/4.8=2$ bit/s/Hz.
 **Lettura:** il periodo $T$ si semplifica, quindi $\eta_B$ dipende solo da quanti bit porta un simbolo ($\log_2M$) e da quante dimensioni usa ($N$).
 
-### Derivazione — Esempi di efficienza in potenza · [[Confronto_new.pdf#page=15|p. 15]], [[Confronto_new.pdf#page=16|16]]
+### Derivazione — Esempi di efficienza in potenza · [[09 - Confronto new.pdf#page=17|p. 17]]–[[09 - Confronto new.pdf#page=18|p. 18]]
 **Fonte:** slide 16. Tutti binari, quindi $M=2$, $\log_2M=1$ ed $E_b=E$.
 
 $$
@@ -84,7 +84,7 @@ $$
 
 **Lettura:** a parità di energia per bit, l'antipodale separa i punti il doppio (in $d^2$) rispetto a OOK e ortogonale: per la stessa probabilità d'errore richiede $10\log_{10}2\approx3$ dB in meno di $E_b/N_0$.
 
-### Derivazione — Dalla (5) alla (6) · [[Confronto_new.pdf#page=17|p. 17]]
+### Derivazione — Dalla (5) alla (6) · [[09 - Confronto new.pdf#page=19|p. 19]]
 **Fonte:** slide 17, «sostituendo (4) in (5)».
 
 $$
@@ -98,7 +98,7 @@ quindi $P(e)\approx\frac{\bar N_{d_{min}}}{2}\text{erfc}\big(\sqrt{\eta_PE_b/N_0
 **Perché basta $\eta_P$ per confrontare:** la erfc decresce in modo esponenziale con il quadrato dell'argomento, mentre $\bar N_{d_{min}}$ è solo un fattore moltiplicativo. Due modulazioni con $\eta_{P,1}$ ed $\eta_{P,2}$ raggiungono quasi la stessa $P(e)$ quando $\eta_{P,1}E_b/N_0=\eta_{P,2}E_b/N_0$: la distanza orizzontale tra le curve è $10\log_{10}(\eta_{P,1}/\eta_{P,2})$ dB.
 **Ipotesi:** SNR moderatamente alto, rumore AWGN, decisione a minima distanza.
 
-### Derivazione — Tabella di $\eta_B$ ed $\eta_P$ · [[Confronto_new.pdf#page=19|p. 19]]
+### Derivazione — Tabella di $\eta_B$ ed $\eta_P$ · [[09 - Confronto new.pdf#page=21|p. 21]]
 **Fonte:** la tabella della slide 19 è data senza passaggi.
 
 > 🧩 Derivazione mia. $\eta_B=2\log_2M/N$ discende solo dalla dimensionalità; per $\eta_P$ servono $d_{min}$ ed $E$ di ciascuna costellazione.
@@ -141,7 +141,7 @@ $$
 
 Con $M$ crescente, PAM, PSK e QAM salgono in $\eta_B$ e scendono in $\eta_P$; le ortogonali fanno l'opposto. A parità di $\eta_B$ la QAM ha l'$\eta_P$ migliore tra gli schemi bidimensionali: a $\eta_B=4$, 16-QAM ha $\eta_P=0.4$ contro $0.152$ della 16-PSK, cioè circa $10\log_{10}(0.4/0.152)\approx4.2$ dB in meno di $E_b/N_0$.
 
-## Spiegazione · appunti [[Confronto new.pdf#page=11|p. 11]]–[[Confronto new.pdf#page=21|21]]
+## Spiegazione · [[09 - Confronto new.pdf#page=11|p. 11]]–[[09 - Confronto new.pdf#page=21|p. 21]]
 
 Per confrontare modulazioni diverse servono grandezze che non dipendano dalla forma d'onda scelta. La slide 10 spiega il problema della **banda**: con impulsi di durata finita lo spettro è infinito, e ogni definizione pratica di banda (null-to-null, frazione di potenza) dà un numero diverso. Si usa allora una banda «astratta», la **banda di Shannon**: un insieme di segnali che occupa $N$ dimensioni ogni $T$ secondi richiede almeno $W=N/(2T)$ Hz, perché in banda $W$ e durata $T$ entrano $2WT$ dimensioni. La banda reale sarà $\alpha/T$ con $\alpha$ che dipende dall'impulso, ma il confronto tra costellazioni non cambia.
 
@@ -175,8 +175,8 @@ Questi parametri sono gli assi su cui si disegna il confronto con il limite teor
 - [[variabile-aleatoria-gaussiana]] — la erfc della probabilità d'errore è la coda della gaussiana.
 - [[rumore-in-banda-passante]] — $N_0$ e la potenza di rumore $N_0W$.
 
-## Fonti · [[Confronto_new.pdf#page=10|p. 10]]–[[Confronto_new.pdf#page=19|19]]
+## Fonti · [[09 - Confronto new.pdf#page=11|p. 11]]–[[09 - Confronto new.pdf#page=21|p. 21]]
 
 [[parametri-globali-e-capacita]] — Confronto_new.pdf, slide 10–19.
 
-_Aggiornato: 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-15 — appunti presi a lezione dalla copia annotata Confronto new.pdf; creazione da ingest Confronto_new.pdf_
