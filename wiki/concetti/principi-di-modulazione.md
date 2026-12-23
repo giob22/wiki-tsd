@@ -59,10 +59,9 @@ A potenza media fissata, $A^2=3\,\overline{s^2}/(M^2-1)$: con più livelli la di
 
 Il modulatore è il punto in cui i bit diventano segnale. Prima i bit vengono **raggruppati**: con $h$ bit per simbolo si ha un alfabeto di $M=2^h$ simboli, e ne parte uno ogni $T=hT_b$ secondi. Poi ogni simbolo diventa una **forma d'onda**. Il bit rate che entra è «raw»: conta anche i bit di ridondanza della codifica di canale e quelli di protocollo.
 
-**Il compromesso.** Scegliere $M$ significa scegliere tra tre risorse:
-- **banda**: più bit per simbolo vuol dire simboli più lunghi, quindi spettro più stretto;
-- **potenza**: con potenza fissa, più livelli stanno più vicini e il ricevitore sbaglia più spesso; per mantenere la stessa affidabilità serve più potenza;
-- **complessità**: la regolarità di una forma d'onda nel tempo determina quanto decade il suo spettro. Gli impulsi rettangolari hanno code che decadono lentamente; con la **memoria** il generatore raccorda dolcemente un simbolo al successivo, eliminando le discontinuità di ampiezza e fase e ottenendo uno spettro più compatto, al prezzo di un sistema più complesso.
+**Banda e potenza.** Nella PAM dell'esempio, a parità di bit rate, più bit per simbolo vuol dire simboli più lunghi e uno spettro più stretto. A potenza fissa, però, più livelli stanno più vicini e il ricevitore li confonde più facilmente. Per mantenere la stessa affidabilità serve più potenza.
+
+**Complessità.** Immagina due livelli, basso e alto. Con gli impulsi rettangolari, passare da basso ad alto fa fare un salto al segnale. Con la memoria, il modulatore ricorda il livello precedente e può far salire il segnale gradualmente. Se era già alto, lo lascia alto. Smussare i salti fa risparmiare banda anche con lo stesso numero di livelli. Il costo è che il modulatore deve ricordare il livello precedente e calcolare il raccordo.
 
 > 🎯 Esame: struttura del modulatore (mapper e generatore), bit rate e baud rate con la relazione $R_s=R_b/\log_2M$, modulazione con e senza memoria, compromesso potenza-banda-complessità con l'esempio $M=2,4,8$.
 
@@ -81,4 +80,4 @@ Tutte le lezioni successive scelgono costellazioni (PAM, PSK, QAM, FSK) e ne mis
 
 [[principles-of-modulation]] — Modulazione.pdf, slide 2–6 e appunti.
 
-_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati. Storico: 2026-11-16 — creazione da ingest Modulazione.pdf_
+_Aggiornato: 2026-12-23 — Rimandi ai PDF consolidati e spiegazione della complessità. Storico: 2026-11-16 — creazione da ingest Modulazione.pdf_

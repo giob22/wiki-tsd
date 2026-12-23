@@ -1829,7 +1829,6 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 
   è il **symbol rate** o **baud rate** (simboli/s, baud): il numero di forme d'onda trasmesse dal modulatore nell'unità di tempo, detto anche **signaling rate**.
 - Il generatore associa a ogni simbolo una forma d'onda presa da un insieme di $M$ forme d'onda. La corrispondenza può essere **senza memoria** (biunivoca: la forma d'onda dipende solo da $\xi_k$) o **con memoria** (dipende anche da $\xi_{k-1},\dots,\xi_{k-L}$, con $L\ge1$ memoria della modulazione).
-- Appunti a lezione: con la memoria si possono raccordare dolcemente le transizioni da un simbolo all'altro: si contiene la banda, ma si rallenta il sistema (un simbolo viene inviato solo dopo $T$).
 
 ### Un esempio e il compromesso potenza-banda
 
@@ -1844,7 +1843,7 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 - Uno schema di modulazione è il procedimento con cui una sequenza numerica di bit viene convertita in un segnale analogico a tempo continuo. La scelta è un **compromesso** tra complessità, efficienza di potenza ed efficienza di banda (appunti: i segnali dell'esempio sono tutti segnali PAM).
 - A bit rate costante, le forme d'onda con $M=8$ richiedono meno banda di quelle con $M=2$ perché l'impulso dura di più: **aumentare $M$ riduce in generale l'occupazione di banda** (appunti: $M=2$, un simbolo per bit, durata $T=T_s$; $M=8$, un simbolo ogni 3 bit, durata $3T_s$; durata e banda sono inversamente proporzionali).
 - Se il budget di potenza è fisso al variare di $M$, con il rumore il demodulatore distingue peggio i segnali quando $M$ è grande, perché i livelli sono più vicini (appunti: con $M=2$ si distinguono 2 livelli lontani, con $M=8$ otto livelli vicini): **compromesso potenza-banda**. Appunti (p. 10): aumentare $M$ fa risparmiare banda (efficienza di banda), ma rende il segnale più fragile al rumore (efficienza di potenza): per mantenere la stessa affidabilità serve più potenza.
-- Dalla teoria dei segnali, la regolarità di una funzione nel tempo è legata alla rapidità con cui decade la sua trasformata: per uno spettro più stretto si «smussano» le discontinuità della forma d'onda ⇒ **modulazione con memoria** (appunti, alla voce complessità: gli impulsi a gradino generano code spettrali che decadono lentamente; con la memoria nel generatore di forme d'onda il simbolo corrente si raccorda con i precedenti, si eliminano le discontinuità di ampiezza e fase e lo spettro diventa più stretto e compatto).
+- **Complessità.** I salti bruschi del segnale fanno occupare più banda. Per smussarli, il modulatore può ricordare il simbolo precedente e usarlo per scegliere come raggiungere il nuovo livello. Il segnale occupa meno banda, ma il modulatore deve conservare e usare più informazioni. Il raccordo può avvenire nello stesso intervallo $T$.
 - Appunti a lezione (p. 11), sulla banda occupata. Per una modulazione lineare la densità spettrale di potenza del segnale è
 
 $$S_{xx}(f)=\frac1T\,S_{aa}(fT)\,|P(f)|^2$$
