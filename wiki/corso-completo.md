@@ -1841,8 +1841,8 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 
 #### Slide 6 e appunti — Come scegliere la modulazione · [[07 - Modulazione.pdf#page=8|p. 8]]–[[07 - Modulazione.pdf#page=11|p. 11]]
 - Uno schema di modulazione è il procedimento con cui una sequenza numerica di bit viene convertita in un segnale analogico a tempo continuo. La scelta è un **compromesso** tra complessità, efficienza di potenza ed efficienza di banda (appunti: i segnali dell'esempio sono tutti segnali PAM).
-- A bit rate costante, le forme d'onda con $M=8$ richiedono meno banda di quelle con $M=2$ perché l'impulso dura di più: **aumentare $M$ riduce in generale l'occupazione di banda** (appunti: $M=2$, un simbolo per bit, durata $T=T_s$; $M=8$, un simbolo ogni 3 bit, durata $3T_s$; durata e banda sono inversamente proporzionali).
-- Se il budget di potenza è fisso al variare di $M$, con il rumore il demodulatore distingue peggio i segnali quando $M$ è grande, perché i livelli sono più vicini (appunti: con $M=2$ si distinguono 2 livelli lontani, con $M=8$ otto livelli vicini): **compromesso potenza-banda**. Appunti (p. 10): aumentare $M$ fa risparmiare banda (efficienza di banda), ma rende il segnale più fragile al rumore (efficienza di potenza): per mantenere la stessa affidabilità serve più potenza.
+- **Perché la 8-PAM occupa meno banda.** A parità di bit al secondo, la 2-PAM trasmette un bit per simbolo e la 8-PAM ne trasmette tre. La 8-PAM può quindi inviare un simbolo ogni tre intervalli di bit. I suoi impulsi rettangolari durano tre volte di più e il lobo principale dello spettro è largo un terzo.
+- **Perché risparmiare banda può costare potenza.** Alla stessa potenza media i livelli della 8-PAM sono più vicini tra loro. Il rumore può spostare più facilmente il campione oltre la soglia del livello adiacente. Se la 8-PAM supera il tasso d'errore ammesso, si possono distanziare i livelli aumentando la potenza. Se il budget lo impedisce e la 2-PAM rispetta il tasso d'errore, tra i due schemi bisogna scegliere la 2-PAM e usare più banda.
 - **Complessità.** I salti bruschi del segnale fanno occupare più banda. Per smussarli, il modulatore può ricordare il simbolo precedente e usarlo per scegliere come raggiungere il nuovo livello. Il segnale occupa meno banda, ma il modulatore deve conservare e usare più informazioni. Il raccordo può avvenire nello stesso intervallo $T$.
 - Appunti a lezione (p. 11), sulla banda occupata. Per una modulazione lineare la densità spettrale di potenza del segnale è
 
@@ -1851,7 +1851,7 @@ $$S_{xx}(f)=\frac1T\,S_{aa}(fT)\,|P(f)|^2$$
   con $T$ periodo di simbolo, $S_{aa}$ spettro della sequenza dei simboli e $P(f)$ trasformata dell'impulso $p(t)$. Il bit rate è $R_b=1/T_b$.
   - Se $p(t)$ è un rettangolo di durata $T$, allora $|P(f)|^2\propto\text{sinc}^2(fT)$. Lo schizzo mostra un lobo principale con il primo zero in $f=1/T$, seguito da lobi laterali piccoli.
   - Quindi la banda è dell'ordine di $1/T$: simboli più lunghi (cioè $M$ più grande) occupano meno banda.
-  - C'è un compromesso tra potenza del segnale e banda, perché il budget di potenza è limitato. Nota riquadrata: fissare il budget significa fissare un intervallo sull'asse delle ascisse (🧩 sulla pagina l'unico asse delle ascisse è quello delle frequenze dello schizzo, quindi la nota lega il budget a un intervallo di frequenze, cioè alla banda).
+  - **Come leggere la nota sulle ascisse.** Sul grafico dello spettro, l'intervallo orizzontale descrive la banda in Hz e l'area sotto l'intera curva $S_{xx}(f)$ misura la potenza media in W. La stessa potenza può distribuirsi su fasce di frequenza diverse. Il budget di potenza agisce sulla banda attraverso la scelta dello schema: fissati il bit rate e il tasso d'errore ammesso, può escludere uno schema che occupa meno banda. Vedi [[principi-di-modulazione#Banda e potenza nello spettro|Banda e potenza nello spettro]].
 
 ### Rappresentazione discreta e spazio dei segnali
 
