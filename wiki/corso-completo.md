@@ -1861,15 +1861,15 @@ $$S_{xx}(f)=\frac1T\,S_{aa}(fT)\,|P(f)|^2$$
 - Se il segnale è a banda limitata si prendono i campioni equispaziati (teorema del campionamento di Nyquist); per segnali periodici, i coefficienti della serie di Fourier.
 
 #### Slide 8 e appunti — Rappresentazione discreta (2/2) · [[07 - Modulazione.pdf#page=14|p. 14]]–[[07 - Modulazione.pdf#page=15|p. 15]]
-- Canale passa-banda idealmente limitato $f_c-W/2\le f\le f_c+W/2$: presa $f_c$ come riferimento, equivale a un canale complesso in banda base su $[-W/2,W/2]$ (appunti: l'inviluppo complesso). Il progetto del modulatore diventa la scelta di forme d'onda complesse in banda base limitate a $[-W/2,W/2]$, indipendentemente da $f_c$.
-- Per il teorema del campionamento $s_i(t)$ è determinata dai campioni $s_i(\ell/W)$ presi a frequenza $W$, e si ricostruisce con
+- Il canale passa-banda lascia passare idealmente le frequenze da $f_c-W/2$ a $f_c+W/2$. Nell'equivalente complesso in banda base, si sposta il centro della banda da $f_c$ a zero e si ottiene l'intervallo $[-W/2,W/2]$. Si scelgono quindi le forme d'onda trasmesse $s_i(t)$ in modo che il loro spettro rientri in quell'intervallo.
+- **Perché si usa il teorema del campionamento di Nyquist.** Per questa scelta di progetto, ogni $s_i(t)$ ha componenti in frequenza solo per $|f|\le W/2$. Il teorema garantisce che l'intera forma d'onda è determinata dai campioni presi al ritmo di Nyquist, $W$ campioni al secondo, distanziati di $1/W$. La formula di **interpolazione ideale, o cardinale**, ricostruisce $s_i(t)$ a partire da quei campioni.
 
 $$s_i(t)=\sum_{\ell=-\infty}^{+\infty}s_i\Big(\frac{\ell}{W}\Big)\,p\Big(t-\frac{\ell}{W}\Big),\qquad p(t)=\text{sinc}(Wt)$$
 
-- Appunti: $s_i(\ell/W)$ è la $\ell$-esima componente discreta associata alla $i$-esima forma d'onda; con la somma da $-\infty$ a $+\infty$ bisogna associare infinite componenti.
+- Ogni campione $s_i(\ell/W)$ pesa una sinc centrata nell'istante $\ell/W$. In quell'istante la sinc vale 1 e tutte le altre valgono 0, quindi la somma restituisce esattamente il valore del campione. Tra i campioni, la somma ricostruisce il resto della forma d'onda.
+- **Dalla forma d'onda al vettore dei campioni.** I campioni sono le componenti di un vettore che rappresenta esattamente la forma d'onda. Su tutto l'asse dei tempi, servono infiniti campioni, uno per ogni indice intero $\ell$.
 
 #### Slide 9 e appunti — Gradi di libertà della modulazione · [[07 - Modulazione.pdf#page=16|p. 16]]–[[07 - Modulazione.pdf#page=19|p. 19]]
-- Basta specificare i campioni $s_i(\ell/W)$, ma su tutto l'asse dei tempi il vettore dei campioni ha dimensione infinita.
 - Nessun segnale limitato nel tempo è limitato in banda: $x_{T_0}(t)=x(t)\,\text{rect}(t/T_0)\Leftrightarrow X_{T_0}(f)=X(f)\ast T_0\,\text{sinc}(fT_0)$ (appunti: i segnali desiderati sono a banda limitata perché il canale si comporta come un filtro passa-banda; troncandoli nel tempo, la convoluzione con la sinc allarga la banda).
 - Se però i segnali occupano un intervallo $T_0$ abbastanza lungo da considerarli approssimativamente a banda limitata, il modulatore deve specificare circa $WT_0$ campioni complessi: l'insieme dei segnali sta in un sottospazio complesso di dimensione $WT_0$, cioè reale di dimensione $2WT_0$ (appunti: ogni valore complesso porta 2 gradi di libertà reali).
 - Il massimo numero di dimensioni dello spazio dei segnali complessi (**gradi di libertà**) è il prodotto tempo-banda $D=WT_0$; in pratica il numero effettivo è minore, per vincoli implementativi.
