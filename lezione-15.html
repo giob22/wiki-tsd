@@ -7,13 +7,15 @@
 <script>try{var t=localStorage.getItem('tsd-tema');if(t==='chiaro')document.documentElement.setAttribute('data-theme','light');else if(t==='scuro')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="app.js"></script></head>
-<body><header class="top"><nav><a href="index.html" class="home" aria-label="indice">⌂</a><a href="lezione-1.html">L1</a><a href="lezione-2.html">L2</a><a href="lezione-3.html">L3</a><a href="lezione-4.html">L4</a><a href="lezione-5.html">L5</a><a href="lezione-6.html">L6</a><a href="lezione-7.html">L7</a><a href="lezione-8.html">L8</a><a href="lezione-9.html">L9</a><a href="lezione-10.html">L10</a><a href="lezione-11.html">L11</a><a href="lezione-12.html">L12</a><a href="lezione-13.html">L13</a><a href="lezione-14.html">L14</a><a href="lezione-15.html" aria-current="page">L15</a></nav><span class="ctl"><span class="tm" role="group" aria-label="tema"><button data-t="sistema" title="Tema del sistema" aria-label="tema del sistema"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg></button><button data-t="chiaro" title="Tema chiaro" aria-label="tema chiaro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v2M8 12.8v2M1.2 8h2M12.8 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg></button><button data-t="scuro" title="Tema scuro" aria-label="tema scuro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.2 9.6A5.8 5.8 0 1 1 6.4 2.8a4.6 4.6 0 0 0 6.8 6.8z" fill="currentColor"/></svg></button></span><span class="fs"><button id="fm" aria-label="testo più piccolo">A−</button><button id="fp" aria-label="testo più grande">A+</button></span></span></header>
+<body><header class="top"><nav><a href="index.html" class="home" aria-label="indice">⌂</a><a href="lezione-1.html">L1</a><a href="lezione-2.html">L2</a><a href="lezione-3.html">L3</a><a href="lezione-4.html">L4</a><a href="lezione-5.html">L5</a><a href="lezione-6.html">L6</a><a href="lezione-7.html">L7</a><a href="lezione-8.html">L8</a><a href="lezione-9.html">L9</a><a href="lezione-10.html">L10</a><a href="lezione-11.html">L11</a><a href="lezione-12.html">L12</a><a href="lezione-13.html">L13</a><a href="lezione-14.html">L14</a><a href="lezione-15.html" aria-current="page">L15</a><a href="lezione-16.html">L16</a></nav><span class="ctl"><span class="tm" role="group" aria-label="tema"><button data-t="sistema" title="Tema del sistema" aria-label="tema del sistema"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg></button><button data-t="chiaro" title="Tema chiaro" aria-label="tema chiaro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v2M8 12.8v2M1.2 8h2M12.8 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg></button><button data-t="scuro" title="Tema scuro" aria-label="tema scuro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.2 9.6A5.8 5.8 0 1 1 6.4 2.8a4.6 4.6 0 0 0 6.8 6.8z" fill="currentColor"/></svg></button></span><span class="fs"><button id="fm" aria-label="testo più piccolo">A−</button><button id="fp" aria-label="testo più grande">A+</button></span></span></header>
 <main>
 <p class="crumb"><a href="index.html">Home</a> · <a href="index.html#lezioni">Lezioni</a> · Lezione 15 · 27/11</p>
 <h1>Segnalazione su canali a banda limitata: OFDM</h1>
 <p class="breve">Trasmissione multiportante, FDM e OFDM, sottoportanti ortogonali, prefisso ciclico e convoluzione circolare, IFFT/FFT, equalizzazione a una presa, PAPR e offset.</p>
-<details class="toc"><summary>Indice della lezione</summary><ul><li class="l3"><a href="#trasmissione-multiportante">Trasmissione multiportante</a></li><li class="l4"><a href="#titolo">Titolo</a></li><li class="l4"><a href="#perche-la-trasmissione-multiportante">Perché la trasmissione multiportante</a></li><li class="l4"><a href="#fdm-convenzionale">FDM convenzionale</a></li><li class="l4"><a href="#il-convertitore-s-p-come-decomposizione-polifase">Il convertitore S/P come decomposizione polifase</a></li><li class="l4"><a href="#trasmettitore-fdm-convenzionale">Trasmettitore FDM convenzionale</a></li><li class="l4"><a href="#ricevitore-fdm-convenzionale">Ricevitore FDM convenzionale</a></li><li class="l4"><a href="#fdm-e-ofdm-a-confronto">FDM e OFDM a confronto</a></li><li class="l4"><a href="#flussi-paralleli-e-forma-d-onda-multiportante">Flussi paralleli e forma d'onda multiportante</a></li><li class="l4"><a href="#schema-con-i-mapper-e-perche-il-sistema-rallenta">Schema con i mapper e perché il sistema rallentato aiuta</a></li><li class="l4"><a href="#il-canale-visto-dalle-sottoportanti">Il canale visto dalle sottoportanti</a></li><li class="l3"><a href="#impulsi-ortogonali-isi-e-ici">Impulsi ortogonali, ISI e ICI</a></li><li class="l4"><a href="#impulsi-ofdm-ortogonali">Impulsi OFDM ortogonali</a></li><li class="l4"><a href="#isi-e-ici">ISI e ICI</a></li><li class="l4"><a href="#due-fonti-di-interferenza">Due fonti di interferenza</a></li><li class="l4"><a href="#calcolo-dell-ortogonalita">Calcolo dell'ortogonalità</a></li><li class="l4"><a href="#ortogonalita-delle-sottoportanti">Ortogonalità delle sottoportanti</a></li><li class="l4"><a href="#spaziatura-delle-sottoportanti-la-condizione-sin">Spaziatura delle sottoportanti: la condizione sinc</a></li><li class="l4"><a href="#il-banco-di-correlatori-ofdm">Il banco di correlatori OFDM</a></li><li class="l4"><a href="#ricevitore-ideale-in-awgn-ne-isi-ne-ici">Ricevitore ideale in AWGN: né ISI né ICI</a></li><li class="l4"><a href="#l-ortogonalita-semplifica-anche-il-rumore-in-usc">L'ortogonalità semplifica anche il rumore in uscita</a></li><li class="l4"><a href="#correlazione-del-rumore-alle-uscite">Correlazione del rumore alle uscite</a></li><li class="l3"><a href="#spettro-del-segnale-ofdm">Spettro del segnale OFDM</a></li><li class="l4"><a href="#autocorrelazione-del-segnale-ofdm">Autocorrelazione del segnale OFDM</a></li><li class="l4"><a href="#psd-di-un-segnale-ofdm-ideale">PSD di un segnale OFDM ideale</a></li><li class="l4"><a href="#nuova-versione-e-appunti-la-psd-dal-richiamo-del">Nuova versione e appunti — La PSD dal richiamo della modulazione lineare</a></li><li class="l4"><a href="#esempio-risparmio-di-banda-con-la-sovrapposizion">Esempio: risparmio di banda con la sovrapposizione</a></li><li class="l3"><a href="#canale-dispersivo-e-prefisso-ciclico">Canale dispersivo e prefisso ciclico</a></li><li class="l4"><a href="#un-canale-lti-dispersivo-introduce-memoria">Un canale LTI dispersivo introduce memoria</a></li><li class="l4"><a href="#nuova-versione-e-appunti-la-coda-del-blocco-prec">Nuova versione e appunti — La coda del blocco precedente: ISI e ICI</a></li><li class="l4"><a href="#intervallo-di-guardia-e-prefisso-ciclico">Intervallo di guardia e prefisso ciclico</a></li><li class="l4"><a href="#estensione-ciclica-a-tempo-continuo">Estensione ciclica a tempo continuo</a></li><li class="l4"><a href="#finestra-utile-del-ricevitore-e-condizione-sul-c">Finestra utile del ricevitore e condizione sul CP</a></li><li class="l4"><a href="#i-campioni-ritardati-nell-intervallo-utile">I campioni ritardati nell'intervallo utile</a></li><li class="l4"><a href="#perche-il-cp-elimina-l-isi-separazione-dei-blocc">Perché il CP elimina l'ISI: separazione dei blocchi</a></li><li class="l4"><a href="#richiamo-le-sinusoidi-complesse-sono-autofunzion">Richiamo: le sinusoidi complesse sono autofunzioni di un canale LTI</a></li><li class="l4"><a href="#calcolo-a-tempo-continuo-perche-non-resta-ici">Calcolo a tempo continuo: perché non resta ICI</a></li><li class="l4"><a href="#nota-sulla-normalizzazione-degli-impulsi-ofdm">Nota sulla normalizzazione degli impulsi OFDM</a></li><li class="l4"><a href="#l-equalizzazione-in-frequenza-segue-direttamente">L'equalizzazione in frequenza segue direttamente</a></li><li class="l3"><a href="#realizzazione-con-ifft-e-fft">Realizzazione con IFFT e FFT</a></li><li class="l4"><a href="#il-campionamento-uniforme-rivela-la-ifft">Il campionamento uniforme rivela la IFFT</a></li><li class="l4"><a href="#rappresentazione-matriciale-di-dft-e-idft">Rappresentazione matriciale di DFT e IDFT</a></li><li class="l4"><a href="#serializzazione-dell-uscita-ifft-e-ricostruzione">Serializzazione dell'uscita IFFT e ricostruzione di x(t)</a></li><li class="l4"><a href="#costruzione-del-prefisso-ciclico-a-tempo-discret">Costruzione del prefisso ciclico a tempo discreto</a></li><li class="l4"><a href="#esempio-numerico-di-inserimento-del-cp">Esempio numerico di inserimento del CP</a></li><li class="l4"><a href="#la-convoluzione-lineare-diventa-circolare">La convoluzione lineare diventa circolare</a></li><li class="l4"><a href="#il-teorema-della-convoluzione-circolare">Il teorema della convoluzione circolare</a></li><li class="l4"><a href="#la-relazione-ingresso-uscita-in-frequenza">La relazione ingresso-uscita in frequenza</a></li><li class="l3"><a href="#equalizzazione-codifica-e-sistema-completo">Equalizzazione, codifica e sistema completo</a></li><li class="l4"><a href="#relazioni-scalari-indipendenti-dopo-la-dft">Relazioni scalari indipendenti dopo la DFT</a></li><li class="l4"><a href="#un-esempio-elementare-a-due-prese">Un esempio elementare a due prese</a></li><li class="l4"><a href="#un-canale-lti-puo-attenuare-fortemente-alcune-so">Un canale LTI può attenuare fortemente alcune sottoportanti</a></li><li class="l4"><a href="#equalizzazione-a-una-presa-nel-dominio-della-fre">Equalizzazione a una presa nel dominio della frequenza</a></li><li class="l4"><a href="#codifica-e-interleaving-sulle-sottoportanti">Codifica e interleaving sulle sottoportanti</a></li><li class="l4"><a href="#nuova-versione-una-sottoportante-debole-tocca-po">Nuova versione — Una sottoportante debole tocca pochi bit di ogni parola di codice</a></li><li class="l4"><a href="#trasmettitore-ofdm-completo-in-banda-base">Trasmettitore OFDM completo in banda base</a></li><li class="l4"><a href="#ricevitore-ofdm-completo-in-banda-base">Ricevitore OFDM completo in banda base</a></li><li class="l4"><a href="#il-prezzo-del-prefisso-ciclico">Il prezzo del prefisso ciclico</a></li><li class="l4"><a href="#esempio-numerico-di-goldsmith-scelta-del-prefiss">Esempio numerico di Goldsmith: scelta del prefisso</a></li><li class="l4"><a href="#nuova-versione-esempio-scelta-del-prefisso-con-l">Nuova versione — Esempio: scelta del prefisso con <span class="math inline">L_{cp}=5</span></a></li><li class="l4"><a href="#l-overhead-del-cp-nel-bit-rate">L'overhead del CP nel bit rate</a></li><li class="l4"><a href="#ieee-802-11a-i-parametri-temporali">IEEE 802.11a: i parametri temporali</a></li><li class="l4"><a href="#ieee-802-11a-bit-rate-non-codificati">IEEE 802.11a: bit rate non codificati</a></li><li class="l4"><a href="#modulazione-adattativa-costellazioni-diverse-su-">Modulazione adattativa: costellazioni diverse su toni diversi</a></li><li class="l4"><a href="#nuova-versione-modulazione-adattativa-su-un-cana">Nuova versione — Modulazione adattativa su un canale a due prese</a></li><li class="l3"><a href="#limiti-dell-ofdm">Limiti dell'OFDM</a></li><li class="l4"><a href="#rapporto-potenza-di-picco-potenza-media-papr">Rapporto potenza di picco / potenza media (PAPR)</a></li><li class="l4"><a href="#perche-il-segnale-ofdm-puo-avere-picchi-grandi">Perché il segnale OFDM può avere picchi grandi</a></li><li class="l4"><a href="#un-piccolo-errore-di-frequenza-rompe-l-ortogonal">Un piccolo errore di frequenza rompe l'ortogonalità</a></li><li class="l4"><a href="#offset-di-frequenza-e-di-tempo-il-modello-a-temp">Offset di frequenza e di tempo: il modello a tempo discreto</a></li><li class="l4"><a href="#nuova-versione-sensibilita-agli-errori-di-freque">Nuova versione — Sensibilità agli errori di frequenza e di tempo</a></li><li class="l4"><a href="#scelta-del-numero-di-sottoportanti-compromessi-d">Scelta del numero di sottoportanti: compromessi di base</a></li><li class="l3"><a href="#approfondimenti">Spiegazioni e dimostrazioni passo-passo</a></li><li class="l3"><a href="#domande">Domande da esame</a></li></ul></details>
+<details class="toc"><summary>Indice della lezione</summary><ul><li class="l3"><a href="#ofdm-44-slide-e-appunti">OFDM — 44 slide e appunti</a></li><li class="l3"><a href="#trasmissione-multiportante">Trasmissione multiportante</a></li><li class="l4"><a href="#titolo">Titolo</a></li><li class="l4"><a href="#perche-la-trasmissione-multiportante">Perché la trasmissione multiportante</a></li><li class="l4"><a href="#fdm-convenzionale">FDM convenzionale</a></li><li class="l4"><a href="#il-convertitore-s-p-come-decomposizione-polifase">Il convertitore S/P come decomposizione polifase</a></li><li class="l4"><a href="#trasmettitore-fdm-convenzionale">Trasmettitore FDM convenzionale</a></li><li class="l4"><a href="#ricevitore-fdm-convenzionale">Ricevitore FDM convenzionale</a></li><li class="l4"><a href="#fdm-e-ofdm-a-confronto">FDM e OFDM a confronto</a></li><li class="l4"><a href="#flussi-paralleli-e-forma-d-onda-multiportante">Flussi paralleli e forma d'onda multiportante</a></li><li class="l4"><a href="#schema-con-i-mapper-e-perche-il-sistema-rallenta">Schema con i mapper e perché il sistema rallentato aiuta</a></li><li class="l4"><a href="#il-canale-visto-dalle-sottoportanti">Il canale visto dalle sottoportanti</a></li><li class="l3"><a href="#impulsi-ortogonali-isi-e-ici">Impulsi ortogonali, ISI e ICI</a></li><li class="l4"><a href="#impulsi-ofdm-ortogonali">Impulsi OFDM ortogonali</a></li><li class="l4"><a href="#isi-e-ici">ISI e ICI</a></li><li class="l4"><a href="#due-fonti-di-interferenza">Due fonti di interferenza</a></li><li class="l4"><a href="#calcolo-dell-ortogonalita">Calcolo dell'ortogonalità</a></li><li class="l4"><a href="#ortogonalita-delle-sottoportanti">Ortogonalità delle sottoportanti</a></li><li class="l4"><a href="#spaziatura-delle-sottoportanti-la-condizione-sin">Spaziatura delle sottoportanti: la condizione sinc</a></li><li class="l4"><a href="#il-banco-di-correlatori-ofdm">Il banco di correlatori OFDM</a></li><li class="l4"><a href="#ricevitore-ideale-in-awgn-ne-isi-ne-ici">Ricevitore ideale in AWGN: né ISI né ICI</a></li><li class="l4"><a href="#l-ortogonalita-semplifica-anche-il-rumore-in-usc">L'ortogonalità semplifica anche il rumore in uscita</a></li><li class="l4"><a href="#correlazione-del-rumore-alle-uscite">Correlazione del rumore alle uscite</a></li><li class="l3"><a href="#spettro-del-segnale-ofdm">Spettro del segnale OFDM</a></li><li class="l4"><a href="#la-psd-dal-richiamo-della-modulazione-lineare">La PSD dal richiamo della modulazione lineare</a></li><li class="l4"><a href="#esempio-risparmio-di-banda-con-la-sovrapposizion">Esempio: risparmio di banda con la sovrapposizione</a></li><li class="l3"><a href="#canale-dispersivo-e-prefisso-ciclico">Canale dispersivo e prefisso ciclico</a></li><li class="l4"><a href="#un-canale-lti-dispersivo-introduce-memoria">Un canale LTI dispersivo introduce memoria</a></li><li class="l4"><a href="#la-coda-del-blocco-precedente-isi-e-ici">La coda del blocco precedente: ISI e ICI</a></li><li class="l4"><a href="#intervallo-di-guardia-e-prefisso-ciclico">Intervallo di guardia e prefisso ciclico</a></li><li class="l4"><a href="#estensione-ciclica-a-tempo-continuo">Estensione ciclica a tempo continuo</a></li><li class="l4"><a href="#finestra-utile-del-ricevitore-e-condizione-sul-c">Finestra utile del ricevitore e condizione sul CP</a></li><li class="l4"><a href="#i-campioni-ritardati-nell-intervallo-utile">I campioni ritardati nell'intervallo utile</a></li><li class="l4"><a href="#perche-il-cp-elimina-l-isi-separazione-dei-blocc">Perché il CP elimina l'ISI: separazione dei blocchi</a></li><li class="l4"><a href="#richiamo-le-sinusoidi-complesse-sono-autofunzion">Richiamo: le sinusoidi complesse sono autofunzioni di un canale LTI</a></li><li class="l4"><a href="#calcolo-a-tempo-continuo-perche-non-resta-ici">Calcolo a tempo continuo: perché non resta ICI</a></li><li class="l4"><a href="#l-equalizzazione-in-frequenza-segue-direttamente">L'equalizzazione in frequenza segue direttamente</a></li><li class="l3"><a href="#realizzazione-con-ifft-e-fft">Realizzazione con IFFT e FFT</a></li><li class="l4"><a href="#il-campionamento-uniforme-rivela-la-ifft">Il campionamento uniforme rivela la IFFT</a></li><li class="l4"><a href="#rappresentazione-matriciale-di-dft-e-idft">Rappresentazione matriciale di DFT e IDFT</a></li><li class="l4"><a href="#serializzazione-dell-uscita-ifft-e-ricostruzione">Serializzazione dell'uscita IFFT e ricostruzione di x(t)</a></li><li class="l4"><a href="#costruzione-del-prefisso-ciclico-a-tempo-discret">Costruzione del prefisso ciclico a tempo discreto</a></li><li class="l4"><a href="#esempio-numerico-di-inserimento-del-cp">Esempio numerico di inserimento del CP</a></li><li class="l4"><a href="#la-convoluzione-lineare-diventa-circolare">La convoluzione lineare diventa circolare</a></li><li class="l4"><a href="#il-teorema-della-convoluzione-circolare">Il teorema della convoluzione circolare</a></li><li class="l4"><a href="#la-relazione-ingresso-uscita-in-frequenza">La relazione ingresso-uscita in frequenza</a></li><li class="l3"><a href="#equalizzazione-codifica-e-sistema-completo">Equalizzazione, codifica e sistema completo</a></li><li class="l4"><a href="#relazioni-scalari-indipendenti-dopo-la-dft">Relazioni scalari indipendenti dopo la DFT</a></li><li class="l4"><a href="#un-esempio-elementare-a-due-prese">Un esempio elementare a due prese</a></li><li class="l4"><a href="#un-canale-lti-puo-attenuare-fortemente-alcune-so">Un canale LTI può attenuare fortemente alcune sottoportanti</a></li><li class="l4"><a href="#equalizzazione-a-una-presa-nel-dominio-della-fre">Equalizzazione a una presa nel dominio della frequenza</a></li><li class="l4"><a href="#codifica-e-interleaving-sulle-sottoportanti">Codifica e interleaving sulle sottoportanti</a></li><li class="l4"><a href="#trasmettitore-ofdm-completo-in-banda-base">Trasmettitore OFDM completo in banda base</a></li><li class="l4"><a href="#ricevitore-ofdm-completo-in-banda-base">Ricevitore OFDM completo in banda base</a></li><li class="l4"><a href="#il-prezzo-del-prefisso-ciclico">Il prezzo del prefisso ciclico</a></li><li class="l4"><a href="#l-overhead-del-cp-nel-bit-rate">L'overhead del CP nel bit rate</a></li><li class="l4"><a href="#esempio-scelta-del-prefisso-con-l-cp-5">Esempio: scelta del prefisso con <span class="math inline">L_{cp}=5</span></a></li><li class="l4"><a href="#ieee-802-11a-i-parametri-temporali">IEEE 802.11a: i parametri temporali</a></li><li class="l4"><a href="#ieee-802-11a-bit-rate-non-codificati">IEEE 802.11a: bit rate non codificati</a></li><li class="l4"><a href="#modulazione-adattativa-su-un-canale-a-due-prese">Modulazione adattativa su un canale a due prese</a></li><li class="l3"><a href="#limiti-dell-ofdm">Limiti dell'OFDM</a></li><li class="l4"><a href="#rapporto-potenza-di-picco-potenza-media-papr">Rapporto potenza di picco / potenza media (PAPR)</a></li><li class="l4"><a href="#perche-il-segnale-ofdm-puo-avere-picchi-grandi">Perché il segnale OFDM può avere picchi grandi</a></li><li class="l4"><a href="#sensibilita-agli-errori-di-frequenza-e-di-tempo">Sensibilità agli errori di frequenza e di tempo</a></li><li class="l4"><a href="#scelta-del-numero-di-sottoportanti-compromessi-d">Scelta del numero di sottoportanti: compromessi di base</a></li><li class="l3"><a href="#approfondimenti">Spiegazioni e dimostrazioni passo-passo</a></li><li class="l3"><a href="#domande">Domande da esame</a></li></ul></details>
 <section id="corso"><h2 class="ps">Il corso, slide per slide</h2>
+<h3 id="ofdm-44-slide-e-appunti">OFDM — 44 slide e appunti</h3>
+<p>La numerazione ufficiale termina a 44/45. La numerazione delle pagine include gli appunti.</p>
 <h3 id="trasmissione-multiportante">Trasmissione multiportante</h3>
 <h4 id="titolo">Titolo</h4>
 <ul>
@@ -22,7 +24,7 @@
 <h4 id="perche-la-trasmissione-multiportante">Perché la trasmissione multiportante</h4>
 <ul>
 <li>Nelle lezioni precedenti un canale a banda limitata con memoria era modellato dalla convoluzione tra la forma d'onda trasmessa e la risposta impulsiva del canale; in ricezione contributi di simboli diversi possono sovrapporsi e generare ISI, che richiede un equalizzatore.</li>
-<li>Nuova versione: ogni flusso a rate basso ha un <strong>intervallo di simbolo lungo</strong>, quindi risente solo marginalmente della memoria del canale.</li>
+<li>ogni flusso a rate basso ha un <strong>intervallo di simbolo lungo</strong>, quindi risente solo marginalmente della memoria del canale.</li>
 <li>In un sistema multiportante il flusso in ingresso si divide in più flussi a rate più basso, trasmessi a frequenze distinte. Appunti: dal flusso a <span class="math inline">R_b</span> si ricavano sottoflussi a rate minore, <span class="math inline">R_b/N</span>, con portanti scelte in modo che gli spettri non si sovrappongano (FDM); se si sovrappongono si ha l'OFDM.</li>
 <li>Una scelta opportuna delle frequenze rende questi segnali <strong>ortogonali</strong> anche quando gli spettri si sovrappongono: FDM a bande separate → OFDM a bande ortogonali e sovrapposte.</li>
 </ul>
@@ -65,7 +67,7 @@
 <img class="zoom" src="img/ofdm-p7-fdm-ofdm-spettri.png" alt="" loading="lazy">
 <h4 id="flussi-paralleli-e-forma-d-onda-multiportante">Flussi paralleli e forma d'onda multiportante</h4>
 <ul>
-<li>Schema: <span class="math inline">d[\ell]</span> → S/P → mapper → <span class="math inline">a_i[n]</span> → <span class="math inline">\phi_i(t)</span> → somma → <span class="math inline">x(t)</span>. Appunti: <span class="math inline">\phi_0(t),\dots,\phi_{N-1}(t)</span> in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base. Appunti della nuova versione: in <span class="math inline">a_0[n]</span> il pedice rappresenta l'<strong>indice della sottoportante</strong>.</li>
+<li>Schema: <span class="math inline">d[\ell]</span> → S/P → mapper → <span class="math inline">a_i[n]</span> → <span class="math inline">\phi_i(t)</span> → somma → <span class="math inline">x(t)</span>. Appunti: <span class="math inline">\phi_0(t),\dots,\phi_{N-1}(t)</span> in generale possono essere diversi; in alcuni casi non si può proprio usare lo stesso impulso di base. Appunti: in <span class="math inline">a_0[n]</span> il pedice rappresenta l'<strong>indice della sottoportante</strong>.</li>
 </ul>
 <div class="math block">f_n(t)=\sum_{i=0}^{N-1}a_i[n]\,\phi_i(t-nT_u),\qquad x(t)=\sum_{n\in\mathbb Z}f_n(t)</div><ul>
 <li><span class="math inline">f_n(t)</span> è la <strong>frame multicanale</strong> (appunti: la frame prodotta nell'<span class="math inline">n</span>-esimo intervallo di simbolo); <span class="math inline">a_i[n]</span> è il simbolo portato dalla sottoportante <span class="math inline">i</span> nel blocco OFDM <span class="math inline">n</span>. Nel modello presente un blocco dura <span class="math inline">T_u</span>, prima di aggiungere un prefisso ciclico.</li>
@@ -102,7 +104,7 @@
 <div class="math block">R_{T_u}(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}, &amp; 0\le t&lt;T_u\\[4pt] 0 &amp; \text{altrove}\end{cases}\qquad\phi_i(t)=R_{T_u}(t)\,e^{j2\pi it/T_u}</div><ul>
 <li>Le <span class="math inline">N</span> sottoportanti usano, nel modello in banda base complessa, le frequenze <span class="math inline">f_i=i\Delta f</span> con <span class="math inline">\Delta f=1/T_u</span>, <span class="math inline">i=0,\dots,N-1</span>. Appunti: non sono le frequenze finali, si deve ancora passare per l'upconverter.</li>
 <li><strong>Due forme separate di ortogonalità:</strong> sottoportanti diverse (<span class="math inline">i\neq k</span>) sono ortogonali dentro un blocco; blocchi diversi (<span class="math inline">n\neq m</span>) non si sovrappongono nel tempo nel modello ideale senza CP.</li>
-<li>Nuova versione: gli impulsi sono esponenziali complessi troncati da una finestra rettangolare di energia unitaria (appunti: <span class="math inline">e^{j2\pi it/T_u}</span> è un <strong>fasore</strong> con frequenza <span class="math inline">f_i</span>). Nell'intervallo <span class="math inline">[0,T_u)</span> la sottoportante <span class="math inline">i</span> compie <strong>esattamente <span class="math inline">i</span> cicli</strong>. Figura: <span class="math inline">\text{Re}\{e^{j2\pi it/T_u}\}</span> per <span class="math inline">i=1,2,3</span> su <span class="math inline">[0,T_u]</span>; tutte partono e finiscono a 1.</li>
+<li>gli impulsi sono esponenziali complessi troncati da una finestra rettangolare di energia unitaria (appunti: <span class="math inline">e^{j2\pi it/T_u}</span> è un <strong>fasore</strong> con frequenza <span class="math inline">f_i</span>). Nell'intervallo <span class="math inline">[0,T_u)</span> la sottoportante <span class="math inline">i</span> compie <strong>esattamente <span class="math inline">i</span> cicli</strong>. Figura: <span class="math inline">\text{Re}\{e^{j2\pi it/T_u}\}</span> per <span class="math inline">i=1,2,3</span> su <span class="math inline">[0,T_u]</span>; tutte partono e finiscono a 1.</li>
 </ul>
 <img class="zoom" src="img/ofdm-new-p8-cicli-sottoportanti.png" alt="" loading="lazy">
 <h4 id="isi-e-ici">ISI e ICI</h4>
@@ -113,7 +115,7 @@
 <div class="math block">r_i[m]=\sum_{n\in\mathbb Z}\sum_{k=0}^{N-1}a_k[n]\,\langle\phi_k(t-nT_u),\phi_i(t-mT_u)\rangle+w_i[m]</div><ul>
 <li><span class="math inline">r_i[m]</span> è l'<strong>uscita del correlatore</strong> del ramo <span class="math inline">i</span> al blocco <span class="math inline">m</span>, cioè la proiezione del segnale ricevuto sull'impulso di quel ramo e di quel blocco: <span class="math inline">r_i[m]=\langle y(t),\phi_i(t-mT_u)\rangle</span>, con <span class="math inline">y(t)=x(t)+w(t)</span>. È il numero contenuto nella statistica di decisione, quello su cui si decide. L'energia del simbolo non compare qui ma nella regola di decisione applicata dopo a <span class="math inline">r_i[m]</span>: la regola ML della Lezione 9 sceglie <span class="math inline">\hat a=\arg\max_a\big[\text{Re}(r_i[m]\,a^\ast)-\frac12\lvert a\rvert^2\big]</span>, dove <span class="math inline">\lvert a\rvert^2=\lVert a\,\phi_i\rVert^2</span> è l'energia del segnale candidato, perché l'impulso ha energia unitaria.</li>
 <li>Termini con <span class="math inline">n\neq m</span>: <strong>ISI</strong>, interferenza da altri intervalli di simbolo. Termini con <span class="math inline">n=m</span> e <span class="math inline">k\neq i</span>: <strong>ICI</strong>, interferenza da altre sottoportanti. Il termine desiderato è <span class="math inline">n=m</span>, <span class="math inline">k=i</span>; tutti gli altri si annullano se gli impulsi sono ortonormali.</li>
-<li>Appunti della nuova versione:
+<li>Appunti:
 <ul>
 <li>In <span class="math inline">\phi_k(t-nT_u)</span>: <span class="math inline">\phi_k</span> è il fasore, la traslazione di <span class="math inline">nT_u</span> è la finestra rettangolare; <span class="math inline">k</span> è l'indice delle sottoportanti, <span class="math inline">n</span> l'intervallo di simbolo che si sta considerando. In <span class="math inline">r_i[m]</span>: simbolo <span class="math inline">m</span>-esimo sullo stream <span class="math inline">i</span>-esimo; <span class="math inline">\phi_i(t-mT_u)</span> è la finestra temporale, perché si vuole stimare l'<span class="math inline">m</span>-esimo simbolo trasmesso sull'<span class="math inline">i</span>-esima portante.</li>
 <li>Potenzialmente ci sono due fonti di interferenza. L'ISI tra blocchi si chiama spesso <strong>IBI</strong> (<em>inter-block interference</em>), perché non si stanno considerando singoli segnali ma interi blocchi.</li>
@@ -140,7 +142,7 @@
 <p><em>🧩 Ridisegno mio del calcolo degli appunti. A sinistra il disegno delle due finestre: per <span class="math inline">n\neq m</span> non si sovrappongono e il prodotto è nullo. Al centro, per <span class="math inline">n=m</span>, l'integranda <span class="math inline">e^{j2\pi(k-i)t/T_u}</span> con <span class="math inline">k-i=2</span>: in <span class="math inline">T_u</span> entrano periodi interi, le aree blu e rosse si compensano e il prodotto scalare è zero. A destra la «minima variazione di frequenza» degli appunti: con <span class="math inline">(f_k-f_i)T_u=2.25</span> le aree non si compensano più e resta <span class="math inline">\lvert\text{sinc}(2.25)\rvert\approx 0.10</span>, cioè ICI.</em></p>
 <h4 id="ortogonalita-delle-sottoportanti">Ortogonalità delle sottoportanti</h4>
 <ul>
-<li>Nuova versione: blocchi diversi (<span class="math inline">n\neq m</span>) non si sovrappongono nel tempo, quindi il prodotto scalare è zero; per lo stesso blocco basta considerare <span class="math inline">n=m=0</span>. In <span class="math inline">[0,T_u)</span> il prodotto <span class="math inline">\phi_k(t)\phi_i^\ast(t)</span> compie un numero intero <span class="math inline">k-i</span> di cicli, quindi il suo integrale è zero.</li>
+<li>blocchi diversi (<span class="math inline">n\neq m</span>) non si sovrappongono nel tempo, quindi il prodotto scalare è zero; per lo stesso blocco basta considerare <span class="math inline">n=m=0</span>. In <span class="math inline">[0,T_u)</span> il prodotto <span class="math inline">\phi_k(t)\phi_i^\ast(t)</span> compie un numero intero <span class="math inline">k-i</span> di cicli, quindi il suo integrale è zero.</li>
 <li>Per uno stesso blocco OFDM:</li>
 </ul>
 <div class="math block">\langle\phi_k,\phi_i\rangle=\int_{-\infty}^{+\infty}\phi_k(t)\phi_i^\ast(t)\,dt=\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)t/T_u}dt=\begin{cases}1, &amp; k=i\\[2pt] \dfrac{e^{j2\pi(k-i)}-1}{j2\pi(k-i)}, &amp; k\neq i\end{cases}</div><ul>
@@ -169,8 +171,8 @@
 <img class="zoom" src="img/ofdm-p17-banco-correlatori.png" alt="" loading="lazy">
 <h4 id="ricevitore-ideale-in-awgn-ne-isi-ne-ici">Ricevitore ideale in AWGN: né ISI né ICI</h4>
 <ul>
-<li>Nuova versione: il banco di correlatori e il ricevitore ideale stanno in un'unica slide. Ogni ramo del banco moltiplica <span class="math inline">r(t)</span> per <span class="math inline">\phi_i^\ast(t-nT_u)</span> e <strong>integra su <span class="math inline">[nT_u,(n+1)T_u)</span></strong>, cioè sulla finestra del blocco <span class="math inline">n</span>; l'ipotesi di canale non dispersivo si scrive <span class="math inline">h(t)=\delta(t)</span>.</li>
-<li>Appunti della nuova versione: errori di sincronizzazione nel <strong>tempo</strong> ⇒ ISI; nella <strong>frequenza</strong> ⇒ ICI.</li>
+<li>il banco di correlatori e il ricevitore ideale stanno in un'unica slide. Ogni ramo del banco moltiplica <span class="math inline">r(t)</span> per <span class="math inline">\phi_i^\ast(t-nT_u)</span> e <strong>integra su <span class="math inline">[nT_u,(n+1)T_u)</span></strong>, cioè sulla finestra del blocco <span class="math inline">n</span>; l'ipotesi di canale non dispersivo si scrive <span class="math inline">h(t)=\delta(t)</span>.</li>
+<li>Appunti: errori di sincronizzazione nel <strong>tempo</strong> ⇒ ISI; nella <strong>frequenza</strong> ⇒ ICI.</li>
 <li>Con <span class="math inline">r(t)=x(t)+w(t)</span>:</li>
 </ul>
 <div class="math block">r_i[n]=\sum_{m\in\mathbb Z}\sum_{k=0}^{N-1}a_k[m]\,\langle\phi_k(t-mT_u),\phi_i(t-nT_u)\rangle+w_i[n]=a_i[n]+w_i[n]</div><ul>
@@ -184,8 +186,8 @@
 </ul>
 <div class="math block">E\{w_i[n]w_k^\ast[m]\}=N_0\int_{-\infty}^{+\infty}\phi_i^\ast(t-nT_u)\,\phi_k(t-mT_u)\,dt=N_0\,\delta_{i-k}\,\delta_{n-m}</div><ul>
 <li>I campioni di rumore alle uscite dei correlatori sono incorrelati con la stessa varianza <span class="math inline">N_0</span>; essendo gaussiani, sono anche indipendenti.</li>
-<li>Nuova versione: essendo gaussiani <strong>circolarmente simmetrici</strong>, sono indipendenti: <strong>ogni sottoportante è un canale AWGN indipendente</strong>.</li>
-<li>Appunti della nuova versione:
+<li>essendo gaussiani <strong>circolarmente simmetrici</strong>, sono indipendenti: <strong>ogni sottoportante è un canale AWGN indipendente</strong>.</li>
+<li>Appunti:
 <ul>
 <li><span class="math inline">N_0\,\delta(t-u)</span> perché si ragiona in banda base; altrimenti sarebbe <span class="math inline">N_0/2</span>.</li>
 <li><span class="math inline">w_i[n]</span> è ancora gaussiano perché la trasformazione è affine.</li>
@@ -205,28 +207,10 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li>Incorrelate e gaussiane congiuntamente ⇒ <strong>indipendenti</strong>. Sono tutte statisticamente indipendenti, sia rispetto all'indice della portante sia rispetto all'indice della finestra temporale.</li>
 </ul>
 <h3 id="spettro-del-segnale-ofdm">Spettro del segnale OFDM</h3>
-<h4 id="autocorrelazione-del-segnale-ofdm">Autocorrelazione del segnale OFDM</h4>
-<ul>
-<li>Per lo spettro medio di potenza si assumono simboli indipendenti a media nulla con <span class="math inline">E\{a_i[n]a_k^\ast[m]\}=E_s\,\delta_{i-k}\,\delta_{n-m}</span>. Allora</li>
-</ul>
-<div class="math block">R_{xx}(t,\tau)=E\{x(t)x^\ast(t-\tau)\}=E_s\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}\phi_i(t-nT_u)\,\phi_i^\ast(t-\tau-nT_u)</div><ul>
-<li><span class="math inline">R_{xx}(t,\tau)</span> dipende da <span class="math inline">t</span> oltre che da <span class="math inline">\tau</span> ed è periodica in <span class="math inline">t</span> di periodo <span class="math inline">T_u</span>: il segnale OFDM è <strong>ciclostazionario</strong>. La si media su un periodo prima della trasformata di Fourier.</li>
-</ul>
-<h4 id="psd-di-un-segnale-ofdm-ideale">PSD di un segnale OFDM ideale</h4>
-<ul>
-<li>Autocorrelazione media:</li>
-</ul>
-<div class="math block">\bar R_{xx}(\tau)=\frac{1}{T_u}\int_0^{T_u}R_{xx}(t,\tau)\,dt=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\int_{-\infty}^{+\infty}\phi_i(u)\phi_i^\ast(u-\tau)\,du=\frac{E_s}{T_u}\sum_{i=0}^{N-1}R_{\phi_i\phi_i}(\tau)</div><p>(con <span class="math inline">u=t-nT_u</span> gli intervalli <span class="math inline">[-nT_u,(1-n)T_u)</span> coprono tutta la retta).</p>
-<ul>
-<li>Per Wiener-Khinchin, e poiché <span class="math inline">\lvert\Phi_i(f)\rvert^2=T_u\,\text{sinc}^2[T_u(f-i/T_u)]</span>,</li>
-</ul>
-<div class="math block">S_{xx}(f)=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}^{N-1}\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big]</div><ul>
-<li>La PSD è una somma di sinc² traslate, una per sottoportante. Le sottoportanti ortogonali si sovrappongono in frequenza; con simboli indipendenti le loro PSD semplicemente si sommano.</li>
-</ul>
-<h4 id="nuova-versione-e-appunti-la-psd-dal-richiamo-del">Nuova versione e appunti — La PSD dal richiamo della modulazione lineare</h4>
+<h4 id="la-psd-dal-richiamo-della-modulazione-lineare">La PSD dal richiamo della modulazione lineare</h4>
 <ul>
 <li>Appunti: si <strong>quantifica il vantaggio</strong> del risparmio di banda rispetto alla FDM.</li>
-<li>La nuova versione arriva alla stessa formula senza passare per l'autocorrelazione ciclostazionaria. Ogni sottoportante è una modulazione lineare con intervallo di simbolo <span class="math inline">T_u</span> e impulso <span class="math inline">\phi_i(t)</span>.</li>
+<li>Ogni sottoportante è una modulazione lineare con intervallo di simbolo <span class="math inline">T_u</span> e impulso <span class="math inline">\phi_i(t)</span>.</li>
 <li><strong>Richiamo:</strong> con simboli a media nulla, incorrelati e di energia <span class="math inline">E_s</span>, una modulazione lineare con impulso <span class="math inline">p(t)</span> e intervallo di simbolo <span class="math inline">T</span> ha PSD <span class="math inline">(E_s/T)\lvert P(f)\rvert^2</span>.</li>
 <li>Supponendo i simboli indipendenti anche <strong>tra sottoportanti</strong> (appunti: e tra intervalli di simbolo; si stanno supponendo i.i.d., la varianza non cambia; è ragionevole, perché i bit della sorgente <span class="math inline">d(\ell)</span> passati per lo S/P continuano a essere indipendenti), le PSD delle <span class="math inline">N</span> sottoportanti si sommano:</li>
 </ul>
@@ -241,12 +225,7 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 </ul>
 <h4 id="esempio-risparmio-di-banda-con-la-sovrapposizion">Esempio: risparmio di banda con la sovrapposizione</h4>
 <ul>
-<li><span class="math inline">N</span> sottocanali con tempo di simbolo <span class="math inline">T_u</span>; per sottocanali illustrativi a coseno rialzato, <span class="math inline">\beta</span> roll-off ed <span class="math inline">\varepsilon</span> piccolo margine ai bordi:</li>
-</ul>
-<div class="math block">B_{FDM}\simeq\frac{N(1+\beta+\varepsilon)}{T_u},\qquad B_{overlap}\simeq\frac{N+\beta+\varepsilon}{T_u}\ \ \text{(contributo dei bordi contato una sola volta)}</div><ul>
-<li>Per <span class="math inline">N=128</span>, <span class="math inline">T_u=0.2</span> ms, <span class="math inline">\beta=1</span>, <span class="math inline">\varepsilon=0.1</span>: <span class="math inline">B_{FDM}=128\cdot2.1/0.2\ \text{ms}=1.344</span> MHz, <span class="math inline">B_{overlap}\simeq129.1/0.2\ \text{ms}\simeq0.646</span> MHz: la sovrapposizione dimezza circa la banda richiesta.</li>
-<li>Basato su Goldsmith, cap. 12, esempi 12.2–12.3: confronto illustrativo per il multiportante sovrapposto, non una formula esatta di banda occupata per l'OFDM a finestra rettangolare (che ha lobi laterali sinc).</li>
-<li><strong>Nuova versione, senza il margine <span class="math inline">\varepsilon</span>.</strong> FDM con impulsi a coseno rialzato di roll-off <span class="math inline">\alpha</span>: ogni sottocanale richiede <span class="math inline">(1+\alpha)/T_u</span> e le bande non si sovrappongono (appunti: a questa va aggiunta la <strong>banda di guardia</strong>). Sottocanali sovrapposti a distanza <span class="math inline">1/T_u</span>: solo i due sottocanali esterni aggiungono la loro banda in eccesso.</li>
+<li>FDM con impulsi a coseno rialzato di roll-off <span class="math inline">\alpha</span>: ogni sottocanale richiede <span class="math inline">(1+\alpha)/T_u</span> e le bande non si sovrappongono (appunti: a questa va aggiunta la <strong>banda di guardia</strong>). Sottocanali sovrapposti a distanza <span class="math inline">1/T_u</span>: solo i due sottocanali esterni aggiungono la loro banda in eccesso.</li>
 </ul>
 <div class="math block">B_{FDM}=\frac{N(1+\alpha)}{T_u},\qquad B_{overlap}\simeq\frac{N+\alpha}{T_u}\simeq\frac{N}{T_u}\quad(N\gg1)</div><ul>
 <li>Valori numerici per <span class="math inline">N=128</span>, <span class="math inline">T_u=0.2</span> ms, <span class="math inline">\alpha=1</span>: <span class="math inline">B_{FDM}=128\cdot2/0.2\ \text{ms}=1.28</span> MHz, <span class="math inline">B_{overlap}\simeq129/0.2\ \text{ms}\simeq0.645</span> MHz: la sovrapposizione dimezza circa la banda richiesta (Goldsmith, par. 12.2).</li>
@@ -261,7 +240,7 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li>I termini ritardati possono anche rovinare l'ortogonalità vista da un ricevitore che non usa un intervallo di osservazione adatto.</li>
 </ul>
 <img class="zoom" src="img/ofdm-p23-canale-dispersivo-isi.png" alt="" loading="lazy">
-<h4 id="nuova-versione-e-appunti-la-coda-del-blocco-prec">Nuova versione e appunti — La coda del blocco precedente: ISI e ICI</h4>
+<h4 id="la-coda-del-blocco-precedente-isi-e-ici">La coda del blocco precedente: ISI e ICI</h4>
 <ul>
 <li>Appunti: l'OFDM è stato introdotto come soluzione all'ISI di un <strong>canale fortemente dispersivo</strong>: grazie alla parallelizzazione, con <span class="math inline">R=R_b/N</span>, ogni ramo vede un canale meno ostile (meno dispersivo).</li>
 <li><span class="math inline">h(\tau)</span> è non nulla per <span class="math inline">0\le\tau\le T_h</span>: <span class="math inline">T_h</span> è la <strong>memoria del canale</strong>.</li>
@@ -284,7 +263,7 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <div class="math block">f_n(t)=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi it/T_u},\qquad\tilde f_n(t)=f_n(t\bmod T_u)</div><ul>
 <li>La forma d'onda trasmessa è fatta di blocchi estesi distanziati di <span class="math inline">T=T_u+T_g</span>: <span class="math inline">x_{cp}(t)=\sum_{n\in\mathbb Z}\tilde f_n(t-nT-T_g)</span>, e il blocco <span class="math inline">n</span> occupa <span class="math inline">nT\le t&lt;(n+1)T</span>: il CP in <span class="math inline">[nT,nT+T_g)</span>, la parte utile in <span class="math inline">[nT+T_g,(n+1)T)</span>.</li>
 <li><strong>Proprietà chiave:</strong> tutti gli esponenziali delle sottoportanti sono <span class="math inline">T_u</span>-periodici perché <span class="math inline">i</span> è intero; il prefisso è quindi una vera estensione periodica della forma d'onda utile.</li>
-<li>Nuova versione: il blocco esteso è <span class="math inline">\tilde f_n(t)=f_n(t\bmod T_u)</span> per <span class="math inline">-T_g\le t&lt;T_u</span> e <span class="math inline">0</span> altrove. Poiché gli esponenziali sono <span class="math inline">T_u</span>-periodici il <span class="math inline">\bmod</span> si può togliere, e il segnale col CP si scrive con nuovi impulsi <span class="math inline">\psi_i</span> lunghi <span class="math inline">T</span>:</li>
+<li>il blocco esteso è <span class="math inline">\tilde f_n(t)=f_n(t\bmod T_u)</span> per <span class="math inline">-T_g\le t&lt;T_u</span> e <span class="math inline">0</span> altrove. Poiché gli esponenziali sono <span class="math inline">T_u</span>-periodici il <span class="math inline">\bmod</span> si può togliere, e il segnale col CP si scrive con nuovi impulsi <span class="math inline">\psi_i</span> lunghi <span class="math inline">T</span>:</li>
 </ul>
 <div class="math block">x_{cp}(t)=\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}a_i[n]\,\psi_i(t-nT),\qquad\psi_i(t)=\begin{cases}\dfrac{1}{\sqrt{T_u}}\,e^{j2\pi i(t-T_g)/T_u}, &amp; 0\le t&lt;T\\[4pt] 0 &amp; \text{altrove}\end{cases}</div><p>Il blocco <span class="math inline">n</span> occupa <span class="math inline">[nT,(n+1)T)</span>, con il CP in <span class="math inline">[nT,nT+T_g)</span>.</p>
 <h4 id="finestra-utile-del-ricevitore-e-condizione-sul-c">Finestra utile del ricevitore e condizione sul CP</h4>
@@ -328,19 +307,11 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 </ul>
 <div class="math block">r_i[n]=\frac{1}{\sqrt{T_u}}\int_0^{T_u}y_n(u)\,e^{-j2\pi iu/T_u}du=\sum_{k=0}^{N-1}a_k[n]\,H\Big(\frac{k}{T_u}\Big)\frac{1}{T_u}\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du+w_i[n]</div><ul>
 <li>Poiché l'ultimo integrale vale <span class="math inline">\delta_{k-i}</span>: <span class="math inline">r_i[n]=H(i/T_u)\,a_i[n]+w_i[n]</span>, <strong>niente ICI</strong>.</li>
-<li>Nuova versione: nella finestra <span class="math inline">\phi_k(u)=e^{j2\pi ku/T_u}/\sqrt{T_u}</span>, quindi <span class="math inline">y_n(u)=\sum_k a_k[n]H(k/T_u)\,\phi_k(u)+w_n(u)</span> e il correlatore dà <span class="math inline">r_i[n]=\int_0^{T_u}y_n(u)\phi_i^\ast(u)\,du=\sum_k a_k[n]H(k/T_u)\underbrace{\langle\phi_k,\phi_i\rangle}_{\delta_{k-i}}+w_i[n]</span>. Ogni sottoportante conserva il suo impulso, scalato dal <strong>proprio guadagno</strong> <span class="math inline">H(i/T_u)</span>.</li>
-</ul>
-<h4 id="nota-sulla-normalizzazione-degli-impulsi-ofdm">Nota sulla normalizzazione degli impulsi OFDM</h4>
-<ul>
-<li>Negli appunti a mano della lezione gli impulsi trasmessi e ricevuti possono essere normalizzati sulla durata completa del blocco <span class="math inline">T=T_u+T_g</span> invece che su quella utile <span class="math inline">T_u</span>.</li>
-<li>Un'ampiezza <span class="math inline">1/\sqrt T</span> in trasmissione e in ricezione introduce il fattore <span class="math inline">\frac1T\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du=\frac{T_u}{T}\delta_{k-i}</span>, e la statistica di decisione diventa</li>
-</ul>
-<div class="math block">r_i[n]=\frac{T_u}{T}\,H\Big(\frac{i}{T_u}\Big)a_i[n]+w_i[n]</div><ul>
-<li>Nella derivazione presente gli impulsi utili hanno energia unitaria su <span class="math inline">T_u</span> e il fattore vale 1: le due formule differiscono solo per la normalizzazione, non per la proprietà OFDM.</li>
+<li>nella finestra <span class="math inline">\phi_k(u)=e^{j2\pi ku/T_u}/\sqrt{T_u}</span>, quindi <span class="math inline">y_n(u)=\sum_k a_k[n]H(k/T_u)\,\phi_k(u)+w_n(u)</span> e il correlatore dà <span class="math inline">r_i[n]=\int_0^{T_u}y_n(u)\phi_i^\ast(u)\,du=\sum_k a_k[n]H(k/T_u)\underbrace{\langle\phi_k,\phi_i\rangle}_{\delta_{k-i}}+w_i[n]</span>. Ogni sottoportante conserva il suo impulso, scalato dal <strong>proprio guadagno</strong> <span class="math inline">H(i/T_u)</span>.</li>
 </ul>
 <h4 id="l-equalizzazione-in-frequenza-segue-direttamente">L'equalizzazione in frequenza segue direttamente</h4>
 <ul>
-<li>Nuova versione: non serve un equalizzatore nel dominio del tempo, perché il canale con memoria è diventato <strong><span class="math inline">N</span> canali piatti in parallelo</strong>.</li>
+<li>non serve un equalizzatore nel dominio del tempo, perché il canale con memoria è diventato <strong><span class="math inline">N</span> canali piatti in parallelo</strong>.</li>
 <li>Dopo la rimozione di un CP sufficiente: <span class="math inline">r_i[n]=H(i/T_u)a_i[n]+w_i[n]</span>. Per un coefficiente di canale noto e non nullo, <strong>una sola divisione complessa</strong> compensa il canale sulla sottoportante <span class="math inline">i</span>:</li>
 </ul>
 <div class="math block">\hat a_i[n]=\frac{r_i[n]}{H(i/T_u)}=a_i[n]+\frac{w_i[n]}{H(i/T_u)}</div><ul>
@@ -350,12 +321,14 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <h3 id="realizzazione-con-ifft-e-fft">Realizzazione con IFFT e FFT</h3>
 <h4 id="il-campionamento-uniforme-rivela-la-ifft">Il campionamento uniforme rivela la IFFT</h4>
 <ul>
-<li>Si campiona l'<span class="math inline">n</span>-esima forma d'onda utile in <span class="math inline">u=qT_c</span>, <span class="math inline">q=0,\dots,N-1</span>, con <span class="math inline">T_c=T_u/N</span>, <span class="math inline">f_s=1/T_c=N/T_u=N\Delta f</span> (nuova versione: la frequenza di campionamento è <span class="math inline">N</span> volte la spaziatura). Dopo un aggiustamento di guadagno costante (<span class="math inline">f_n(qT_c)=x_n[q]/\sqrt{T_c}</span>, perché <span class="math inline">e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}</span>):</li>
+<li>Si campiona l'<span class="math inline">n</span>-esima forma d'onda utile in <span class="math inline">u=qT_c</span>, <span class="math inline">q=0,\dots,N-1</span>, con <span class="math inline">T_c=T_u/N</span>, <span class="math inline">f_s=1/T_c=N/T_u=N\Delta f</span> (la frequenza di campionamento è <span class="math inline">N</span> volte la spaziatura). Dopo un aggiustamento di guadagno costante (<span class="math inline">f_n(qT_c)=x_n[q]/\sqrt{T_c}</span>, perché <span class="math inline">e^{j2\pi iqT_c/T_u}=e^{j2\pi iq/N}</span>):</li>
 </ul>
 <div class="math block">x_n[q]=\frac{1}{\sqrt N}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi iq/N}=\text{IDFT}\{a_i[n]\}[q]</div><ul>
 <li><span class="math inline">\{a_i[n]\}</span>: gli <span class="math inline">N</span> simboli d'ingresso nel dominio della frequenza; <span class="math inline">\{x_n[q]\}</span>: gli <span class="math inline">N</span> campioni nel tempo del blocco OFDM utile.</li>
 <li>Una IFFT veloce realizza la IDFT in <span class="math inline">O(N\log N)</span> operazioni, invece di <span class="math inline">N</span> oscillatori separati nel tempo. La normalizzazione <span class="math inline">1/\sqrt N</span> rende DFT e IDFT unitarie; il guadagno analogico di trasmissione assorbe la costante tra <span class="math inline">f_n(t)</span> campionata e <span class="math inline">x_n[q]</span>.</li>
 </ul>
+<img class="zoom" src="img/tsd-12-p50.png" alt="" loading="lazy">
+<p><em>Lo schema manoscritto segue il blocco dal convertitore serie/parallelo alla FFT in ricezione. Il canale equivalente fra i due vettori in frequenza è diagonale quando il prefisso copre la memoria del canale.</em></p>
 <h4 id="rappresentazione-matriciale-di-dft-e-idft">Rappresentazione matriciale di DFT e IDFT</h4>
 <ul>
 <li><span class="math inline">\mathbf a_n=[a_0[n],\dots,a_{N-1}[n]]^T</span>, <span class="math inline">\mathbf x_n=[x_n[0],\dots,x_n[N-1]]^T</span>:</li>
@@ -380,6 +353,9 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li><span class="math inline">P</span> è il numero di campioni trasmessi per blocco e <span class="math inline">T_g=L_{cp}T_c</span>.</li>
 </ul>
 <img class="zoom" src="img/ofdm-p36-cp-discreto.png" alt="" loading="lazy">
+<ul>
+<li>Negli appunti il blocco di aggiunta del CP è una matrice con <span class="math inline">N+L_{cp}</span> righe. Le prime <span class="math inline">L_{cp}</span> sono le ultime righe di <span class="math inline">I_N</span>, seguite dall’intera identità. Il prodotto copia quindi la coda davanti al vettore senza alterare i campioni utili.</li>
+</ul>
 <h4 id="esempio-numerico-di-inserimento-del-cp">Esempio numerico di inserimento del CP</h4>
 <ul>
 <li><span class="math inline">N=8</span>, <span class="math inline">L_{cp}=3</span>. Sequenza utile (8 campioni) <span class="math inline">x[0],\dots,x[7]</span>; si copiano gli ultimi tre all'inizio: <span class="math inline">x[5],x[6],x[7],x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7]</span>.</li>
@@ -405,7 +381,7 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 </ul>
 <div class="math block">Y_n[k]=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}y_n[q]e^{-j2\pi kq/N}=\underbrace{\sum_{\ell=0}^{L_h}h[\ell]e^{-j2\pi k\ell/N}}_{H[k]}\ \underbrace{\frac{1}{\sqrt N}\sum_{p=0}^{N-1}x_n[p]e^{-j2\pi kp/N}}_{a_k[n]}+W_n[k]</div><div class="math block">Y_n[k]=H[k]\,a_k[n]+W_n[k]</div><ul>
 <li><span class="math inline">H[k]</span> è la risposta in frequenza del canale campionato in <span class="math inline">f_k=k/T_u</span>: la controparte discreta di <span class="math inline">H(k/T_u)</span> trovata a tempo continuo.</li>
-<li>Nuova versione: teorema della convoluzione circolare e relazione in frequenza stanno in un'unica slide, con la sostituzione <span class="math inline">p=(q-\ell)\bmod N</span> scritta nel passaggio. Con la DFT unitaria, <span class="math inline">W_n[k]</span> è ancora <strong>bianco</strong>, con la stessa varianza di <span class="math inline">w_n[q]</span>.</li>
+<li>teorema della convoluzione circolare e relazione in frequenza stanno in un'unica slide, con la sostituzione <span class="math inline">p=(q-\ell)\bmod N</span> scritta nel passaggio. Con la DFT unitaria, <span class="math inline">W_n[k]</span> è ancora <strong>bianco</strong>, con la stessa varianza di <span class="math inline">w_n[q]</span>.</li>
 </ul>
 <h3 id="equalizzazione-codifica-e-sistema-completo">Equalizzazione, codifica e sistema completo</h3>
 <h4 id="relazioni-scalari-indipendenti-dopo-la-dft">Relazioni scalari indipendenti dopo la DFT</h4>
@@ -439,24 +415,12 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <div class="math block">\hat a_{LMMSE}[k]=\frac{E_sH^\ast[k]}{E_s\lvert H[k]\rvert^2+N_0}\,Y[k]</div><p>Limita l'amplificazione del rumore al prezzo di una stima lineare polarizzata (per <span class="math inline">N_0\to0</span> ritorna lo ZF).</p>
 <ul>
 <li>La rivelazione coerente pratica richiede anche la stima di canale; codifica e interleaving sono importanti vicino alle forti attenuazioni.</li>
-<li>Nuova versione:
-<ul>
-<li>Lo ZF, con varianza del rumore <span class="math inline">N_0/\lvert H[k]\rvert^2</span>, dà un rumore grande quando <span class="math inline">\lvert H[k]\rvert</span> è piccolo: <strong>noise enhancement</strong>.</li>
-<li>Per l'MMSE i simboli hanno energia <span class="math inline">E_s</span> e sono indipendenti dal rumore. <strong>Alto SNR</strong> (<span class="math inline">E_s\lvert H[k]\rvert^2\gg N_0</span>): l'MMSE si riduce allo ZF. <strong>Basso SNR</strong>: non amplifica il rumore, al prezzo di una stima polarizzata.</li>
-<li>In pratica <span class="math inline">H[k]</span> si stima con <strong>simboli pilota</strong> noti.</li>
-</ul>
-</li>
+<li>Con <span class="math inline">E_s\lvert H[k]\rvert^2\gg N_0</span> il denominatore è dominato dal contributo utile e il guadagno tende a <span class="math inline">1/H[k]</span>. A basso SNR il termine <span class="math inline">N_0</span> limita l’amplificazione del rumore. Si stima <span class="math inline">H[k]</span> tramite simboli pilota noti.</li>
 </ul>
 <h4 id="codifica-e-interleaving-sulle-sottoportanti">Codifica e interleaving sulle sottoportanti</h4>
 <ul>
-<li>Se <span class="math inline">\lvert H[k]\rvert</span> è piccolo su alcuni toni, i simboli rivelati lì sono meno affidabili. La codifica di canale introduce ridondanza; un interleaver distribuisce i bit codificati su sottoportanti e blocchi OFDM diversi. Il decodificatore sfrutta i bit ricevuti in modo affidabile per correggere gli errori sui toni ricevuti male: è un motivo semplice per combinare l'OFDM con codifica e interleaving in frequenza.</li>
-<li>Figura: griglia tempo (orizzontale) – sottoportante <span class="math inline">k</span> (verticale), i bit codificati sono sparsi sulla griglia. Concetto adattato da Goldsmith, par. 12.3.1; le celle colorate sono uno schema di interleaving, non un codice specifico.</li>
-</ul>
-<img class="zoom" src="img/ofdm-p45-interleaving.png" alt="" loading="lazy">
-<h4 id="nuova-versione-una-sottoportante-debole-tocca-po">Nuova versione — Una sottoportante debole tocca pochi bit di ogni parola di codice</h4>
-<ul>
 <li>Le sottoportanti con <span class="math inline">\lvert H[k]\rvert</span> piccolo sono inaffidabili: i loro simboli sono probabilmente rivelati in errore.</li>
-<li>La codifica aggiunge ridondanza; l'interleaver distribuisce i bit codificati di <strong>ogni parola di codice</strong> su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo <strong>pochi bit di ciascuna parola</strong>, che il decodificatore riesce a correggere (Goldsmith, par. 12.3).</li>
+<li>La codifica aggiunge ridondanza; l'interleaver distribuisce i bit codificati di <strong>ogni parola di codice</strong> su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo <strong>pochi bit di ciascuna parola</strong>, che il decodificatore può correggere se il loro numero resta entro la capacità del codice.</li>
 <li>Figura: griglia tempo – sottoportante <span class="math inline">k</span>; le celle blu sono i bit della parola A, quelle arancioni della parola B, sparse sulla griglia; la riga evidenziata è la sottoportante debole (<em>weak k</em>), che contiene un solo bit di A e uno di B.</li>
 </ul>
 <img class="zoom" src="img/ofdm-new-p35-interleaving-parole-codice.png" alt="" loading="lazy">
@@ -488,22 +452,6 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li>Figura: CP (<span class="math inline">L_{cp}</span> campioni) seguito dai campioni utili (<span class="math inline">N</span>).</li>
 <li>L'overhead si paga in tempo e in energia trasmessa, non nel numero di sottoportanti che portano informazione. Il rate netto dipende anche dalle sottoportanti attive, dall'allocazione dei piloti, dalla dimensione della costellazione e dalla codifica di canale.</li>
 </ul>
-<h4 id="esempio-numerico-di-goldsmith-scelta-del-prefiss">Esempio numerico di Goldsmith: scelta del prefisso</h4>
-<ul>
-<li>Canale LTI campionato con <span class="math inline">T_c=1\ \mu</span>s e memoria massima di <span class="math inline">5\ \mu</span>s; si sceglie <span class="math inline">N=128</span>, <span class="math inline">L_{cp}=8</span> campioni:</li>
-</ul>
-<div class="math block">T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=8\ \mu\text{s}&gt;5\ \mu\text{s},\quad T=T_u+T_g=136\ \mu\text{s},\quad\eta_{CP}=\frac{128}{136}\simeq94.1\%</div><ul>
-<li>Con tutti i 128 toni in 16-QAM non codificata il rate lordo è <span class="math inline">R_b=128\log_2(16)/136\ \mu\text{s}\simeq3.76</span> Mbit/s.</li>
-<li>Adattato numericamente da Goldsmith, esempio 12.4. Numero di toni dati, codifica, piloti e guardie spettrali possono ridurre il throughput pratico.</li>
-</ul>
-<h4 id="nuova-versione-esempio-scelta-del-prefisso-con-l">Nuova versione — Esempio: scelta del prefisso con <span class="math inline">L_{cp}=5</span></h4>
-<ul>
-<li><strong>I numeri cambiano rispetto alla prima versione:</strong> si prende il CP più corto ammesso, <span class="math inline">L_{cp}=5</span> invece di 8.</li>
-<li>Sistema con <span class="math inline">T_c=1\ \mu</span>s (banda di 1 MHz), memoria del canale <span class="math inline">T_h=5\ \mu</span>s, <span class="math inline">N=128</span> sottoportanti. CP: <span class="math inline">L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5</span>; si sceglie <span class="math inline">L_{cp}=5</span>.</li>
-</ul>
-<div class="math block">T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=5\ \mu\text{s},\quad T=T_u+T_g=133\ \mu\text{s},\quad\eta_{cp}=\frac{128}{133}\simeq96.2\%</div><ul>
-<li>Con tutte le 128 sottoportanti in 16-QAM non codificata (4 bit/simbolo): <span class="math inline">R_b=128\cdot4/133\ \mu\text{s}\simeq3.85</span> Mbit/s. Senza CP sarebbe <span class="math inline">512/128\ \mu\text{s}=4</span> Mbit/s: <strong>il CP costa meno del 4%</strong>. Goldsmith, par. 12.4.</li>
-</ul>
 <h4 id="l-overhead-del-cp-nel-bit-rate">L'overhead del CP nel bit rate</h4>
 <ul>
 <li>Se <span class="math inline">N_d</span> sottoportanti portano dati, ciascuna con una costellazione <span class="math inline">M</span>-aria, un blocco contiene <span class="math inline">N_b=N_d\log_2(M)</span> bit non codificati. Un simbolo OFDM trasmesso occupa <span class="math inline">T_u+T_g</span> secondi:</li>
@@ -511,16 +459,23 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <div class="math block">R_b=\frac{N_d\log_2(M)}{T_u+T_g}=\frac{N_d\log_2(M)}{T_u}\,\frac{N}{N+L_{cp}}</div><ul>
 <li>Aggiungere un prefisso riduce il symbol rate del fattore <span class="math inline">N/(N+L_{cp})</span>. Il rate si riduce anche quando alcune portanti sono riservate invece che usate per i dati; il rate netto dipende inoltre dal tasso del codice correttore (se c'è codifica).</li>
 </ul>
+<h4 id="esempio-scelta-del-prefisso-con-l-cp-5">Esempio: scelta del prefisso con <span class="math inline">L_{cp}=5</span></h4>
+<ul>
+<li>Sistema con <span class="math inline">T_c=1\ \mu</span>s (banda di 1 MHz), memoria del canale <span class="math inline">T_h=5\ \mu</span>s, <span class="math inline">N=128</span> sottoportanti. CP: <span class="math inline">L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5</span>; si sceglie <span class="math inline">L_{cp}=5</span>.</li>
+</ul>
+<div class="math block">T_u=NT_c=128\ \mu\text{s},\quad T_g=L_{cp}T_c=5\ \mu\text{s},\quad T=T_u+T_g=133\ \mu\text{s},\quad\eta_{cp}=\frac{128}{133}\simeq96.2\%</div><ul>
+<li>Con tutte le 128 sottoportanti in 16-QAM non codificata (4 bit/simbolo): <span class="math inline">R_b=128\cdot4/133\ \mu\text{s}\simeq3.85</span> Mbit/s. Senza CP sarebbe <span class="math inline">512/128\ \mu\text{s}=4</span> Mbit/s: <strong>il CP costa meno del 4%</strong>. Goldsmith, par. 12.4.</li>
+</ul>
 <h4 id="ieee-802-11a-i-parametri-temporali">IEEE 802.11a: i parametri temporali</h4>
 <ul>
 <li>Canale da 20 MHz e <span class="math inline">N=64</span> punti di IFFT: <span class="math inline">T_c=1/20\ \text{MHz}=0.05\ \mu</span>s, <span class="math inline">\Delta f=20\ \text{MHz}/64=312.5</span> kHz; durata utile <span class="math inline">T_u=NT_c=3.2\ \mu</span>s.</li>
 <li>Un prefisso di <span class="math inline">L_{cp}=16</span> aggiunge <span class="math inline">T_g=16T_c=0.8\ \mu</span>s; <span class="math inline">T=T_u+T_g=4\ \mu</span>s.</li>
 <li>Il prefisso è il <span class="math inline">16/80=20\%</span> dei campioni trasmessi, la frazione di campioni utili <span class="math inline">64/80=80\%</span>.</li>
-<li>Nuova versione: il CP può assorbire memorie del canale fino a <span class="math inline">0.8\ \mu</span>s (<strong>ambienti indoor</strong>).</li>
+<li>il CP può assorbire memorie del canale fino a <span class="math inline">0.8\ \mu</span>s (<strong>ambienti indoor</strong>).</li>
 </ul>
 <h4 id="ieee-802-11a-bit-rate-non-codificati">IEEE 802.11a: bit rate non codificati</h4>
 <ul>
-<li>48 sottoportanti portano dati per simbolo OFDM (nuova versione: delle 64, le altre portano piloti o restano vuote); con simbolo di <span class="math inline">4\ \mu</span>s:</li>
+<li>48 sottoportanti portano dati per simbolo OFDM (delle 64, le altre portano piloti o restano vuote); con simbolo di <span class="math inline">4\ \mu</span>s:</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -554,19 +509,19 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 </tbody>
 </table></div>
 <ul>
-<li>Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s). Nuova versione: 64-QAM con codice di tasso 3/4 dà <span class="math inline">72\cdot3/4=54</span> Mbit/s.</li>
+<li>Sono bit rate fisici grezzi, prima dell'overhead di codifica: per esempio un codice di tasso 1/2 dimezza il rate netto (BPSK: 6 Mbit/s). 64-QAM con codice di tasso 3/4 dà <span class="math inline">72\cdot3/4=54</span> Mbit/s.</li>
 </ul>
-<h4 id="modulazione-adattativa-costellazioni-diverse-su-">Modulazione adattativa: costellazioni diverse su toni diversi</h4>
+<h4 id="modulazione-adattativa-su-un-canale-a-due-prese">Modulazione adattativa su un canale a due prese</h4>
 <ul>
-<li>Quando i guadagni <span class="math inline">H[k]</span> sono noti al trasmettitore, ordine di modulazione o potenza trasmessa possono variare con <span class="math inline">k</span>: i toni deboli possono usare costellazioni robuste (o non portare dati), i toni forti più bit.</li>
-<li>Figura: toni <span class="math inline">0,\dots,6</span> con QPSK, QPSK, 16-QAM, 64-QAM, nessun dato, 16-QAM, QPSK.</li>
-</ul>
-<div class="math block">R_{gross}=\frac1T\sum_{k\in\mathcal D}\log_2M_k\qquad(M_k\ge2)</div><p>con <span class="math inline">\mathcal D</span> insieme dei toni dati attivi. Goldsmith, par. 12.3.4. Il caricamento adattativo richiede informazione sulla qualità del canale al trasmettitore; non è obbligatorio in tutti gli standard OFDM.</p>
-<img class="zoom" src="img/ofdm-p53-modulazione-adattativa.png" alt="" loading="lazy">
-<h4 id="nuova-versione-modulazione-adattativa-su-un-cana">Nuova versione — Modulazione adattativa su un canale a due prese</h4>
-<ul>
-<li>Se il trasmettitore conosce i guadagni <span class="math inline">H[k]</span>, ogni sottoportante può usare una costellazione diversa: più bit dove l'SNR è alto, meno (o nessuno) dove è basso. Serve la conoscenza del canale al trasmettitore, cioè un <strong>feedback</strong> (Goldsmith, par. 12.3).</li>
-<li>Figura (nuova): canale a due prese <span class="math inline">h=[1,\,0.8]</span>, <span class="math inline">N=16</span>. In alto l'SNR per sottoportante in dB, da circa 19 dB ai bordi a 0 dB in <span class="math inline">k=8</span>; in basso la costellazione scelta con soglie di SNR: 64-QAM (6 bit) per <span class="math inline">k=0</span>–<span class="math inline">3</span> e <span class="math inline">13</span>–<span class="math inline">15</span>, 16-QAM (4 bit) per <span class="math inline">k=4,5,11,12</span>, QPSK (2 bit) per <span class="math inline">k=6,7,9,10</span>, nessun dato (<em>off</em>) in <span class="math inline">k=8</span>.</li>
+<li>
+<p>Negli appunti il trasmettitore deve conoscere il canale per configurare mapper diversi. Un’unica costellazione per tutti i toni non realizzerebbe questa allocazione.</p>
+</li>
+<li>
+<p>Se il trasmettitore conosce i guadagni <span class="math inline">H[k]</span>, ogni sottoportante può usare una costellazione diversa: più bit dove l'SNR è alto, meno (o nessuno) dove è basso. Serve la conoscenza del canale al trasmettitore, cioè un <strong>feedback</strong> (Goldsmith, par. 12.3).</p>
+</li>
+<li>
+<p>Figura: canale a due prese <span class="math inline">h=[1,\,0.8]</span>, <span class="math inline">N=16</span>. In alto l'SNR per sottoportante in dB, da circa 19 dB ai bordi a 0 dB in <span class="math inline">k=8</span>; in basso la costellazione scelta con soglie di SNR: 64-QAM (6 bit) per <span class="math inline">k=0</span>–<span class="math inline">3</span> e <span class="math inline">13</span>–<span class="math inline">15</span>, 16-QAM (4 bit) per <span class="math inline">k=4,5,11,12</span>, QPSK (2 bit) per <span class="math inline">k=6,7,9,10</span>, nessun dato (<em>off</em>) in <span class="math inline">k=8</span>.</p>
+</li>
 </ul>
 <div class="math block">R_b=\frac1T\sum_{k\in\mathcal D}\log_2M_k</div><p>con <span class="math inline">\mathcal D</span> insieme delle sottoportanti dati attive e <span class="math inline">M_k</span> dimensione della costellazione sulla sottoportante <span class="math inline">k</span>.</p>
 <img class="zoom" src="img/ofdm-new-p42-modulazione-adattativa.png" alt="" loading="lazy">
@@ -585,28 +540,10 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li>IFFT unitaria di <span class="math inline">N</span> simboli: <span class="math inline">x[q]=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}a[k]e^{j2\pi kq/N}</span>.</li>
 <li>Se tutti i simboli hanno la stessa fase e <span class="math inline">\lvert a[k]\rvert=1</span>: <span class="math inline">x[0]=N/\sqrt N=\sqrt N</span>, <span class="math inline">\lvert x[0]\rvert^2=N</span>. Poiché la IFFT è unitaria, <span class="math inline">\frac1N\sum_{q=0}^{N-1}\lvert x[q]\rvert^2=1</span>.</li>
 <li>Il PAPR campionato vale quindi <span class="math inline">N</span> per questo blocco (<span class="math inline">10\log_{10}N</span> dB): mostra come sottoportanti allineate producano una grande ampiezza istantanea.</li>
-<li>Nuova versione: il caso peggiore è quello con tutti i simboli in fase, per esempio <span class="math inline">a[k]=1</span>. Il PAPR vale <strong>12 dB per <span class="math inline">N=16</span></strong> e <strong>18 dB per <span class="math inline">N=64</span></strong>. Casi così sono rari, ma il PAPR cresce con il numero di sottoportanti.</li>
+<li>il caso peggiore è quello con tutti i simboli in fase, per esempio <span class="math inline">a[k]=1</span>. Il PAPR vale <strong>12 dB per <span class="math inline">N=16</span></strong> e <strong>18 dB per <span class="math inline">N=64</span></strong>. Casi così sono rari, ma il PAPR cresce con il numero di sottoportanti.</li>
 </ul>
-<h4 id="un-piccolo-errore-di-frequenza-rompe-l-ortogonal">Un piccolo errore di frequenza rompe l'ortogonalità</h4>
+<h4 id="sensibilita-agli-errori-di-frequenza-e-di-tempo">Sensibilità agli errori di frequenza e di tempo</h4>
 <ul>
-<li>Con un errore di frequenza della portante <span class="math inline">\delta f</span> al ricevitore, il segnale ricevuto contiene il fattore <span class="math inline">e^{j2\pi\delta ft}</span>. La proiezione dell'<span class="math inline">i</span>-esimo correlatore sulla <span class="math inline">k</span>-esima sottoportante ideale è proporzionale a</li>
-</ul>
-<div class="math block">\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}dt</div><ul>
-<li>L'integrale è in generale non nullo anche per <span class="math inline">k\neq i</span> (è la condizione sinc con <span class="math inline">\nu T_u=k-i+\delta fT_u</span>): la variabile di decisione <span class="math inline">i</span> contiene contributi delle altre sottoportanti (ICI).</li>
-<li>L'ortogonalità delle sottoportanti si basa su una spaziatura <strong>esatta</strong> <span class="math inline">\Delta f=1/T_u</span>: l'OFDM è sensibile agli errori nella frequenza dell'oscillatore.</li>
-</ul>
-<h4 id="offset-di-frequenza-e-di-tempo-il-modello-a-temp">Offset di frequenza e di tempo: il modello a tempo discreto</h4>
-<ul>
-<li>A tempo discreto, sia <span class="math inline">\epsilon_f=\delta f/\Delta f</span> l'offset normalizzato alla spaziatura delle sottoportanti. Dopo la FFT</li>
-</ul>
-<div class="math block">Y[k]=\underbrace{C_0(\epsilon_f)H[k]a[k]}_{\text{utile}}+\underbrace{\sum_{i\neq k}C_{k-i}(\epsilon_f)H[i]a[i]}_{\text{ICI}}+W[k],\qquad C_m(\epsilon_f)=\frac1N\sum_{q=0}^{N-1}e^{j2\pi(\epsilon_f-m)q/N}</div><p>(il fattore campionato è <span class="math inline">e^{j2\pi\delta f\,qT_c}=e^{j2\pi\epsilon_fq/N}</span>; per <span class="math inline">\epsilon_f=0</span>, <span class="math inline">C_0=1</span> e <span class="math inline">C_{m\neq0}=0</span>).</p>
-<ul>
-<li>Un errore di timing <strong>dentro</strong> il CP, se la finestra FFT contiene ancora campioni periodici validi, provoca soprattutto una rampa di fase lungo le sottoportanti; errori oltre il CP possono causare ISI e ICI.</li>
-<li>Lo sviluppo presente assume un canale LTI per tutta la trasmissione considerata.</li>
-</ul>
-<h4 id="nuova-versione-sensibilita-agli-errori-di-freque">Nuova versione — Sensibilità agli errori di frequenza e di tempo</h4>
-<ul>
-<li>Offset di frequenza e di tempo stanno in un'unica slide, senza i coefficienti <span class="math inline">C_m(\epsilon_f)</span> e con il risultato in forma chiusa.</li>
 <li><strong>Offset della portante.</strong> Con un errore <span class="math inline">\delta f</span> il segnale ricevuto contiene <span class="math inline">e^{j2\pi\delta ft}</span>. Correlando la sottoportante <span class="math inline">k</span> con la <span class="math inline">i</span>, e posto <span class="math inline">\epsilon_f=\delta f\,T_u=\delta f/\Delta f</span>:</li>
 </ul>
 <div class="math block">\frac{1}{T_u}\int_0^{T_u}e^{j2\pi[(k-i)/T_u+\delta f]t}\,dt=e^{j\pi(k-i+\epsilon_f)}\,\text{sinc}(k-i+\epsilon_f)</div><ul>
@@ -667,9 +604,9 @@ E\big[w_i(n)\,w_k^\ast(m)\big]&amp;=E\Big[\int_{-\infty}^{+\infty}w(t)\,\phi_i^\
 <li><strong>Due ortogonalità.</strong> Sottoportanti diverse (<span class="math inline">i\neq k</span>) sono ortogonali <em>dentro</em> un blocco; blocchi diversi (<span class="math inline">n\neq m</span>) non si sovrappongono nel tempo. Insieme formano la <strong>biortogonalità</strong>, spiegata nella sezione qui sotto.</li>
 <li><strong>Ricevitore.</strong> Un banco di <span class="math inline">N</span> correlatori, ciascuno moltiplica per <span class="math inline">\phi_i^\ast(t-nT_u)</span> e integra: un solo calcolo estrae l'<span class="math inline">i</span>-esimo simbolo, a meno del rumore, se il canale non distorce. Nella slide la prof sottolinea che l'OFDM sostituisce i filtri con un <strong>banco di proiezioni ortogonali, realizzato con una FFT</strong> (ofdm con fft).</li>
 </ul>
-<h4 id="ofdm-che-cosa-aggiunge-la-nuova-versione-delle-slide">Che cosa aggiunge la nuova versione delle slide</h4>
+<h4 id="ofdm-osservazioni-sugli-schemi-e-sulle-forme-d-onda">Osservazioni sugli schemi e sulle forme d’onda</h4>
 <ul>
-<li><strong>Simbolo lungo ⇒ poca memoria.</strong> Ogni flusso lento ha un intervallo di simbolo lungo, quindi risente solo marginalmente della memoria del canale. È lo stesso ragionamento degli appunti della prima versione, detto in una riga.</li>
+<li><strong>Simbolo lungo ⇒ poca memoria.</strong> Ogni flusso lento ha un intervallo di simbolo lungo, quindi risente solo marginalmente della memoria del canale. È lo stesso ragionamento degli appunti, detto in una riga.</li>
 <li><strong>Ogni ramo FDM è una modulazione lineare</strong> a rate <span class="math inline">R_b/N</span>, e le <strong>bande di guardia sprecano banda</strong>: è il costo che l'OFDM elimina.</li>
 <li><strong>Il fasore compie <span class="math inline">i</span> cicli.</strong> <span class="math inline">e^{j2\pi it/T_u}</span> è un fasore di frequenza <span class="math inline">f_i</span>. In <span class="math inline">[0,T_u)</span> la sottoportante <span class="math inline">i</span> fa esattamente <span class="math inline">i</span> giri: la figura mostra <span class="math inline">\text{Re}\{e^{j2\pi it/T_u}\}</span> per <span class="math inline">i=1,2,3</span>, che partono e finiscono tutte a 1.</li>
 </ul>
@@ -820,25 +757,7 @@ E\{w_i[n]w_k^\ast[m]\}&amp;=\iint E\{w(t)w^\ast(u)\}\,\phi_i^\ast(t-nT_u)\,\phi_
 <li><strong>Che cosa significa</strong> (appunti): i campioni sono indipendenti sia rispetto all'indice della portante sia rispetto all'indice della finestra temporale. La nuova versione lo dice così: <strong>ogni sottoportante è un canale AWGN indipendente</strong>, e la si può rivelare da sola.</li>
 </ul>
 </details>
-<details class="der"><summary>Derivazione — Autocorrelazione e PSD del segnale OFDM</summary>
-<div class="math block">
-\begin{aligned}
-R_{xx}(t,\tau)&amp;=E\{x(t)x^\ast(t-\tau)\} &amp;&amp; \text{definizione}\\
-&amp;=\sum_{n,m}\sum_{i,k}E\{a_i[n]a_k^\ast[m]\}\,\phi_i(t-nT_u)\,\phi_k^\ast(t-\tau-mT_u) &amp;&amp; \text{linearità della media}\\
-&amp;=E_s\sum_{n\in\mathbb Z}\sum_{i=0}^{N-1}\phi_i(t-nT_u)\,\phi_i^\ast(t-\tau-nT_u) &amp;&amp; \text{restano } i=k,\ n=m\\
-R_{xx}(t+T_u,\tau)&amp;=R_{xx}(t,\tau) &amp;&amp; n\to n+1 \text{ nella somma: ciclostazionario}\\
-\bar R_{xx}(\tau)&amp;=\frac{1}{T_u}\int_0^{T_u}R_{xx}(t,\tau)\,dt=\frac{E_s}{T_u}\sum_i\sum_n\int_{-nT_u}^{(1-n)T_u}\phi_i(u)\phi_i^\ast(u-\tau)\,du &amp;&amp; u=t-nT_u\\
-&amp;=\frac{E_s}{T_u}\sum_{i=0}^{N-1}\int_{-\infty}^{+\infty}\phi_i(u)\phi_i^\ast(u-\tau)\,du=\frac{E_s}{T_u}\sum_iR_{\phi_i\phi_i}(\tau) &amp;&amp; \text{gli intervalli coprono tutta la retta}\\
-\Phi_0(f)&amp;=\frac{1}{\sqrt{T_u}}\int_0^{T_u}e^{-j2\pi ft}dt=\sqrt{T_u}\,e^{-j\pi fT_u}\,\text{sinc}(fT_u) &amp;&amp; \text{trasformata della finestra}\\
-\Phi_i(f)&amp;=\Phi_0(f-i/T_u)\ \Rightarrow\ \lvert\Phi_i(f)\rvert^2=T_u\,\text{sinc}^2\big[T_u(f-i/T_u)\big] &amp;&amp; \text{modulazione} = \text{traslazione}\\
-S_{xx}(f)&amp;=\frac{E_s}{T_u}\sum_i\lvert\Phi_i(f)\rvert^2=E_s\sum_{i=0}^{N-1}\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big] &amp;&amp; \text{Wiener-Khinchin}
-\end{aligned}
-</div><p><strong>Sanity check:</strong> potenza <span class="math inline">=\int S_{xx}df=E_s\sum_i\frac{1}{T_u}=NE_s/T_u</span>: <span class="math inline">N</span> simboli di energia <span class="math inline">E_s</span> ogni <span class="math inline">T_u</span> secondi. Corretto.
-<strong>Ipotesi:</strong> simboli indipendenti e a media nulla. Le sottoportanti si sovrappongono in frequenza, ma con simboli indipendenti le loro PSD <strong>si sommano</strong> e basta.</p>
-<img class="zoom" src="img/grafico-l15-psd-ofdm.png" alt="" loading="lazy">
-<p><em>🧩 La PSD per <span class="math inline">N=8</span> (script <code>output/grafici/genera_grafici_lezione15.py</code>). Ogni tratteggiata è la <span class="math inline">\text{sinc}^2</span> di una sottoportante, centrata in <span class="math inline">i/T_u</span>; nel picco di ciascuna tutte le altre passano per zero. La somma (nera) è quasi piatta su circa <span class="math inline">N/T_u</span>, con un'ondulazione di circa il 5% e lobi laterali fuori banda dovuti alla finestra rettangolare.</em></p>
-</details>
-<details class="der"><summary>Derivazione — La stessa PSD dal richiamo della modulazione lineare</summary>
+<details class="der"><summary>Derivazione — PSD dal richiamo della modulazione lineare</summary>
 <p><strong>Si parte da:</strong> PSD di una modulazione lineare (Lezione 8, densita spettrale di potenza): per <span class="math inline">x(t)=\sum_m a(m)\,p(t-mT)</span>,</p>
 <div class="math block">S_{xx}(f)=\frac1T\,S_{aa}(fT)\,\lvert P(f)\rvert^2,\qquad S_{aa}(\nu)=\sum_mR_{aa}(m)\,e^{-j2\pi\nu m}</div><blockquote class="co mia"><p>🧩 Derivazione mia: i passaggi che collegano il richiamo degli appunti alla formula della slide.</p>
 </blockquote>
@@ -854,23 +773,11 @@ S_x(f)&amp;=\sum_{i=0}^{N-1}S_{x_i}(f) &amp;&amp; \text{simboli indipendenti tra
 \lvert\Phi_i(f)\rvert^2&amp;=T_u\,\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big] &amp;&amp; \text{il fasore trasla la sinc in } i/T_u\text{; il ritardo } T_u/2 \text{ dà solo una fase}\\
 S_x(f)&amp;=E_s\sum_{i=0}^{N-1}\text{sinc}^2\Big[T_u\Big(f-\frac{i}{T_u}\Big)\Big] &amp;&amp; \frac{E_s}{T_u}\cdot T_u=E_s
 \end{aligned}
-</div><p><strong>Sanity check:</strong> è la stessa formula della derivazione precedente, ottenuta per un'altra strada. Le due coincidono perché mediare la ciclostazionaria su un periodo è proprio il passaggio che, per la portante singola, porta al fattore <span class="math inline">1/T</span>.
-<strong>Banda ≈ <span class="math inline">N/T_u</span></strong> (nuova versione). I centri vanno da <span class="math inline">0</span> a <span class="math inline">(N-1)/T_u</span>. Aggiungendo mezza spaziatura ai due bordi, la banda «utile» è <span class="math inline">(N-1)/T_u+1/T_u=N/T_u=N\Delta f</span>. Fuori restano i lobi laterali della sinc, che decrescono lentamente.
+</div><p><strong>Banda ≈ <span class="math inline">N/T_u</span></strong> (nuova versione). I centri vanno da <span class="math inline">0</span> a <span class="math inline">(N-1)/T_u</span>. Aggiungendo mezza spaziatura ai due bordi, la banda «utile» è <span class="math inline">(N-1)/T_u+1/T_u=N/T_u=N\Delta f</span>. Fuori restano i lobi laterali della sinc, che decrescono lentamente.
 <strong>Ipotesi:</strong> simboli i.i.d. a media nulla, anche <strong>tra sottoportanti</strong>. Gli appunti la giudicano ragionevole: i bit della sorgente sono indipendenti, e lo S/P si limita a smistarli sui rami, quindi restano indipendenti. Se i simboli di rami diversi fossero correlati comparirebbero termini incrociati e le PSD non si sommerebbero più.</p>
 </details>
-<details class="der"><summary>Derivazione — Risparmio di banda con la sovrapposizione (esempio)</summary>
-<div class="math block">
-\begin{aligned}
-B_{\text{sottocanale}}&amp;=\frac{1+\beta}{T_u} &amp;&amp; \text{coseno rialzato in banda passante: } 2\cdot\tfrac{1+\beta}{2T_u}\\
-B_{FDM}&amp;\simeq N\,\frac{1+\beta+\varepsilon}{T_u} &amp;&amp; N \text{ bande separate, ognuna col suo margine}\\
-B_{overlap}&amp;\simeq\frac{N}{T_u}+\frac{\beta+\varepsilon}{T_u}=\frac{N+\beta+\varepsilon}{T_u} &amp;&amp; \text{portanti a } 1/T_u\text{; il bordo si conta una volta}
-\end{aligned}
-</div><p><strong>Numeri:</strong> <span class="math inline">N=128</span>, <span class="math inline">T_u=0.2</span> ms, <span class="math inline">\beta=1</span>, <span class="math inline">\varepsilon=0.1</span>:
-<span class="math inline">B_{FDM}=128\cdot2.1/(2\cdot10^{-4}\,\text{s})=1.344</span> MHz; <span class="math inline">B_{overlap}=129.1/(2\cdot10^{-4}\,\text{s})=645.5</span> kHz <span class="math inline">\approx0.646</span> MHz.
-<strong>Sanity check:</strong> <span class="math inline">0.646/1.344\approx0.48</span>: la sovrapposizione dimezza circa la banda. Il guadagno viene tutto dal roll-off: con <span class="math inline">\beta=\varepsilon=0</span> le due formule coinciderebbero.
-<strong>Ipotesi:</strong> confronto illustrativo (Goldsmith, esempi 12.2–12.3), non una formula esatta di banda occupata: l'OFDM a finestra rettangolare ha lobi laterali sinc.</p>
-<h4 id="ofdm-nuova-versione-senza-il-margine-ai-bordi">Nuova versione: senza il margine ai bordi</h4>
-<p>La nuova slide toglie il margine <span class="math inline">\varepsilon</span> e chiama <span class="math inline">\alpha</span> il roll-off. Gli appunti aggiungono che alla <span class="math inline">B_{FDM}</span> va sommata anche la <strong>banda di guardia</strong> tra i sottocanali, che rende il confronto ancora più favorevole all'OFDM.</p>
+<details class="der"><summary>Derivazione — Risparmio di banda</summary>
+<p>La slide chiama <span class="math inline">\alpha</span> il roll-off. Gli appunti aggiungono che alla <span class="math inline">B_{FDM}</span> va sommata anche la <strong>banda di guardia</strong> tra i sottocanali, che rende il confronto ancora più favorevole all'OFDM.</p>
 <blockquote class="co mia"><p>🧩 Derivazione mia: da dove viene <span class="math inline">(N+\alpha)/T_u</span>.</p>
 </blockquote>
 <div class="math block">
@@ -882,7 +789,7 @@ B_{overlap}&amp;=\underbrace{\frac{N-1}{T_u}}_{\text{dal primo all&#x27;ultimo c
 </div><p><strong>Numeri:</strong> <span class="math inline">N=128</span>, <span class="math inline">T_u=0.2</span> ms <span class="math inline">=2\cdot10^{-4}</span> s, <span class="math inline">\alpha=1</span>:
 <span class="math inline">B_{FDM}=128\cdot2/(2\cdot10^{-4}\,\text{s})=1.28</span> MHz; <span class="math inline">B_{overlap}=129/(2\cdot10^{-4}\,\text{s})=645</span> kHz <span class="math inline">=0.645</span> MHz.
 <strong>Sanity check:</strong> <span class="math inline">0.645/1.28\approx0.504</span>, la metà. Il rapporto tende a <span class="math inline">1/(1+\alpha)</span> per <span class="math inline">N</span> grande: con <span class="math inline">\alpha=1</span> il roll-off raddoppia la banda di ogni sottocanale FDM, mentre nell'OFDM l'eccesso si paga solo ai due bordi.
-<strong>Ipotesi:</strong> come sopra; in più, senza la banda di guardia degli appunti, che aumenterebbe ancora <span class="math inline">B_{FDM}</span>.</p>
+<strong>Ipotesi.</strong> Il confronto usa impulsi a coseno rialzato e trascura la banda di guardia che aumenterebbe <span class="math inline">B_{FDM}</span>.</p>
 </details>
 </div></details>
 <details class="conc"><summary><span class="n">Prefisso ciclico e convoluzione circolare</span></summary><div class="cb"><h4 id="prefisso-ciclico-spiegazione">Spiegazione</h4>
@@ -948,14 +855,6 @@ r_i[n]&amp;=\frac{1}{\sqrt{T_u}}\int_0^{T_u}y_n(u)\,e^{-j2\pi iu/T_u}\,du &amp;&
 <p><strong>Sanity check:</strong> canale ideale <span class="math inline">h(\tau)=\delta(\tau)</span> ⇒ <span class="math inline">H(f)=1</span> ⇒ si ritrova <span class="math inline">r_i[n]=a_i[n]+w_i[n]</span>.
 <strong>Ipotesi:</strong> <span class="math inline">T_g\ge T_h</span>; canale LTI per tutta la trasmissione; sincronizzazione ideale.</p>
 </details>
-<details class="der"><summary>Derivazione — Nota sulla normalizzazione degli impulsi</summary>
-<div class="math block">
-\begin{aligned}
-\frac{1}{T}\int_0^{T_u}e^{j2\pi(k-i)u/T_u}du&amp;=\frac{T_u}{T}\,\delta_{k-i} &amp;&amp; \text{l&#x27;integrale vale } T_u\text{ se }k=i\\
-r_i[n]&amp;=\frac{T_u}{T}\,H\Big(\frac{i}{T_u}\Big)a_i[n]+w_i[n] &amp;&amp; \text{stessa derivazione}
-\end{aligned}
-</div><p>Nella derivazione della slide gli impulsi utili hanno energia unitaria su <span class="math inline">T_u</span> e il fattore vale 1: le due formule differiscono solo per la normalizzazione, non per la proprietà OFDM. Il fattore <span class="math inline">T_u/T&lt;1</span> ricorda che l'energia spesa nel prefisso non arriva al decisore.</p>
-</details>
 <details class="der"><summary>Derivazione — Esempio numerico di inserimento del CP</summary>
 <div class="math block">x[5],x[6],x[7],\ x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7]</div><p>cioè <span class="math inline">\tilde x[q]=x[(q)_8]</span> con <span class="math inline">(q)_8=q\bmod 8</span>, <span class="math inline">q=-3,\dots,7</span>: per esempio <span class="math inline">\tilde x[-3]=x[5]</span> perché <span class="math inline">-3+8=5</span>. Il blocco trasmesso ha <span class="math inline">P=N+L_{cp}=11</span> campioni; il ricevitore scarta i primi 3 e tiene gli 8 successivi.</p>
 </details>
@@ -1002,11 +901,8 @@ E\{\mathbf W_n\mathbf W_n^H\}&amp;=E\{\mathbf F_N\mathbf w_n\mathbf w_n^H\mathbf
 N_b&amp;=N_d\log_2M &amp;&amp; \text{bit non codificati per blocco}\\
 R_b&amp;=\frac{N_d\log_2M}{T_u+T_g}=\frac{N_d\log_2M}{T_u}\cdot\frac{T_u}{T_u+T_g}=\frac{N_d\log_2M}{T_u}\cdot\frac{N}{N+L_{cp}} &amp;&amp; \text{un simbolo OFDM dura } T_u+T_g
 \end{aligned}
-</div><p><strong>Numeri (Goldsmith, esempio 12.4):</strong> <span class="math inline">T_c=1\ \mu</span>s, memoria massima del canale <span class="math inline">5\ \mu</span>s, <span class="math inline">N=128</span>, <span class="math inline">L_{cp}=8</span>:
-<span class="math inline">T_u=128\ \mu</span>s, <span class="math inline">T_g=8\ \mu</span>s <span class="math inline">&gt;5\ \mu</span>s, <span class="math inline">T=136\ \mu</span>s, <span class="math inline">\eta_{cp}=128/136\approx94.1\%</span>; con tutti i 128 toni in 16-QAM non codificata <span class="math inline">R_b=128\cdot4/136\ \mu\text{s}=512/(1.36\cdot10^{-4}\ \text{s})\approx3.76</span> Mbit/s.
-<strong>Sanity check:</strong> senza CP sarebbe <span class="math inline">512/128\ \mu\text{s}=4</span> Mbit/s; il CP toglie il <span class="math inline">5.9\%</span>, cioè <span class="math inline">L_{cp}/P=8/136</span>.
-<strong>Ipotesi:</strong> il rate netto si riduce ancora per portanti riservate (pilota, guardie spettrali) e per il tasso del codice correttore.</p>
-<p><strong>Nuova versione</strong>: il prefisso più corto ammesso, <span class="math inline">L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5</span>, quindi <span class="math inline">L_{cp}=5</span>. Il caso è svolto in dimensionamento ofdm: <span class="math inline">T=133\ \mu</span>s, <span class="math inline">\eta_{cp}\approx96.2\%</span>, <span class="math inline">R_b\approx3.85</span> Mbit/s, e il CP costa meno del 4%.</p>
+</div><p><strong>Ipotesi:</strong> il rate netto si riduce ancora per portanti riservate (pilota, guardie spettrali) e per il tasso del codice correttore.</p>
+<p><strong>Esempio con memoria di 5 µs e campioni distanti 1 µs.</strong> il prefisso più corto ammesso, <span class="math inline">L_{cp}T_c\ge T_h\Rightarrow L_{cp}\ge5</span>, quindi <span class="math inline">L_{cp}=5</span>. Il caso è svolto in dimensionamento ofdm: <span class="math inline">T=133\ \mu</span>s, <span class="math inline">\eta_{cp}\approx96.2\%</span>, <span class="math inline">R_b\approx3.85</span> Mbit/s, e il CP costa meno del 4%.</p>
 <p>L'overhead del CP è <strong>in tempo e in energia trasmessa</strong>, non nel numero di sottoportanti che portano informazione.</p>
 </details>
 </div></details>
@@ -1050,8 +946,8 @@ f_n(qT_c)&amp;=\frac{1}{\sqrt{T_u}}\sum_{i=0}^{N-1}a_i[n]\,e^{j2\pi iqT_c/T_u} &
 <ul>
 <li><strong>Un'equalizzazione che costa una divisione.</strong> Dentro il modello ideale il ricevitore non ha bisogno di un equalizzatore multicanale o di sequenza: una divisione complessa per sottoportante compensa il canale. Se <span class="math inline">\lvert H(i/T_u)\rvert</span> è piccolo, la divisione amplifica il rumore.</li>
 <li><strong>Serve conoscere il canale.</strong> La rivelazione coerente richiede di stimare <span class="math inline">H[k]</span>: per questo alcune posizioni della IFFT sono riservate ai <strong>piloti</strong> (ofdm con fft).</li>
-<li><strong>Codifica e interleaving.</strong> Se <span class="math inline">\lvert H[k]\rvert</span> è piccolo su alcuni toni, i simboli rivelati lì sono poco affidabili. Il codice di canale aggiunge ridondanza; l'<strong>interleaver</strong> sparge i bit codificati su sottoportanti e blocchi OFDM diversi (la griglia tempo-frequenza della figura, con le celle colorate come schema, non un codice specifico). Il decodificatore usa i bit ricevuti bene per correggere quelli dei toni attenuati: è il motivo semplice per cui l'OFDM si combina con codifica e interleaving in frequenza.</li>
-<li><strong>Modulazione adattativa.</strong> Nella nuova versione la figura è sostituita da un esempio concreto sul canale a due prese, svolto nella derivazione qui sopra. Se il trasmettitore conosce i guadagni <span class="math inline">H[k]</span> può cambiare ordine della costellazione o potenza da un tono all'altro: costellazioni robuste (o nessun dato) sui toni deboli, più bit sui toni forti. Richiede che il trasmettitore abbia informazione sulla qualità del canale, e non è obbligatoria in tutti gli standard OFDM.</li>
+<li><strong>Codifica e interleaving.</strong> Se <span class="math inline">\lvert H[k]\rvert</span> è piccolo su alcuni toni, i simboli rivelati lì sono poco affidabili. Il codice di canale aggiunge ridondanza; l'<strong>interleaver</strong> sparge i bit codificati su sottoportanti e blocchi OFDM diversi. Il decodificatore usa i bit ricevuti bene per correggere quelli dei toni attenuati: è il motivo semplice per cui l'OFDM si combina con codifica e interleaving in frequenza.</li>
+<li><strong>Modulazione adattativa.</strong> Se il trasmettitore conosce i guadagni <span class="math inline">H[k]</span> può cambiare ordine della costellazione o potenza da un tono all'altro: costellazioni robuste (o nessun dato) sui toni deboli, più bit sui toni forti. Richiede che il trasmettitore abbia informazione sulla qualità del canale, e non è obbligatoria in tutti gli standard OFDM.</li>
 </ul>
 <h4 id="equalizzazione-ofdm-interleaving-per-parole-di-codice">Interleaving per parole di codice</h4>
 <p>La nuova slide spiega l'interleaving seguendo le singole <strong>parole di codice</strong>. L'interleaver sparge i bit codificati di ciascuna parola su sottoportanti e blocchi diversi. Una sottoportante debole corrompe allora solo <strong>pochi bit di ogni parola</strong>, e il decodificatore riesce a correggerli. Nella figura la riga <em>weak k</em> contiene un solo bit della parola A (blu) e uno della B (arancione).</p>
@@ -1102,16 +998,13 @@ c&amp;=\frac{E_sH^\ast}{E_s\lvert H\rvert^2+N_0}=\frac1H\cdot\frac{\gamma}{1+\ga
 \gamma\gg1:\quad c&amp;\approx\frac1H &amp;&amp; \frac{\gamma}{1+\gamma}\to1\text{: è lo ZF}\\
 \gamma\ll1:\quad c&amp;\approx\frac{\gamma}{H}=\frac{E_sH^\ast}{N_0} &amp;&amp; \frac{\gamma}{1+\gamma}\approx\gamma\\
 E\{\lvert cW\rvert^2\}&amp;=\lvert c\rvert^2N_0\approx\frac{E_s^2\lvert H\rvert^2}{N_0} &amp;&amp; \text{a basso SNR: piccolo se }\lvert H\rvert\text{ è piccolo}\\
-E\{\hat a\mid a\}&amp;=cH\,a=\frac{\gamma}{1+\gamma}\,a &amp;&amp; \text{polarizzazione: il simbolo viene «rimpicciolito»}
+E\{\hat a\mid a\}&amp;=cH\,a=\frac{\gamma}{1+\gamma}\,a &amp;&amp; \text{la stima media è attenuata}
 \end{aligned}
 </div><p><strong>Lettura:</strong> l'MMSE è lo ZF moltiplicato per il fattore <span class="math inline">\gamma/(1+\gamma)\in(0,1)</span>. Dove il tono è buono il fattore vale circa 1 e non cambia nulla. Dove il tono è debole il fattore schiaccia l'uscita verso zero: il rumore non esplode più come <span class="math inline">N_0/\lvert H\rvert^2</span>, ma anche il simbolo esce ridotto, cioè la stima è polarizzata.
 <strong>Sanity check:</strong> per <span class="math inline">\lvert H\rvert\to0</span>, lo ZF ha varianza del rumore <span class="math inline">N_0/\lvert H\rvert^2\to\infty</span>, mentre l'MMSE ha <span class="math inline">\lvert c\rvert^2N_0\to0</span>.
 <strong>Ipotesi:</strong> come sopra; in pratica <span class="math inline">H[k]</span> non è noto e si stima con <strong>simboli pilota</strong> noti (nuova versione).</p>
 <blockquote class="co conn"><p>💡 Connessione: sono le versioni scalari dello ZF e dell'MMSE della Lezione 14 (equalizzazione): là <span class="math inline">\mathbf c_{MMSE}=\sigma_s^2\mathbf R_{rr}^{-1}\mathbf p_0</span>, qui <span class="math inline">\mathbf p_0</span> si riduce al numero <span class="math inline">H</span> e <span class="math inline">\mathbf R_{rr}</span> al numero <span class="math inline">E_s\lvert H\rvert^2+N_0</span>. Anche il difetto dello ZF è lo stesso: amplifica il rumore dove il canale attenua.</p>
 </blockquote>
-</details>
-<details class="der"><summary>Derivazione — Bit per blocco con modulazione adattativa</summary>
-<div class="math block">\sum_{k\in\mathcal D}\log_2M_k=2+2+4+6+0+4+2=20\ \text{bit per blocco},\qquad R_{gross}=\frac{20}{T}</div><p>(🧩 conto mio sulla figura; il tono 4, debole, non porta dati ed è escluso da <span class="math inline">\mathcal D</span>.)</p>
 </details>
 <details class="der"><summary>Derivazione — Modulazione adattativa sul canale a due prese <span class="math inline">h=[1,\,0.8]</span></summary>
 <img class="zoom" src="img/ofdm-new-p42-modulazione-adattativa.png" alt="" loading="lazy">
@@ -1184,7 +1077,7 @@ x[0]&amp;=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}a[k]=\frac{N}{\sqrt N}=\sqrt N &amp;&
 \frac1N\sum_{q=0}^{N-1}\lvert x[q]\rvert^2&amp;=\frac1N\sum_{k=0}^{N-1}\lvert a[k]\rvert^2=\frac NN=1 &amp;&amp; \text{Parseval (IFFT unitaria)}\\
 \text{PAPR}&amp;=\frac{N}{1}=N\quad\big(10\log_{10}N\ \text{dB}\big) &amp;&amp; \text{rapporto}
 \end{aligned}
-</div><p><strong>Numeri:</strong> <span class="math inline">N=16</span> → <span class="math inline">10\log_{10}16=12.0</span> dB; <span class="math inline">N=64</span> → <span class="math inline">10\log_{10}64=18.1</span> dB. Nella prima versione erano un conto mio; la nuova versione li scrive, aggiungendo che casi così sono rari ma che il PAPR cresce con il numero di sottoportanti. La figura, un blocco con <span class="math inline">N=16</span> simboli QPSK casuali, ha un picco di <span class="math inline">8.0</span> dB: un blocco tipico sta sotto il caso peggiore.
+</div><p><strong>Numeri:</strong> <span class="math inline">N=16</span> → <span class="math inline">10\log_{10}16=12.0</span> dB; <span class="math inline">N=64</span> → <span class="math inline">10\log_{10}64=18.1</span> dB. La coincidenza di tutte le fasi è rara. Il massimo possibile cresce con il numero di sottoportanti. La figura, un blocco con <span class="math inline">N=16</span> simboli QPSK casuali, ha un picco di <span class="math inline">8.0</span> dB: un blocco tipico sta sotto il caso peggiore.
 <strong>Sanity check:</strong> con tutti i simboli in fase gli <span class="math inline">N</span> fasori si sommano in ampiezza (<span class="math inline">N</span> volte), mentre la potenza media cresce solo come <span class="math inline">N</span>: il rapporto è <span class="math inline">N</span>.
 <strong>Ipotesi:</strong> PAPR <strong>campionato</strong> (sui soli <span class="math inline">N</span> campioni); il segnale continuo può avere picchi tra un campione e l'altro.</p>
 <img class="zoom" src="img/grafico-l15-papr-ccdf.png" alt="" loading="lazy">
@@ -1214,19 +1107,6 @@ k-i=\ell\neq0:\quad\lvert\text{sinc}(\ell+\epsilon_f)\rvert&amp;=\frac{\lvert\si
 <p><strong>Numeri:</strong> <span class="math inline">\epsilon_f=0.05</span> → ICI <span class="math inline">=1-\text{sinc}^2(0.05)=0.0082</span>, rapporto utile/ICI <span class="math inline">\approx0.992/0.0082\approx121</span>, cioè <span class="math inline">\approx20.8</span> dB; <span class="math inline">\epsilon_f=0.1</span> → ICI <span class="math inline">=0.032</span>, rapporto <span class="math inline">\approx0.968/0.032\approx30</span>, cioè <span class="math inline">\approx14.8</span> dB, come nel grafico qui sotto.
 <strong>Perché «rispetto a <span class="math inline">\Delta f</span>».</strong> Gli oscillatori sbagliano in proporzione alla <strong>portante</strong> (10–100 ppm, Lezione 13), mentre <span class="math inline">\epsilon_f</span> divide per la <strong>spaziatura</strong>, che è molto più piccola. Esempio numerico mio, con la spaziatura <span class="math inline">\Delta f=312.5</span> kHz di ieee 802 11a e una portante scelta per esempio a 2.4 GHz: un errore di 20 ppm vale <span class="math inline">\delta f=20\cdot10^{-6}\cdot2.4\cdot10^9=48</span> kHz, cioè <span class="math inline">\epsilon_f=48/312.5\approx0.15</span>. Lo 0.002% della portante diventa il 15% della spaziatura.
 <strong>Ipotesi:</strong> offset costante sul blocco; integrale su una finestra completa di <span class="math inline">T_u</span>.</p>
-</details>
-<details class="der"><summary>Derivazione — Modello discreto con offset: i coefficienti <span class="math inline">C_m(\epsilon_f)</span></summary>
-<div class="math block">
-\begin{aligned}
-e^{j2\pi\delta f\,qT_c}&amp;=e^{j2\pi\delta f\,qT_u/N}=e^{j2\pi\epsilon_fq/N} &amp;&amp; T_c=T_u/N,\ \delta fT_u=\epsilon_f\\
-Y[k]&amp;=\frac{1}{\sqrt N}\sum_{q=0}^{N-1}e^{j2\pi\epsilon_fq/N}\,\frac{1}{\sqrt N}\sum_iH[i]a[i]e^{j2\pi iq/N}\,e^{-j2\pi kq/N} &amp;&amp; \text{DFT unitaria}\\
-&amp;=\sum_iH[i]a[i]\,\underbrace{\frac1N\sum_{q=0}^{N-1}e^{j2\pi(\epsilon_f-(k-i))q/N}}_{C_{k-i}(\epsilon_f)} &amp;&amp; \text{scambio le somme}\\
-&amp;=\underbrace{C_0(\epsilon_f)H[k]a[k]}_{i=k:\ \text{utile}}+\underbrace{\sum_{i\neq k}C_{k-i}(\epsilon_f)H[i]a[i]}_{\text{ICI}}\ (+W[k]) &amp;&amp; \text{separo } i=k
-\end{aligned}
-</div><p><strong>Sanity check:</strong> per <span class="math inline">\epsilon_f=0</span>: <span class="math inline">C_0=\frac1N\cdot N=1</span> e <span class="math inline">C_m=\frac1N\sum_qe^{-j2\pi mq/N}=0</span> per <span class="math inline">m\neq0</span> (serie geometrica): si ritrova <span class="math inline">Y[k]=H[k]a[k]+W[k]</span>. Inoltre <span class="math inline">\sum_m\lvert C_m(\epsilon_f)\rvert^2=1</span> (Parseval sulla sequenza <span class="math inline">e^{j2\pi\epsilon_fq/N}/N</span>): l'offset non distrugge potenza, la <strong>sposta</strong> dalla sottoportante giusta alle vicine.
-<strong>Ipotesi:</strong> offset costante sul blocco; canale LTI per tutta la trasmissione.</p>
-<img class="zoom" src="img/grafico-l15-ici-cfo.png" alt="" loading="lazy">
-<p><em>🧩 A sinistra la frazione di potenza che resta sulla sottoportante, <span class="math inline">\lvert C_0(\epsilon_f)\rvert^2</span>, e quella che finisce in ICI, <span class="math inline">1-\lvert C_0(\epsilon_f)\rvert^2</span>, per <span class="math inline">N=64</span>; a destra il loro rapporto in dB (script <code>output/grafici/genera_grafici_lezione15.py</code>). Con un offset del 10% della spaziatura (<span class="math inline">\epsilon_f=0.1</span>) il rapporto segnale/ICI è già sceso a circa 15 dB, per quanto basso sia il rumore: è un pavimento dovuto all'interferenza.</em></p>
 </details>
 <details class="der"><summary>Derivazione — Offset di tempo dentro il CP: rampa di fase</summary>
 <div class="math block">
@@ -1365,22 +1245,7 @@ T&amp;=T_u+T_g=4\ \mu\text{s} &amp;&amp; \text{simbolo OFDM}
 <li>limiti dell ofdm — offset normalizzato <span class="math inline">\epsilon_f=\delta f/\Delta f</span>, PAPR massimo <span class="math inline">N</span>.</li>
 </ul>
 <h4 id="dimensionamento-ofdm-casi-svolti">Casi svolti</h4>
-<h5 id="dimensionamento-ofdm-caso-1-scelta-del-prefisso-goldsmith-esempio-12-">Caso 1 — Scelta del prefisso (Goldsmith, esempio 12.4)</h5>
-<p><strong>Traccia:</strong> canale campionato con <span class="math inline">T_c=1\ \mu</span>s e memoria massima <span class="math inline">5\ \mu</span>s; <span class="math inline">N=128</span>, <span class="math inline">L_{cp}=8</span>; tutti i 128 toni in 16-QAM non codificata. Calcolare <span class="math inline">T_u</span>, <span class="math inline">T_g</span>, <span class="math inline">T</span>, <span class="math inline">\eta_{cp}</span> e il bit rate lordo.</p>
-<p><strong>Svolgimento:</strong></p>
-<div class="math block">
-\begin{aligned}
-T_u&amp;=NT_c=128\cdot1\ \mu\text{s}=128\ \mu\text{s} &amp;&amp; \text{passo 2}\\
-T_g&amp;=L_{cp}T_c=8\ \mu\text{s}&gt;5\ \mu\text{s} &amp;&amp; \text{passo 3: il CP copre la memoria}\\
-T&amp;=T_u+T_g=136\ \mu\text{s} &amp;&amp; \text{passo 4}\\
-\eta_{cp}&amp;=\frac{128}{136}\approx0.941 &amp;&amp; \text{passo 5}\\
-R_b&amp;=\frac{128\cdot\log_216}{136\ \mu\text{s}}=\frac{512\ \text{bit}}{1.36\cdot10^{-4}\ \text{s}}\approx3.76\ \text{Mbit/s} &amp;&amp; \text{passo 6}
-\end{aligned}
-</div><p><strong>Risultato:</strong> <span class="math inline">T=136\ \mu</span>s, <span class="math inline">\eta_{cp}\approx94.1\%</span>, <span class="math inline">R_b\approx3.76</span> Mbit/s.
-<strong>Verifica:</strong> basterebbe <span class="math inline">L_{cp}=5</span>; con 8 si ha margine. Con <span class="math inline">\Delta f=1/128\ \mu\text{s}\approx7.8</span> kHz.</p>
-<h5 id="dimensionamento-ofdm-caso-1b-scelta-del-prefisso-piu-corto-l-cp-5-nuo">Caso 1b — Scelta del prefisso più corto, <span class="math inline">L_{cp}=5</span> (nuova versione delle slide)</h5>
-<blockquote class="co avv"><p>⚠️ Contraddizione: la nuova versione delle slide rifà il Caso 1 con <span class="math inline">L_{cp}=5</span> invece di 8, e quindi cambia i numeri (<span class="math inline">T=133\ \mu</span>s invece di 136). Non è un errore: sceglie il prefisso più corto che rispetta la condizione <span class="math inline">T_g\ge T_h</span>. Per l'esame vale la versione nuova.</p>
-</blockquote>
+<h5 id="dimensionamento-ofdm-caso-1-scelta-del-prefisso-piu-corto-l-cp-5">Caso 1 — Scelta del prefisso più corto, <span class="math inline">L_{cp}=5</span></h5>
 <p><strong>Traccia:</strong> sistema con <span class="math inline">T_c=1\ \mu</span>s (banda di 1 MHz), canale con memoria <span class="math inline">T_h=5\ \mu</span>s, <span class="math inline">N=128</span> sottoportanti. Scegliere il CP e calcolare <span class="math inline">T_u</span>, <span class="math inline">T_g</span>, <span class="math inline">T</span>, <span class="math inline">\eta_{cp}</span> e il bit rate con 16-QAM non codificata su tutte le sottoportanti; confrontarlo con il caso senza CP.</p>
 <p><strong>Svolgimento:</strong></p>
 <div class="math block">
@@ -1395,7 +1260,7 @@ R_b^{\text{senza CP}}&amp;=\frac{512\ \text{bit}}{128\cdot10^{-6}\ \text{s}}=4\ 
 1-\eta_{cp}&amp;=\frac{5}{133}\approx3.8\% &amp;&amp; \text{perdita relativa di rate}
 \end{aligned}
 </div><p><strong>Risultato:</strong> <span class="math inline">L_{cp}=5</span>, <span class="math inline">T_u=128\ \mu</span>s, <span class="math inline">T_g=5\ \mu</span>s, <span class="math inline">T=133\ \mu</span>s, <span class="math inline">\eta_{cp}\approx96.2\%</span>, <span class="math inline">R_b\approx3.85</span> Mbit/s contro 4 Mbit/s senza CP: <strong>il CP costa meno del 4%</strong>.
-<strong>Verifica:</strong> <span class="math inline">3.85/4=0.962=\eta_{cp}</span> ✓: il rate si riduce esattamente del fattore <span class="math inline">\eta_{cp}</span>. Rispetto al Caso 1, 3 campioni di CP in meno fanno guadagnare <span class="math inline">3.85-3.76\approx0.09</span> Mbit/s, ma tolgono ogni margine: se la memoria reale fosse appena più lunga di <span class="math inline">5\ \mu</span>s comparirebbero ISI e ICI.</p>
+<strong>Verifica.</strong> <span class="math inline">R_b/R_{b,0}=128/133\simeq0.9624</span>. La perdita è <span class="math inline">5/133\simeq3.76\%</span>.</p>
 <h5 id="dimensionamento-ofdm-caso-2-ieee-802-11a">Caso 2 — IEEE 802.11a</h5>
 <p><strong>Traccia:</strong> canale da 20 MHz, <span class="math inline">N=64</span>, <span class="math inline">L_{cp}=16</span>, 48 portanti dati. Calcolare tempi, frazione di prefisso e bit rate non codificati.</p>
 <p><strong>Svolgimento:</strong></p>
@@ -1408,23 +1273,14 @@ R_b&amp;=\frac{48\log_2M}{4\ \mu\text{s}}=12\log_2M\ \text{Mbit/s} &amp;&amp; \t
 \end{aligned}
 </div><p><strong>Risultato:</strong> 12, 24, 48, 72 Mbit/s per BPSK, QPSK, 16-QAM, 64-QAM; con codice di tasso 1/2 in BPSK, 6 Mbit/s.
 <strong>Verifica:</strong> <span class="math inline">T_u=1/\Delta f</span> ✓; il canale deve avere memoria <span class="math inline">\le0.8\ \mu</span>s.</p>
-<h6 id="dimensionamento-ofdm-caso-2-aggiunte-della-nuova-versione">Caso 2, aggiunte della nuova versione</h6>
-<p>Un CP di <span class="math inline">0.8\ \mu</span>s basta per gli <strong>ambienti indoor</strong>. Delle 64 sottoportanti, le 16 che non portano dati portano piloti o restano vuote. Con codice di tasso <span class="math inline">r=3/4</span> in 64-QAM:</p>
+<h6 id="dimensionamento-ofdm-caso-2-piloti-e-tasso-di-codifica">Caso 2 — Piloti e tasso di codifica</h6>
+<p>Negli <strong>ambienti indoor</strong> dell’esempio il CP copre ritardi fino a <span class="math inline">0.8\ \mu</span>s. Delle 64 sottoportanti, le 16 che non portano dati portano piloti o restano vuote. Con codice di tasso <span class="math inline">r=3/4</span> in 64-QAM:</p>
 <div class="math block">R_{b,\text{netto}}=r\cdot R_b=\frac34\cdot72\ \text{Mbit/s}=54\ \text{Mbit/s}</div><h5 id="dimensionamento-ofdm-caso-3-overhead-del-cp-al-variare-di-n">Caso 3 — Overhead del CP al variare di <span class="math inline">N</span></h5>
 <p><strong>Traccia:</strong> <span class="math inline">T_c</span> fisso, <span class="math inline">L_{cp}=8</span>; confrontare <span class="math inline">N=16,64,128</span>.</p>
 <p><strong>Svolgimento:</strong> frazione di CP <span class="math inline">=L_{cp}/(N+L_{cp})</span>: <span class="math inline">8/24=33.3\%</span>, <span class="math inline">8/72=11.1\%</span>, <span class="math inline">8/136=5.9\%</span>; spaziatura <span class="math inline">1/(NT_c)</span>: <span class="math inline">1/(16T_c)</span>, <span class="math inline">1/(64T_c)</span>, <span class="math inline">1/(128T_c)</span>.
 <strong>Risultato:</strong> <span class="math inline">N</span> grande ⇒ overhead piccolo ma <span class="math inline">\Delta f</span> piccolo, quindi a parità di <span class="math inline">\delta f</span> l'offset normalizzato <span class="math inline">\epsilon_f=\delta f\,NT_c</span> cresce (8 volte da 16 a 128) e cresce il PAPR possibile (<span class="math inline">10\log_{10}N</span>: 12 dB, 18 dB, 21 dB).</p>
-<h5 id="dimensionamento-ofdm-caso-4-banda-con-e-senza-sovrapposizione-goldsmi">Caso 4 — Banda con e senza sovrapposizione (Goldsmith, esempi 12.2–12.3)</h5>
-<p><strong>Traccia:</strong> <span class="math inline">N=128</span> sottocanali, <span class="math inline">T_u=0.2</span> ms, coseno rialzato con <span class="math inline">\beta=1</span>, margine <span class="math inline">\varepsilon=0.1</span>. Confrontare la banda FDM con quella a sottocanali sovrapposti.</p>
-<p><strong>Svolgimento:</strong></p>
-<div class="math block">
-\begin{aligned}
-B_{FDM}&amp;\simeq\frac{N(1+\beta+\varepsilon)}{T_u}=\frac{128\cdot2.1}{2\cdot10^{-4}\ \text{s}}=1.344\ \text{MHz} &amp;&amp; \text{bande separate}\\
-B_{overlap}&amp;\simeq\frac{N+\beta+\varepsilon}{T_u}=\frac{129.1}{2\cdot10^{-4}\ \text{s}}\approx0.646\ \text{MHz} &amp;&amp; \text{portanti a }1/T_u
-\end{aligned}
-</div><p><strong>Risultato:</strong> la sovrapposizione riduce la banda a circa il 48%.</p>
-<h5 id="dimensionamento-ofdm-caso-4b-la-stessa-banda-senza-margine-nuova-vers">Caso 4b — La stessa banda senza margine (nuova versione delle slide)</h5>
-<p><strong>Traccia:</strong> come il Caso 4, ma senza margine ai bordi e con il roll-off chiamato <span class="math inline">\alpha=1</span>.</p>
+<h5 id="dimensionamento-ofdm-caso-4-banda-con-e-senza-sovrapposizione">Caso 4 — Banda con e senza sovrapposizione</h5>
+<p><strong>Traccia:</strong> confrontare FDM e sottocanali sovrapposti per <span class="math inline">N=128</span>, <span class="math inline">T_u=0.2</span> ms e roll-off <span class="math inline">\alpha=1</span>.</p>
 <p><strong>Svolgimento:</strong></p>
 <div class="math block">
 \begin{aligned}
@@ -1452,7 +1308,7 @@ B_{overlap}&amp;\simeq\frac{N+\alpha}{T_u}=\frac{129}{2\cdot10^{-4}\ \text{s}}=0
 <li>Scrivi gli impulsi OFDM e dimostra che sono ortonormali. Perché la spaziatura minima è <span class="math inline">1/T_u</span>?</li>
 <li>Che cosa sono ISI e ICI nella statistica di decisione di un sistema multiportante? Quando si annullano?</li>
 <li>Ricava la statistica del rumore all'uscita dei correlatori OFDM.</li>
-<li>Ricava la PSD di un segnale OFDM. Perché il segnale è ciclostazionario?</li>
+<li>Ricava la PSD di un segnale OFDM. Quale ipotesi permette di sommare le PSD delle sottoportanti?</li>
 <li>Che cos'è il prefisso ciclico? Perché una guardia vuota non basta? Qual è la condizione sulla sua durata?</li>
 <li>Dimostra che con il CP l'uscita del correlatore <span class="math inline">i</span> è <span class="math inline">H(i/T_u)a_i[n]+w_i[n]</span>.</li>
 <li>Come si realizza l'OFDM con IFFT/FFT? Disegna trasmettitore e ricevitore in banda base.</li>
@@ -1466,7 +1322,7 @@ B_{overlap}&amp;\simeq\frac{N+\alpha}{T_u}=\frac{129}{2\cdot10^{-4}\ \text{s}}=0
 
 </section>
 <blockquote class="co mia"><p>📚 <strong>Approfondimento facoltativo, non d'esame:</strong> <a href="approfondimenti.html#multiportante-ofdm-dmt-gelli">le note di G. Gelli su multiportante, OFDM e DMT (prestazioni QAM, bit loading, water filling)</a>. Sta in una pagina a parte, separata dal materiale delle lezioni.</p></blockquote>
-<nav class="pn"><a href="lezione-14.html">← Lezione 14</a><span></span></nav>
+<nav class="pn"><a href="lezione-14.html">← Lezione 14</a><a href="lezione-16.html">Lezione 16 →</a></nav>
 </main>
 <footer>Appunti personali del corso di Trasmissione dei Segnali Digitali (LM Ingegneria Informatica, UNINA). Generato dal wiki con <code>output/crea_sito.py</code>.</footer>
 <div id="lb" hidden></div><a id="su" href="#" hidden aria-label="torna su">↑</a>

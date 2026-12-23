@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 16 · Codifica di canale</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('tsd-tema');if(t==='chiaro')document.documentElement.setAttribute('data-theme','light');else if(t==='scuro')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="app.js"></script></head>
+<body><header class="top"><nav><a href="index.html" class="home" aria-label="indice">⌂</a><a href="lezione-1.html">L1</a><a href="lezione-2.html">L2</a><a href="lezione-3.html">L3</a><a href="lezione-4.html">L4</a><a href="lezione-5.html">L5</a><a href="lezione-6.html">L6</a><a href="lezione-7.html">L7</a><a href="lezione-8.html">L8</a><a href="lezione-9.html">L9</a><a href="lezione-10.html">L10</a><a href="lezione-11.html">L11</a><a href="lezione-12.html">L12</a><a href="lezione-13.html">L13</a><a href="lezione-14.html">L14</a><a href="lezione-15.html">L15</a><a href="lezione-16.html" aria-current="page">L16</a></nav><span class="ctl"><span class="tm" role="group" aria-label="tema"><button data-t="sistema" title="Tema del sistema" aria-label="tema del sistema"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg></button><button data-t="chiaro" title="Tema chiaro" aria-label="tema chiaro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.2v2M8 12.8v2M1.2 8h2M12.8 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg></button><button data-t="scuro" title="Tema scuro" aria-label="tema scuro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.2 9.6A5.8 5.8 0 1 1 6.4 2.8a4.6 4.6 0 0 0 6.8 6.8z" fill="currentColor"/></svg></button></span><span class="fs"><button id="fm" aria-label="testo più piccolo">A−</button><button id="fp" aria-label="testo più grande">A+</button></span></span></header>
+<main>
+<p class="crumb"><a href="index.html">Home</a> · <a href="index.html#lezioni">Lezioni</a> · Lezione 16</p>
+<h1>Codifica di canale</h1>
+<p class="breve">Codici a blocchi, decisioni hard e soft, codici convoluzionali, Viterbi e interleaving.</p>
+<details class="toc"><summary>Indice della lezione</summary><ul><li class="l3"><a href="#ridondanza-controllata">Ridondanza controllata</a></li><li class="l3"><a href="#algebra-e-distanza">Algebra e distanza</a></li><li class="l3"><a href="#generazione-e-controllo">Generazione e controllo</a></li><li class="l3"><a href="#sindrome">Sindrome</a></li><li class="l3"><a href="#codici-ciclici">Codici ciclici</a></li><li class="l3"><a href="#decisioni-hard-e-soft">Decisioni hard e soft</a></li><li class="l3"><a href="#costo-e-guadagno">Costo e guadagno</a></li><li class="l3"><a href="#famiglie-binarie">Famiglie binarie</a></li><li class="l3"><a href="#reed-solomon">Reed–Solomon</a></li><li class="l3"><a href="#codici-convoluzionali">Codici convoluzionali</a></li><li class="l3"><a href="#ml-di-sequenza-e-viterbi">ML di sequenza e Viterbi</a></li><li class="l3"><a href="#esempio-hdd-e-complessita">Esempio HDD e complessità</a></li><li class="l3"><a href="#fading-e-interleaving">Fading e interleaving</a></li><li class="l3"><a href="#approfondimenti">Spiegazioni e dimostrazioni passo-passo</a></li><li class="l3"><a href="#domande">Domande da esame</a></li></ul></details>
+<section id="corso"><h2 class="ps">Il corso, slide per slide</h2>
+<h3 id="ridondanza-controllata">Ridondanza controllata</h3>
+<p>Sorgente → codificatore → modulatore → canale → demodulatore → decodificatore. <strong>ARQ</strong> rileva l'errore e richiede una ritrasmissione. <strong>FEC</strong> usa la ridondanza per correggere al ricevitore. Nei codici a blocchi ogni gruppo di <span class="math inline">k</span> bit è codificato indipendentemente in <span class="math inline">n</span> bit. Nei convoluzionali conta anche la memoria del registro, con codifica semplice e decodifica più complessa.</p>
+<p>Il rate <span class="math inline">R_c=k/n&lt;1</span> misura la frazione informativa. Nello schema <span class="math inline">1010</span> diventa <span class="math inline">1010110</span>. Si trasmettono quindi sette bit per quattro bit utili, con <span class="math inline">R_c=4/7</span> e tre bit di ridondanza. Nel <span class="math inline">(3,2)</span> si usano solo <span class="math inline">2^2=4</span> delle <span class="math inline">2^3=8</span> stringhe possibili. Con un bit di parità pari si aggiunge 1 se il numero di uno è dispari, 0 altrimenti.</p>
+<h3 id="algebra-e-distanza">Algebra e distanza</h3>
+<p>In <span class="math inline">\mathbb F_2^n</span> la somma è XOR, il prodotto fra bit è AND. Un codice lineare a blocchi (LBC) è un sottospazio, contiene lo zero ed è chiuso per somma. Il peso <span class="math inline">w</span> conta gli uno, la distanza <span class="math inline">d</span> conta le posizioni diverse. Per esempio <span class="math inline">00101+10011=10110</span> ha peso 3, mentre <span class="math inline">w(00101)=2</span> e <span class="math inline">w(00000)=0</span>.</p>
+<div class="math block">
+d(c_i,c_j)=w(c_i+c_j),\qquad d_{\min}=\min_{c\ne0}w(c)\le n-k+1.
+</div><p>L'uguaglianza nel limite di Singleton definisce i codici MDS. Esempi binari sono la ripetizione e la singola parità. Nel <span class="math inline">(4,3)</span>, in ordine da 000 a 111, si ottengono 0000, 0011, 0101, 0110, 1001, 1010, 1100, 1111. Il peso minimo non nullo è 2, proprio <span class="math inline">4-3+1</span>.</p>
+<h3 id="generazione-e-controllo">Generazione e controllo</h3>
+<p>Per vettori riga <span class="math inline">c=uG=\sum_{m=1}^k u_m g_m</span>. Le <span class="math inline">k</span> righe indipendenti di <span class="math inline">G</span> formano una base non unica. Con operazioni sulle righe e permutazioni di colonne si ottiene la forma sistematica</p>
+<div class="math block">
+G=[I_k\ P],\quad c=[u\ uP],\quad (uP)_j=\sum_m u_m P_{mj},\quad H=[P^T\ I_{n-k}].
+</div><p><span class="math inline">GH^T=P+P=0</span> in aritmetica binaria, quindi ogni parola valida soddisfa <span class="math inline">cH^T=0</span>.</p>
+<h3 id="sindrome">Sindrome</h3>
+<p>Con errore <span class="math inline">e</span> si riceve <span class="math inline">r=c+e</span>. La sindrome <span class="math inline">s=rH^T=eH^T</span> dipende solo dall'errore. Se è nulla il vettore ricevuto è valido, ma potrebbe essere un'altra parola. Se è diversa da zero si è certamente verificato un errore.</p>
+<p>La matrice di controllo non si può invertire per ricavare direttamente <span class="math inline">e</span>. Le <span class="math inline">n-k</span> equazioni lasciano <span class="math inline">k</span> bit liberi.</p>
+<p>Per ciascuna delle <span class="math inline">2^{n-k}</span> sindromi si tabula l'errore di peso minimo fra i <span class="math inline">2^k</span> compatibili. Si legge la riga di <span class="math inline">s</span> e si restituisce <span class="math inline">\hat c=r+e_{\min}</span>. La scelta privilegia gli errori più probabili sul canale binario simmetrico con probabilità di inversione inferiore a metà.</p>
+<h3 id="codici-ciclici">Codici ciclici</h3>
+<p>Le rotazioni restano nel codice, come in <span class="math inline">01001\to10010\to00101\to01010\to10100</span>. Con il primo bit come coefficiente costante, <span class="math inline">u(X)=\sum_{i=0}^{k-1}u_iX^i</span> genera <span class="math inline">c(X)=u(X)g(X)</span>, dove <span class="math inline">\deg g=n-k</span>. Per verificare una parola si divide per <span class="math inline">g</span> e si controlla il resto.</p>
+<p>Con <span class="math inline">g=1+X^2+X^3</span>, <span class="math inline">1+X^2+X^5+X^6=(1+X^3)g</span> è valida. Aggiungendo <span class="math inline">X^3</span> si ha resto <span class="math inline">1+X^2</span>, quindi la seconda stringa non è valida.</p>
+<h3 id="decisioni-hard-e-soft">Decisioni hard e soft</h3>
+<p><strong>HDD</strong> decide prima i singoli bit e poi minimizza la distanza di Hamming fra <span class="math inline">r</span> e le <span class="math inline">2^k</span> parole. Per un LBC equivale alla tabella delle sindromi. Le sfere di raggio <span class="math inline">t=\lfloor(d_{\min}-1)/2\rfloor</span> sono disgiunte. In modalità di sola rivelazione si garantiscono fino a <span class="math inline">d_{\min}-1</span> errori, in correzione fino a <span class="math inline">t</span>. Per <span class="math inline">d_{\min}=5</span> sono rispettivamente 4 e 2. Notazione FEC <span class="math inline">(n,k,t)</span>.</p>
+<p><strong>SDD</strong> conserva l'affidabilità dei campioni e decide congiuntamente in distanza euclidea su AWGN. In BPSK <span class="math inline">0\mapsto-\sqrt{E_c}</span>, <span class="math inline">1\mapsto+\sqrt{E_c}</span>, con <span class="math inline">E_c=R_cE_b</span> e rumore gaussiano di varianza <span class="math inline">N_0/2</span> per componente. Si confrontano <span class="math inline">2^k</span> correlazioni. Il ricevitore sceglie la parola che massimizza <span class="math inline">\sum_{j=1}^n(2c_j-1)r_j</span>.</p>
+<img class="zoom" src="img/tsd-13-p25.png" alt="" loading="lazy">
+<p><em>Le sfere rappresentano insiemi di stringhe. Oltre il raggio garantito, un errore può lasciare la parola ricevuta fuori da tutte le sfere oppure portarla nella sfera sbagliata.</em></p>
+<h3 id="costo-e-guadagno">Costo e guadagno</h3>
+<p>A parità di flusso utile, <span class="math inline">T_c=R_cT_b</span> e il rate fisico diventa <span class="math inline">R_b/R_c</span> bit/s. A modulazione invariata occorre moltiplicare la banda per <span class="math inline">1/R_c</span>, oppure a banda fissata il flusso utile si riduce del fattore <span class="math inline">R_c</span>. Aumenta la complessità ai due estremi.</p>
+<p>La figura confronta BPSK senza codifica, uscita del demodulatore e uscita del decodificatore hard di Hamming <span class="math inline">(7,4)</span>. Prima della decodifica, in BPSK coerente <span class="math inline">p=Q(\sqrt{2R_c E_b/N_0})</span> peggiora rispetto al caso senza codice. Dopo la decodifica distinguere errore di parola ed errore sul bit informativo. Nei grafici la distanza verticale dà la riduzione di BER a SNR fissato, quella orizzontale il risparmio di SNR in dB a BER fissato. A basso SNR il guadagno può annullarsi o diventare negativo.</p>
+<p>La nota a margine indica di non approfondire queste approssimazioni. Le due stime differiscono di circa 3 dB a sfavore della HDD.</p>
+<div class="math block">
+G_{\rm SDD}\simeq10\log_{10}(R_cd_{\min}),\qquad
+G_{\rm HDD}\simeq10\log_{10}(R_cd_{\min}/2).
+</div><img class="zoom" src="img/tsd-13-p30.png" alt="" loading="lazy">
+<p><em>Il confronto a pari <span class="math inline">E_b/N_0</span> separa la perdita di energia per bit codificato dal recupero dovuto alla correzione. A BER fissata si leggono le due ascisse e si sottrae quella del sistema codificato da quella del sistema senza codice.</em></p>
+<h3 id="famiglie-binarie">Famiglie binarie</h3>
+<ul>
+<li>Hamming ciclico, <span class="math inline">n=2^m-1</span>, <span class="math inline">k=n-m</span>, <span class="math inline">m\ge2</span>. Le colonne di <span class="math inline">H</span> sono tutti i vettori binari non nulli di lunghezza <span class="math inline">m</span>. <span class="math inline">d_{\min}=3</span>, <span class="math inline">t=1</span>. La parità estesa porta la distanza a 4 e lascia <span class="math inline">t=1</span>.</li>
+<li>Golay ciclico <span class="math inline">(23,12)</span> con <span class="math inline">g=1+X+X^5+X^6+X^7+X^9+X^{11}</span>. Distanza 7, correzione di tre errori o rivelazione fino a sei. Esteso <span class="math inline">(24,12)</span> con distanza 8, ancora <span class="math inline">t=3</span> e rate <span class="math inline">1/2</span>.</li>
+<li>BCH (Bose, Chaudhuri e Hocquenghem), ciclici con <span class="math inline">n=2^m-1</span>, <span class="math inline">n-k\le mt</span>, <span class="math inline">d_{\min}\ge2t+1</span>. I generatori si cercano nelle tabelle. La slide segnala l'interesse per <span class="math inline">k\le100</span>. Nel confronto AWGN leggere le curve a pari BER, perché l'ordine delle prestazioni può cambiare con <span class="math inline">E_b/N_0</span>.</li>
+</ul>
+<img class="zoom" src="img/tsd-13-p36.png" alt="" loading="lazy">
+<p><em>Il grafico confronta la trasmissione senza codice con Hamming <span class="math inline">(7,4,1)</span>, <span class="math inline">(15,11,1)</span>, <span class="math inline">(31,26,1)</span>, Golay esteso <span class="math inline">(24,12,3)</span> e BCH <span class="math inline">(127,36,15)</span>, <span class="math inline">(127,64,10)</span>. Le terne indicano lunghezza, bit utili e numero di errori correggibili.</em></p>
+<h3 id="reed-solomon">Reed–Solomon</h3>
+<p>Con <span class="math inline">q=2^\ell</span> ogni simbolo contiene <span class="math inline">\ell</span> bit. Il codice <span class="math inline">(N,K)</span> trasporta <span class="math inline">K\ell</span> bit in <span class="math inline">N\ell</span> bit. Reed–Solomon generalizza BCH al caso non binario, con <span class="math inline">N=q-1</span>, <span class="math inline">1\le K&lt;N</span>, <span class="math inline">d_{\min}=N-K+1</span> (MDS), <span class="math inline">t=\lfloor(N-K)/2\rfloor</span> <strong>simboli</strong>. Il rate è <span class="math inline">K/N</span>. Un burst di <span class="math inline">\ell</span> bit che cade interamente in un simbolo pesa come un solo errore. Se attraversa un confine fra simboli bisogna contare tutti i simboli colpiti. Applicazioni a CD/DVD, DVB, modem ADSL e comunicazioni spaziali.</p>
+<h3 id="codici-convoluzionali">Codici convoluzionali</h3>
+<p>Gli appunti segnalano di studiare i codici convoluzionali. A ogni passo entrano <span class="math inline">k</span> bit ed escono <span class="math inline">n</span> bit, funzione dei <span class="math inline">K</span> gruppi nel registro. La lunghezza di vincolo è <span class="math inline">K</span>, lo stato contiene i <span class="math inline">k(K-1)</span> bit precedenti. Descrizioni equivalenti mediante convoluzione, diagramma di stato, albero e trellis. La distanza libera è la minima distanza di Hamming tra sequenze codificate distinte di lunghezza illimitata. A parità di rate, la slide mette in evidenza il vantaggio prestazionale dei convoluzionali e il maggior costo della decodifica con memoria.</p>
+<p>Esempio sistematico <span class="math inline">k=1,n=3,K=3</span>. Ingresso <span class="math inline">s_1</span>, stato <span class="math inline">s_2s_3</span>, stato successivo <span class="math inline">s_1s_2</span>. Il primo bit in uscita è il bit utile, gli altri due sono ridondanti. I quattro stati sono raggiungibili dopo due passi. Ogni ramo rappresenta un intervallo e porta la terna</p>
+<div class="math block">
+(c_1,c_2,c_3)=(s_1,s_1+s_2+s_3,s_1+s_3).
+</div><img class="zoom" src="img/tsd-13-p43.png" alt="" loading="lazy">
+<p><em>Nel trellis la linea continua indica ingresso 0 e quella tratteggiata ingresso 1. Le etichette delle linee sono le uscite.</em></p>
+<h3 id="ml-di-sequenza-e-viterbi">ML di sequenza e Viterbi</h3>
+<p>Ogni sequenza corrisponde a un cammino. In AWGN i campioni sono indipendenti condizionatamente al trasmesso, quindi <span class="math inline">p(r\mid c)=\prod_i\prod_j p(r_{ij}\mid c_{ij})</span>. Il logaritmo trasforma il prodotto in una somma di metriche di ramo.</p>
+<p>Viterbi (1967) procede da sinistra a destra. <strong>Add</strong> somma il costo del ramo al costo precedente. <strong>Compare</strong> confronta i cammini entranti nello stesso stato. <strong>Select</strong> conserva il migliore per stato, perché avranno le stesse continuazioni possibili. Alla fine si risale lungo i predecessori del vincitore. Vale per HDD, SDD e rivelazione di sequenze con ISI.</p>
+<h3 id="esempio-hdd-e-complessita">Esempio HDD e complessità</h3>
+<p>Ricezione <span class="math inline">100,\ 110,\ 111,\ 000,\ 000</span>. Con partenza in 00, la sequenza stimata è <span class="math inline">10000</span>. Il cammino <span class="math inline">00\to10\to01\to00\to00\to00</span> produce <span class="math inline">111,\ 010,\ 011,\ 000,\ 000</span> a distanza totale <span class="math inline">2+1+1+0+0=4</span>.</p>
+<p>Per ognuno dei <span class="math inline">2^{k(K-1)}</span> stati si confrontano <span class="math inline">2^k</span> rami entranti. Costo lineare nella lunghezza <span class="math inline">L</span>, esponenziale nella memoria. Si conservano i cammini superstiti. La slide indica come esempio praticabile <span class="math inline">K\le10</span>. Per grandi <span class="math inline">K</span> si può ricorrere alla decodifica sequenziale subottima.</p>
+<img class="zoom" src="img/tsd-13-p57.png" alt="" loading="lazy">
+<p><em>In verde il cammino ricostruito dal minimo finale. Le quattro metriche finali, in ordine di stato 00, 01, 10, 11, sono 4, 6, 5, 7.</em></p>
+<h3 id="fading-e-interleaving">Fading e interleaving</h3>
+<p>Il rumore bianco tende a produrre errori isolati. Un'attenuazione profonda può invece compromettere molti simboli consecutivi. Fra codificatore e modulatore si scrive per righe in una matrice <span class="math inline">d\times n</span> e si legge per colonne. Fra demodulatore e decodificatore si inverte la permutazione.</p>
+<p>I bit della stessa parola distano <span class="math inline">d</span> posizioni. Nella figura <span class="math inline">n=4</span>. Un burst di tre errori nelle posizioni 1, 5, 9 della numerazione originale diventa un errore per ciascuna di tre parole, correggibile con <span class="math inline">t=1</span>. Per ottenere diversità temporale si richiede <span class="math inline">dT_s\gtrsim T_{\rm coh}\simeq1/B_D</span>, con periodo di simbolo in secondi e Doppler spread in Hz.</p>
+
+</section>
+<section id="approfondimenti"><h2 class="ps">Spiegazioni e dimostrazioni passo-passo</h2>
+<p class="nota">Apri una voce per leggere la spiegazione in parole semplici e le dimostrazioni svolte riga per riga (🧩 = passaggio ricostruito da me).</p>
+<details class="conc"><summary><span class="n">Codici a blocchi</span></summary><div class="cb"><h4 id="codici-a-blocchi-spiegazione">Spiegazione</h4>
+<p>Hamming usa <span class="math inline">2^m-1</span> colonne non nulle e diverse. Nessuna singola colonna e nessuna coppia può dare somma nulla. La somma di due distinte è però una terza colonna, quindi esiste una parola di peso 3. Con la parità aggiuntiva ogni peso dispari cresce di uno. Il minimo passa a 4 ma <span class="math inline">\lfloor3/2\rfloor=1</span>. Analogamente Golay passa da 7 a 8 e <span class="math inline">\lfloor7/2\rfloor=3</span>. In Reed–Solomon si conta per simboli. Inserendo la distanza MDS nella formula di <span class="math inline">t</span> si trova <span class="math inline">\lfloor(N-K)/2\rfloor</span>.</p>
+<h4 id="codici-a-blocchi-perche-importa">Perché importa</h4>
+<p>In <span class="math inline">kT_b</span> secondi si devono trasmettere <span class="math inline">n</span> bit. Ogni bit dura <span class="math inline">kT_b/n</span> e, a potenza costante, riceve la stessa frazione dell'energia originaria. La decodifica deve compensare questa perdita.</p>
+<h4 class="sub">Dimostrazioni passo-passo</h4><details class="der"><summary>Derivazione — Singleton e sfere di Hamming</summary>
+<ol>
+<li>La somma di due parole distinte è una parola non nulla. Ogni parola non nulla è anche la somma di se stessa e zero. Minimizzare la distanza equivale quindi a minimizzare il peso non nullo.</li>
+<li>Cancelliamo le stesse <span class="math inline">d_{\min}-1</span> coordinate da ogni parola. Due parole diverse restano distinguibili perché differivano in almeno <span class="math inline">d_{\min}</span> posizioni.</li>
+<li>Occorre spazio per tutte le parole residue, quindi <span class="math inline">2^k\le2^{n-d_{\min}+1}</span>. Prendendo il logaritmo in base due si ottiene <span class="math inline">d_{\min}\le n-k+1</span>.</li>
+<li>Se <span class="math inline">r</span> distasse al più <span class="math inline">t</span> da due parole, queste disterebbero al più <span class="math inline">2t</span> per la disuguaglianza triangolare. Per evitare ambiguità basta <span class="math inline">2t&lt;d_{\min}</span>, ossia <span class="math inline">t=\lfloor(d_{\min}-1)/2\rfloor</span>.</li>
+</ol>
+</details>
+<details class="der"><summary>Derivazione — Perché scegliere il peso minimo</summary>
+<p>Fissato un errore compatibile <span class="math inline">e_0</span>, ogni altro errore con quella sindrome soddisfa <span class="math inline">(e+e_0)H^T=0</span>. Quindi <span class="math inline">e=e_0+c</span> con <span class="math inline">c</span> una delle <span class="math inline">2^k</span> parole. Su bit indipendenti con probabilità d'inversione <span class="math inline">p&lt;1/2</span>, una specifica configurazione di peso <span class="math inline">w</span> ha probabilità <span class="math inline">(1-p)^n[p/(1-p)]^w</span>. Il rapporto è minore di uno, perciò la configurazione più probabile minimizza <span class="math inline">w</span>. Sottrarre e sommare coincidono in binario.</p>
+</details>
+<details class="der"><summary>Derivazione — Correlatore e guadagno</summary>
+<p>Per <span class="math inline">x_j=\sqrt{E_c}(2c_j-1)</span> sviluppiamo il costo su AWGN:</p>
+<div class="math block">
+\sum_j(r_j-x_j)^2=\sum_jr_j^2+nE_c-2\sqrt{E_c}\sum_jr_j(2c_j-1).
+</div><p>I primi due termini sono costanti. Minimizzare significa massimizzare l'ultima somma. Un campione vicino a zero pesa poco, mentre HDD lo tratta come un bit sicuro. Due parole distanti <span class="math inline">d</span> differiscono di <span class="math inline">2\sqrt{E_c}</span> in ciascuna delle <span class="math inline">d</span> coordinate discordi. Il quadrato della distanza è <span class="math inline">4dE_c</span>. Dividendo il minimo per <span class="math inline">4E_b</span> della BPSK senza codice si trova <span class="math inline">R_cd_{\min}</span>, perché <span class="math inline">nE_c=kE_b</span>. È un confronto geometrico, non tiene conto del numero dei vicini. Nelle due stime delle slide il rapporto è 2 e <span class="math inline">10\log_{10}2\simeq3{,}01</span> dB.</p>
+</details>
+<details class="der"><summary>Derivazione — Probabilità prima del decodificatore</summary>
+<p>Con BPSK equiprobabile si confronta il campione con zero. Se è stato inviato il simbolo positivo, l’errore richiede <span class="math inline">n&lt;-\sqrt{E_c}</span>. Per simmetria la probabilità è identica per il simbolo negativo. Dividendo per la deviazione standard <span class="math inline">\sqrt{N_0/2}</span> si passa alla normale standard.</p>
+<div class="math block">
+p=Q\left(\frac{\sqrt{E_c}}{\sqrt{N_0/2}}\right)
+ =Q\left(\sqrt{\frac{2R_c E_b}{N_0}}\right).
+</div><p>Per il codice di Hamming <span class="math inline">(7,4)</span> del grafico si ha <span class="math inline">R_c=4/7</span>. Prima della correzione, a parità di <span class="math inline">p</span>, occorre moltiplicare <span class="math inline">E_b/N_0</span> per <span class="math inline">7/4</span>, cioè aggiungere <span class="math inline">10\log_{10}(7/4)\simeq2{,}43</span> dB. Questo spostamento riguarda l’uscita del solo demodulatore.</p>
+</details>
+</div></details>
+<details class="conc"><summary><span class="n">Decodifica di sequenza e algoritmo di Viterbi</span></summary><div class="cb"><h4 id="decodifica-di-sequenza-spiegazione">Spiegazione</h4>
+<p>Il trellis non impedisce a un fade profondo di colpire molte decisioni successive. L'interleaver trasmette prima la prima colonna di <span class="math inline">d</span> parole, poi la seconda e così via. Fra due bit della stessa parola inserisce <span class="math inline">d-1</span> bit altrui. Un burst lungo al più <span class="math inline">d</span> colpisce al massimo un bit per riga. Il ricevitore deve invertire la permutazione prima di calcolare le metriche.</p>
+<h4 id="decodifica-di-sequenza-perche-importa">Perché importa</h4>
+<p>Per separare due simboli di almeno un tempo di coerenza si impone <span class="math inline">dT_s\ge T_{\rm coh}</span>. Dividendo per <span class="math inline">T_s&gt;0</span> e arrotondando in alto si ottiene <span class="math inline">d\ge\lceil T_{\rm coh}/T_s\rceil</span>, con <span class="math inline">T_{\rm coh}\simeq1/B_D</span>.</p>
+<h4 class="sub">Dimostrazioni passo-passo</h4><details class="der"><summary>Derivazione — Dalla verosimiglianza al superstite</summary>
+<ol>
+<li>A sequenza fissata i campioni di rumore sono indipendenti. La verosimiglianza si fattorizza per istante e per componente.</li>
+<li>Minimizzando il logaritmo negativo, ogni prodotto diventa una somma. Per una gaussiana di varianza comune <span class="math inline">\sigma^2</span> il termine variabile è <span class="math inline">(r-x)^2/(2\sigma^2)</span>. Per HDD ogni bit diverso aggiunge <span class="math inline">\log((1-p)/p)</span> rispetto a uno uguale, positivo se <span class="math inline">p&lt;1/2</span>.</li>
+<li>Eliminando costanti e fattori positivi si ottengono le due distanze. Se due percorsi arrivano nello stesso stato con <span class="math inline">M_A&lt;M_B</span>, per ogni prosecuzione comune di costo <span class="math inline">C</span> vale <span class="math inline">M_A+C&lt;M_B+C</span>. Basta salvare il predecessore di A. In parità si può tenere uno dei due.</li>
+</ol>
+</details>
+<details class="der"><summary>Derivazione — Numero di confronti</summary>
+<p>I <span class="math inline">K-1</span> gruppi in memoria ammettono ciascuno <span class="math inline">2^k</span> valori. Perciò gli stati sono <span class="math inline">(2^k)^{K-1}</span>. A regime ogni stato ha <span class="math inline">2^k</span> rami entranti, uno per ciascun possibile gruppo uscito dal registro. Si valutano <span class="math inline">2^{kK}</span> metriche per passo, quindi <span class="math inline">L2^{kK}</span> su <span class="math inline">L</span> passi a regime. Con <span class="math inline">k=1,K=3</span> sono quattro stati e otto rami per passo.</p>
+</details>
+</div></details>
+<details class="conc es"><summary><span class="n">Esercizio svolto · Parità, divisione binaria e Viterbi</span></summary><div class="cb"><h4 id="esempi-codifica-canale-metodo">Metodo</h4>
+<p>Prima identificare il vincolo. Per un blocco si verifica la parità o il resto. Per una sequenza si ricostruisce lo stato prima di valutare l'uscita.</p>
+<h4 id="esempi-codifica-canale-formule-usate">Formule usate</h4>
+<p>codici a blocchi per <span class="math inline">cH^T=0</span> e <span class="math inline">c(X)=u(X)g(X)</span>. decodifica di sequenza per la ricorrenza del costo minimo.</p>
+<h4 id="esempi-codifica-canale-casi-svolti">Casi svolti</h4>
+<h5 id="esempi-codifica-canale-parita-pari">Parità pari</h5>
+<p>Per 001 il bit aggiunto è <span class="math inline">0+0+1=1</span>, per 010 è <span class="math inline">0+1+0=1</span>. Sommando le uscite si ottiene <span class="math inline">0011+0101=0110</span>, proprio la codifica di 011. Le uscite dei tre ingressi unitari 100, 010, 001 sono le righe di <span class="math inline">G</span>. La colonna di parità è tutta di uno, quindi <span class="math inline">H=[1\ 1\ 1\ 1]</span>. Per 0110 la sindrome è <span class="math inline">0+1+1+0=0</span>.</p>
+<h5 id="esempi-codifica-canale-divisione-per-il-generatore">Divisione per il generatore</h5>
+<ol>
+<li>Il termine dominante <span class="math inline">X^6</span> diviso per <span class="math inline">X^3</span> dà <span class="math inline">X^3</span>. Si sottrae <span class="math inline">X^3g=X^6+X^5+X^3</span> con XOR.</li>
+<li>Per <span class="math inline">c_1=X^6+X^5+X^2+1</span> resta <span class="math inline">X^3+X^2+1=g</span>. Sottraendo <span class="math inline">g</span> resta zero. Quoziente <span class="math inline">X^3+1</span>, parola valida.</li>
+<li>Per <span class="math inline">c_2=c_1+X^3</span> la prima sottrazione cancella anche <span class="math inline">X^3</span>. Resta <span class="math inline">X^2+1</span> di grado inferiore a tre. Quoziente <span class="math inline">X^3</span>, parola non valida.</li>
+</ol>
+<h5 id="esempi-codifica-canale-viterbi-hard">Viterbi hard</h5>
+<p>La tabella si ricava sostituendo l'ingresso <span class="math inline">u</span> e lo stato <span class="math inline">ab</span> in <span class="math inline">(u,u+a+b,u+b)</span> e spostando il registro a <span class="math inline">ua</span>. In ogni cella si leggono stato successivo e terna emessa.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Ingresso 0</th>
+<th>Ingresso 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>00 / 000</td>
+<td>10 / 111</td>
+</tr>
+<tr>
+<td>01</td>
+<td>00 / 011</td>
+<td>10 / 100</td>
+</tr>
+<tr>
+<td>10</td>
+<td>01 / 010</td>
+<td>11 / 101</td>
+</tr>
+<tr>
+<td>11</td>
+<td>01 / 001</td>
+<td>11 / 110</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partenza 00. Per 100 le distanze da 000 e 111 sono 1 e 2. Per 110 da 00 i costi diventano <span class="math inline">1+2=3</span> e <span class="math inline">1+1=2</span>, da 10 diventano <span class="math inline">2+1=3</span> e <span class="math inline">2+2=4</span>. Da qui si confrontano due candidati per stato. Ogni cella indica i costi cumulativi prima della selezione, ordinati per predecessore.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Terna</th>
+<th>00</th>
+<th>01</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>1</td>
+<td>—</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>110</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>111</td>
+<td>6 / <strong>4</strong></td>
+<td><strong>4</strong> / 6</td>
+<td><strong>3</strong> / 5</td>
+<td><strong>3</strong> / 5</td>
+</tr>
+<tr>
+<td>000</td>
+<td><strong>4</strong> / 6</td>
+<td>4 / 4</td>
+<td>7 / <strong>5</strong></td>
+<td>5 / 5</td>
+</tr>
+<tr>
+<td>000</td>
+<td><strong>4</strong> / 6</td>
+<td>6 / 6</td>
+<td>7 / <strong>5</strong></td>
+<td>7 / 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Per esempio al terzo passo in 00 entrano 000 e 011, entrambi da costo 3. Con 111 si aggiungono 3 e 1, dunque vince il ramo da 01. Il minimo finale 4 è in 00. Risalendo si leggono gli stati <span class="math inline">00,00,00,01,10,00</span> a ritroso. In avanti gli ingressi sono <strong>10000</strong>. Verifica diretta con XOR fra ricevuto e ricostruito: 011, 100, 100, 000, 000, in tutto quattro bit discordi.</p>
+<h4 id="esempi-codifica-canale-trappole">Trappole</h4>
+<p>Una parità corretta non certifica l'assenza di errori. Nel trellis si confrontano solo percorsi che terminano nello stesso stato. Il bit di ingresso non coincide in generale con l'intera etichetta di ramo.</p>
+</div></details>
+</section>
+<section id="domande"><h2 class="ps">Domande da esame</h2>
+<ul>
+<li>Perché una sindrome nulla può nascondere un errore?</li>
+<li>Come cambiano distanza minima e capacità correttiva aggiungendo la parità a Hamming?</li>
+<li>Quale informazione perde la decisione hard?</li>
+<li>Perché si possono scartare i percorsi perdenti nello stesso stato?</li>
+<li>Come si sceglie la profondità di interleaving?</li>
+</ul>
+
+</section>
+
+<nav class="pn"><a href="lezione-15.html">← Lezione 15</a><span></span></nav>
+</main>
+<footer>Appunti personali del corso di Trasmissione dei Segnali Digitali (LM Ingegneria Informatica, UNINA). Generato dal wiki con <code>output/crea_sito.py</code>.</footer>
+<div id="lb" hidden></div><a id="su" href="#" hidden aria-label="torna su">↑</a>
+</body></html>
