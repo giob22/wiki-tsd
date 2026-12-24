@@ -1882,7 +1882,10 @@ $$\langle\psi_k(t),\psi_\ell(t)\rangle=\delta_{k\ell},\qquad s_i(t)=\sum_{\ell=1
 
 - Prodotti scalari e distanze euclidee si conservano passando dai segnali ai vettori: $\langle s_i(t),s_j(t)\rangle=\langle\mathbf s_i,\mathbf s_j\rangle$.
 - Appunti (p. 20–21): $n$ è la dimensione effettiva dello spazio generato dalle $M$ forme d'onda. La base ne dà una rappresentazione esatta con $n$ coordinate. Il prodotto $WT_0$ della slide precedente stima invece le dimensioni disponibili nel modello a banda e durata utile limitate.
-- Appunti (p. 22): la verifica sviluppa entrambi i segnali sulla base e usa l'ortonormalità, $\int\psi_\ell\psi_k^\ast\,dt=\delta_{\ell k}$. Perché importa: per calcolare energia dei segnali, effetto del rumore e decisioni del ricevitore basta la distanza euclidea tra punti di uno spazio a $n$ dimensioni. I punti della costellazione generano un sottospazio di dimensione $n$ dentro lo spazio di dimensione $D$ offerto dal canale.
+- Appunti (p. 22). La verifica sviluppa entrambi i segnali sulla base e usa l'ortonormalità, $\int\psi_\ell\psi_k^\ast\,dt=\delta_{\ell k}$. Conservare prodotti scalari e distanze serve per tre ragioni.
+  - **Energia dei segnali.** L'energia è il prodotto scalare del segnale con se stesso. Nella base ortonormale basta sommare i quadrati dei moduli delle sue $n$ coordinate. È la distanza dall'origine al quadrato.
+  - **Effetto del rumore.** Nello spazio dei segnali, il rumore additivo sposta il punto trasmesso. Al ricevitore basta proiettare il segnale ricevuto sul sottospazio delle forme d'onda. Per Pitagora, la componente perpendicolare aggiunge lo stesso termine alla distanza al quadrato da ogni candidato, quindi lascia invariato il loro ordine.
+  - **Decisioni del ricevitore.** Con rumore gaussiano bianco additivo e simboli equiprobabili, lo spostamento più piccolo è il più plausibile. Il ricevitore confronta il punto ricevuto proiettato con i punti della costellazione e sceglie quello a distanza euclidea minima. Ogni confronto richiede solo le $n$ coordinate dei due punti. Con due candidati, il confine di decisione passa a metà tra loro.
 
 ### Modulazione lineare
 
