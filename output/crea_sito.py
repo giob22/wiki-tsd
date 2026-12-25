@@ -1020,6 +1020,7 @@ def costruisci(out):
     (out / "intercorso.html").write_text(pagina_intercorso(out), encoding="utf-8")
     (out / "considerazioni.html").write_text(pagina_considerazioni(out), encoding="utf-8")
     (out / "approfondimenti.html").write_text(pagina_approfondimenti(out), encoding="utf-8")
+    shutil.copyfile(ROOT / "output" / "energia-costellazione.html", out / "energia-costellazione.html")
     print("scritto index, immagini:", len(COPIATE))
     # pagine aggiuntive tenute fuori dal repository e non collegate dall'indice (facoltative)
     extra = ROOT.parent / "extra_sito.py"

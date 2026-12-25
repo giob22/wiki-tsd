@@ -1942,6 +1942,8 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 >
 > **Esempio.** Con i livelli equiprobabili $0$ e $A$, la media è $A/2$ e il valore quadratico medio è $A^2/2$. Dopo aver sottratto $A/2$ a entrambi, i livelli diventano $-A/2$ e $+A/2$. La media è zero, la distanza resta $A$ e il valore quadratico medio scende ad $A^2/4$. Con impulsi rettangolari unitari che durano un intero simbolo, il valore quadratico medio dei livelli coincide con la potenza media del segnale, in unità normalizzate.
 
+[Esplora la traslazione della costellazione](https://giob22.github.io/wiki-tsd/energia-costellazione.html)
+
 #### Slide 19 — Scelte di progetto · [[07 - Modulazione.pdf#page=35|p. 35]]
 - Nei sistemi modulati linearmente si scelgono: la forma dell'impulso $g_{TX}(t)$, il symbol rate $R_s=1/T$, la costellazione, il mapping bit-simboli. Symbol rate e forma dell'impulso dipendono soprattutto dalla banda disponibile; il resto si vedrà nelle lezioni successive.
 - Appunti:
