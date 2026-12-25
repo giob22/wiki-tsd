@@ -1936,6 +1936,12 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 
   Figura per $d=2$: $M=4$ con livelli $-3,-1,1,3$ (Gray 00, 10, 11, 01) e $M=8$ con livelli da $-7$ a $7$ (000, 001, 101, 100, 110, 111, 011, 010). La PAM è **unidimensionale** (appunti: si suppone un canale in banda base).
 
+**Equiprobabilità, media nulla ed energia.** A ogni intervallo di simbolo, la variabile aleatoria $\xi_k$ può assumere uno dei $M$ valori della costellazione. Dire che i simboli sono **equiprobabili** significa che ciascun valore ha probabilità $1/M$. In questo caso la media $\mu=E[\xi_k]$ è il baricentro dei punti. Vale zero se il baricentro è nell'origine, come nelle costellazioni delle figure.
+
+> 🧩 Sottrarre $\mu$ a ogni punto trasla l'intera costellazione e mantiene le distanze tra i punti. Il valore quadratico medio si scompone in $E[|\xi_k|^2]=E[|\xi_k-\mu|^2]+|\mu|^2$. Centrando la costellazione si elimina il contributo $|\mu|^2$, quindi si ottiene l'energia media minima fra tutte le traslazioni della stessa costellazione, a parità di impulso di trasmissione.
+>
+> **Esempio.** Con i livelli equiprobabili $0$ e $A$, la media è $A/2$ e il valore quadratico medio è $A^2/2$. Dopo aver sottratto $A/2$ a entrambi, i livelli diventano $-A/2$ e $+A/2$. La media è zero, la distanza resta $A$ e il valore quadratico medio scende ad $A^2/4$. Con impulsi rettangolari unitari che durano un intero simbolo, il valore quadratico medio dei livelli coincide con la potenza media del segnale, in unità normalizzate.
+
 #### Slide 19 — Scelte di progetto · [[07 - Modulazione.pdf#page=35|p. 35]]
 - Nei sistemi modulati linearmente si scelgono: la forma dell'impulso $g_{TX}(t)$, il symbol rate $R_s=1/T$, la costellazione, il mapping bit-simboli. Symbol rate e forma dell'impulso dipendono soprattutto dalla banda disponibile; il resto si vedrà nelle lezioni successive.
 - Appunti:
