@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energia e posizione della costellazione</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: light-dark(#122839, #e4eef9);
+      --muted: light-dark(#4e6574, #a9bfce);
+      --paper: light-dark(#f5f8fa, #101c27);
+      --panel: light-dark(#fff, #172635);
+      --line: light-dark(#708999, #89a0b2);
+      --signal: light-dark(#085f9a, #70c5ff);
+      --shift: light-dark(#9a470b, #ffae72);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: auto; padding: 1.15rem clamp(.8rem, 4vw, 2rem) 2rem; }
+    h1 { margin: .55rem 0 .4rem; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; }
+    p { margin: .55rem 0; }
+    a { color: var(--signal); }
+    .demo { margin-top: 1.2rem; padding: clamp(.85rem, 4vw, 1.4rem); background: var(--panel); border-radius: 1rem; }
+    label { display: block; font-weight: 650; }
+    input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--shift); }
+    .axis { position: relative; height: 4.65rem; margin: 0 .65rem .65rem; }
+    .axis::before { content: ''; position: absolute; inset: 2rem 0 auto; border-top: 1px solid var(--line); }
+    .origin, .point, .midpoint { position: absolute; top: 2rem; left: var(--x); transform: translate(-50%, -50%); }
+    .origin { --x: 50%; height: 1rem; border-left: 1px dashed var(--line); }
+    .origin span { position: absolute; left: 0; top: 1rem; transform: translateX(-50%); white-space: nowrap; color: var(--muted); font-size: .79rem; }
+    .point { width: .68rem; height: .68rem; border-radius: 50%; background: var(--signal); }
+    .point span { position: absolute; left: 50%; bottom: .95rem; transform: translateX(-50%); color: var(--signal); white-space: nowrap; font-size: .86rem; font-weight: 650; }
+    .midpoint { width: .58rem; height: .58rem; transform: translate(-50%, -50%) rotate(45deg); background: var(--shift); }
+    .span { position: absolute; top: 2rem; left: var(--start); width: 25%; border-top: 2px solid var(--signal); }
+    .axis-title { margin: .55rem 0 0; font-size: .95rem; font-weight: 650; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .6rem 1rem; margin: 0; }
+    dt { color: var(--muted); font-size: .86rem; }
+    dd { margin: 0; font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .offset { color: var(--shift); }
+    .reading { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="lezione-8.html#qam-e-pam">← Lezione 8</a>
+    <h1>Energia e posizione della costellazione</h1>
+    <p>Due simboli equiprobabili, distanti sempre 2. Spostali insieme e osserva che cosa succede all’energia media.</p>
+
+    <section class="demo" aria-label="Traslazione di due simboli">
+      <label for="offset">Baricentro <output id="offset-value" for="offset">+1</output></label>
+      <input id="offset" type="range" min="-2" max="2" step="0.25" value="1">
+
+      <p class="axis-title">Costellazione centrata</p>
+      <div class="axis" role="img" aria-label="Due punti, meno 1 e più 1, con baricentro nell'origine">
+        <div class="origin" aria-hidden="true"><span>0 · origine</span></div>
+        <div class="span" style="--start: 37.5%" aria-hidden="true"></div>
+        <div class="point" style="--x: 37.5%" aria-hidden="true"><span>−1</span></div>
+        <div class="point" style="--x: 62.5%" aria-hidden="true"><span>+1</span></div>
+      </div>
+
+      <p class="axis-title">Costellazione traslata</p>
+      <div id="shifted-axis" class="axis" role="img" aria-label="Due punti, zero e più 2, con baricentro più 1">
+        <div class="origin" aria-hidden="true"><span>0 · origine</span></div>
+        <div id="span" class="span" style="--start: 50%" aria-hidden="true"></div>
+        <div id="left" class="point" style="--x: 50%" aria-hidden="true"><span>0</span></div>
+        <div id="right" class="point" style="--x: 75%" aria-hidden="true"><span>+2</span></div>
+        <div id="midpoint" class="midpoint" style="--x: 62.5%" aria-hidden="true"></div>
+      </div>
+
+      <dl aria-live="polite">
+        <div><dt>Energia a baricentro zero</dt><dd>1</dd></div>
+        <div><dt>Energia della traslazione</dt><dd class="offset" id="shift-energy">1</dd></div>
+        <div><dt>Energia media totale</dt><dd id="total-energy">2</dd></div>
+      </dl>
+    </section>
+
+    <p class="reading">L’energia di un simbolo è proporzionale al quadrato della sua distanza dall’origine. Aggiungere lo stesso valore a entrambi i punti ne sposta il baricentro, mentre lascia uguale la distanza reciproca. L’energia media aumenta del quadrato dello spostamento.</p>
+  </main>
+  <script>
+    const slider = document.getElementById('offset');
+    const offsetValue = document.getElementById('offset-value');
+    const shiftedAxis = document.getElementById('shifted-axis');
+    const segment = document.getElementById('span');
+    const leftPoint = document.getElementById('left');
+    const rightPoint = document.getElementById('right');
+    const midpoint = document.getElementById('midpoint');
+    const shiftEnergy = document.getElementById('shift-energy');
+    const totalEnergy = document.getElementById('total-energy');
+    const format = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 4 });
+    const signedFormat = new Intl.NumberFormat('it-IT', { signDisplay: 'exceptZero', maximumFractionDigits: 2 });
+    const position = value => `${(value + 4) * 12.5}%`;
+
+    function update() {
+      const offset = slider.valueAsNumber;
+      const left = offset - 1;
+      const right = offset + 1;
+      const extra = offset ** 2;
+      offsetValue.value = signedFormat.format(offset);
+      segment.style.setProperty('--start', position(left));
+      leftPoint.style.setProperty('--x', position(left));
+      rightPoint.style.setProperty('--x', position(right));
+      midpoint.style.setProperty('--x', position(offset));
+      leftPoint.firstElementChild.textContent = signedFormat.format(left);
+      rightPoint.firstElementChild.textContent = signedFormat.format(right);
+      shiftedAxis.setAttribute('aria-label', `Punti ${signedFormat.format(left)} e ${signedFormat.format(right)}, baricentro ${signedFormat.format(offset)}`);
+      shiftEnergy.textContent = format.format(extra);
+      totalEnergy.textContent = format.format(1 + extra);
+    }
+
+    slider.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
