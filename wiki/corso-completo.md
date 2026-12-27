@@ -1958,12 +1958,30 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 ### Occupazione spettrale e modulazione ortogonale
 
 #### Slide 20–21 — Occupazione spettrale · [[07 - Modulazione.pdf#page=36|p. 36]]–[[07 - Modulazione.pdf#page=37|p. 37]]
-- Con simboli i.i.d. a media nulla, i prodotti $E[\xi_k\xi_m^\ast]$ si annullano per $k\ne m$. L'autocorrelazione del segnale rimane una somma sugli impulsi, periodica nell'istante di osservazione. Facendone la media su $T$, gli intervalli traslati di $kT$ ricoprono tutto l'asse. Si ottiene l'autocorrelazione dell'impulso, moltiplicata per $E[|\xi_k|^2]/T$. La sua trasformata dà la **PSD media**:
+**Risultato della slide.** Con simboli $\xi_k$ i.i.d. a media nulla, la **PSD media** del segnale modulato linearmente è:
 
 $$S_{ss}(f)=\frac{E[|\xi_k|^2]}{T}\,|G_{TX}(f)|^2$$
 
-  con $G_{TX}(f)$ trasformata dell'impulso (figura: PSD per impulso rettangolare in funzione di $fT$, lobo principale tra $-1$ e $1$). Appunti: in generale $E[\xi_k\xi_{k-m}^\ast]=\sigma_\xi^2\delta(m)+|\mu_\xi|^2$, che con media nulla dà la formula.
-- Nelle ipotesi di indipendenza e media nulla, lo spettro dell'impulso determina la forma della PSD e il valor quadratico medio dei simboli ne scala il livello. Una media non nulla può aggiungere righe spettrali. In banda base complessa si misura l'intervallo su entrambi i lati di zero. La sua larghezza coincide con quella del lobo positivo del segnale fisico passa-banda.
+Qui $G_{TX}(f)$ è la trasformata dell'impulso. Il suo modulo al quadrato dà la forma della PSD e il valore quadratico medio dei simboli ne scala il livello. Una media dei simboli non nulla può aggiungere righe spettrali. La larghezza bilatera dello spettro in banda base complessa coincide con quella del lobo positivo del segnale fisico passa-banda.
+
+**🧩 Derivazione aggiunta per lo studio.** La professoressa riporta la formula della PSD nella slide 20, mentre i passaggi e le formule di autocorrelazione qui sotto sono un approfondimento.
+
+1. **Da dove viene la somma.** Poniamo $g=g_{TX}$ e $\sigma_\xi^2=E[|\xi_k|^2]$. L'autocorrelazione confronta il segnale all'istante $t$ con quello all'istante $t+\tau$. Sviluppando il prodotto compaiono i termini $E[\xi_k\xi_m^\ast]$. Per $k\ne m$, l'indipendenza permette di moltiplicare le due medie, che valgono zero. Per $k=m$ resta $\sigma_\xi^2$, quindi
+
+$$R_s(t,\tau)=E[s(t+\tau)s^\ast(t)]=\sigma_\xi^2\sum_k g(t+\tau-kT)g^\ast(t-kT).$$
+
+2. **Perché è periodica in $t$.** Lascia fisso il ritardo $\tau$. Sostituire $t$ con $t+T$ in ogni termine fa diventare $t-kT$ uguale a $t-(k-1)T$. La somma percorre gli stessi interi, solo rinumerati. Quindi $R_s(t+T,\tau)=R_s(t,\tau)$. Per esempio, con un impulso RZ e $\tau=0$, il valore quadratico medio è diverso da zero nella prima metà del simbolo e vale zero nella seconda. Questo andamento si ripete ogni $T$, anche quando i bit cambiano.
+
+3. **Perché si fa la media su $T$.** Integrando rispetto a $t$ da $0$ a $T$, nel termine $k$ il cambio di variabile $u=t-kT$ trasforma gli estremi in $-kT$ e $T-kT$. Questi intervalli, per tutti gli interi $k$, si affiancano fino a ricoprire l'intero asse reale:
+
+$$
+\begin{aligned}
+\overline R_s(\tau)&=\frac{1}{T}\int_0^T R_s(t,\tau)\,dt\\
+&=\frac{\sigma_\xi^2}{T}\int_{-\infty}^{+\infty}g(u+\tau)g^\ast(u)\,du.
+\end{aligned}
+$$
+
+L'integrale finale è l'**autocorrelazione deterministica dell'impulso**. Se $g$ ha energia finita, il prodotto è assolutamente integrabile per Cauchy–Schwarz. La trasformata di Fourier rispetto a $\tau$ di questa autocorrelazione dà $|G_{TX}(f)|^2$ e quindi la PSD media riportata sopra.
 
 #### Slide 22–23 — Modulazione ortogonale · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 - Nella modulazione ortogonale, $M$ forme d'onda non nulle e mutuamente ortogonali generano $M$ dimensioni. In **FSK** il simbolo seleziona la frequenza: il suo valore compare nell'esponente, anziché pesare un impulso comune. Le forme d'onda qui sotto sono gli inviluppi complessi. L'upconverter le porta in banda passante per la trasmissione.
