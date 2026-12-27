@@ -1048,6 +1048,57 @@ def fig_forme_mary():
                         "Qui la distanza tra livelli è fissa e il campo delle ampiezze cresce con M. A potenza media fissata, occorrerebbe ridurre la distanza fra livelli.")
 
 
+def fig_pam_conversione():
+    s = Svg(400, 298, "2-PAM in banda base, sulla portante e dopo la conversione inversa")
+    x0, passo, altezza = 48, 81, 24
+    livelli = (1, -1, -1, 1)
+    per_stadio = ((65, "Banda base", "cv"), (157, "Banda passante", "cv2"),
+                  (249, "Banda base al ricevitore ideale", "cv"))
+    for indice, (y0, titolo, stile) in enumerate(per_stadio):
+        s.t(10, y0 - 39, titolo, "tx tb", "start")
+        for k in range(5):
+            s.line(x0 + k * passo, y0 - 29, x0 + k * passo, y0 + 29, "gd dash")
+        s.line(x0 - 8, y0, 384, y0, "ax", ar=True)
+        punti = []
+        for k, livello in enumerate(livelli):
+            xa = x0 + k * passo
+            if indice == 1:
+                valori = np.linspace(0, 1, 81)
+                punti.extend((xa + passo * u, y0 - altezza * livello * math.cos(6 * math.pi * u))
+                             for u in valori)
+            else:
+                y = y0 - altezza * livello
+                punti.extend(((xa, y), (xa + passo, y)))
+        s.poly(punti, stile)
+    s.t(x0, 289, "0", "ts")
+    for k, etichetta in enumerate(("T", "2T", "3T", "4T"), 1):
+        s.t(x0 + k * passo, 289, etichetta, "ts")
+    s.t(394, 289, "t", "ts", "end")
+    return s.render(), ("🧩 I primi quattro bit dell’esempio. In alto, i livelli della 2-PAM. "
+                        "Al centro, la portante: invertire il segno in banda base ne inverte la fase. "
+                        "In basso, il segnale ricostruito dopo la conversione inversa ideale. Le ampiezze sono normalizzate.")
+
+
+def fig_spettri_pam_rettangolari():
+    s = Svg(400, 222, "Spettri normalizzati a confronto per impulsi rettangolari di durata Tb e 3Tb")
+    cx, y0, sx, sy = 200, 156, 102, 93
+    s.t(10, 23, "Stesso bit rate, diversa durata dell’impulso", "tx tb", "start")
+    s.line(20, y0, 381, y0, "ax", ar=True)
+    s.line(cx, y0 + 4, cx, 53, "ax", ar=True)
+    f = np.linspace(-1.7, 1.7, 481)
+    for durata, stile in ((1, "cv"), (3, "cv2 dash")):
+        s.poly([(cx + sx * v, y0 - sy * a) for v, a in zip(f, np.sinc(durata * f) ** 2)], stile)
+    for v, lab in ((-1, "−1"), (-1 / 3, "−1/3"), (0, "0"), (1 / 3, "1/3"), (1, "1")):
+        x = cx + sx * v
+        s.line(x, y0 - 3, x, y0 + 3, "ln")
+        s.t(x, y0 + 17, lab, "ts")
+    s.t(387, y0 + 17, "fT_b", "ts", "end")
+    s.t(103, 207, "2-PAM · T = T_b", "ts a1")
+    s.t(298, 207, "8-PAM · T = 3T_b", "ts a2")
+    return s.render(), ("🧩 I due spettri sono normalizzati al proprio picco per confrontarne la larghezza. "
+                        "Con la 8-PAM, il simbolo dura tre volte di più e i primi zeri sono tre volte più vicini a zero.")
+
+
 def fig_nrz_rz():
     s = Svg(400, 200, "segnali NRZ e RZ")
     bits = [1, 0, 1, 1, 0, 0, 1]

@@ -1834,7 +1834,8 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 
 #### Slide 4–5 — Esempio di Benedetto-Biglieri · [[07 - Modulazione.pdf#page=6|p. 6]]–[[07 - Modulazione.pdf#page=7|p. 7]]
 - Il modulatore usa $M$ segnali $\{s_i(t)\}_{i=1}^M$ di durata $T=hT_s$ ($T_s$ tempo di bit). Per $M=2$: $s_1=+A$, $s_2=-A$ su $[0,T_s)$; per $M=4$: $-3A,-A,+A,+3A$ su $[0,2T_s)$; per $M=8$: $s_i=(2i-9)A$, $i=1,\dots,8$, su $[0,3T_s)$. Ogni segnale dura $hT_s$: a parità di rate della sorgente, la durata è proporzionale a $h$ (appunti: è la distanza tra un simbolo e il successivo).
-- La figura mostra la stessa sequenza binaria $1\,0\,0\,1\,0\,1\,1\,1\,1\,0\,0\,0$ trasmessa con $M=2$ ($T=T_s$), $M=4$ ($T=2T_s$, livelli $\pm A,\pm3A$) e $M=8$ ($T=3T_s$, livelli da $-7A$ a $+7A$). Appunti: l'ampiezza $+A$ ha ripercussione diretta sull'SNR; schizzi di segnale in banda base (canale) e in banda passante (up → canale → down).
+- La figura mostra la stessa sequenza binaria $1\,0\,0\,1\,0\,1\,1\,1\,1\,0\,0\,0$ trasmessa con $M=2$ ($T=T_s$), $M=4$ ($T=2T_s$, livelli $\pm A,\pm3A$) e $M=8$ ($T=3T_s$, livelli da $-7A$ a $+7A$). Il parametro $A$ fissa la scala di tutti i livelli e, a rumore fissato, influisce sull'SNR.
+- **Banda base e banda passante.** Il secondo disegno riprende i primi quattro bit della 2-PAM. Se il canale è passa-banda, l'upconverter trasla lo spettro attorno alla portante. I livelli $+A$ e $-A$ producono due fasi opposte. Dopo la conversione inversa, con canale ideale, si ritrova la forma d'onda in banda base.
 - Mapping della figura: $M=4$: 10 → $+3A$, 11 → $+A$, 01 → $-A$, 00 → $-3A$; $M=8$: 111 → $+7A$, 101 → $+5A$, 100 → $+3A$, 110 → $+A$, 010 → $-A$, 011 → $-3A$, 001 → $-5A$, 000 → $-7A$.
 
 > ⚠️ Errore nella figura, riga con $M=8$: la sequenza si divide in 100, 101, 111, 000, quindi i livelli dovrebbero essere $+3A,+5A,+7A,-7A$. Nella figura il terzo simbolo (111) è disegnato a $-A$, che secondo la tabella accanto corrisponde a 010. Le righe con $M=2$ e $M=4$ sono corrette.
@@ -1849,7 +1850,7 @@ $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 $$S_{xx}(f)=\frac1T\,S_{aa}(fT)\,|P(f)|^2$$
 
   con $T$ periodo di simbolo, $S_{aa}$ spettro della sequenza dei simboli e $P(f)$ trasformata dell'impulso $p(t)$. Il bit rate è $R_b=1/T_b$.
-  - Se $p(t)$ è un rettangolo di durata $T$, allora $|P(f)|^2\propto\text{sinc}^2(fT)$. Lo schizzo mostra un lobo principale con il primo zero in $f=1/T$, seguito da lobi laterali piccoli.
+  - Se $p(t)$ è un rettangolo di durata $T$, allora $|P(f)|^2\propto\text{sinc}^2(fT)$. Nel grafico sotto, i primi zeri sono a $\pm1/T$. Il lobo principale è compreso fra questi due zeri. I lobi laterali proseguono oltre.
   - Quindi la banda è dell'ordine di $1/T$: simboli più lunghi (cioè $M$ più grande) occupano meno banda.
   - **Come leggere la nota sulle ascisse.** Sul grafico dello spettro, l'intervallo orizzontale descrive la banda in Hz e l'area sotto l'intera curva $S_{xx}(f)$ misura la potenza media in W. La stessa potenza può distribuirsi su fasce di frequenza diverse. Il budget di potenza agisce sulla banda attraverso la scelta dello schema: fissati il bit rate e il tasso d'errore ammesso, può escludere uno schema che occupa meno banda. Vedi [[principi-di-modulazione#Banda e potenza nello spettro|Banda e potenza nello spettro]].
 
