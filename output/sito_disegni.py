@@ -918,6 +918,103 @@ def fig_bilancio_wlan():
 
 # --------------------------------------------------------------------------------------------- Lezioni 8–11
 
+def fig_catena_modulazione():
+    s = Svg(400, 150, "Dai bit ai simboli e dai simboli alla forma d'onda")
+    for x, titolo, esempio in ((8, "Bit in ingresso", "01 | 11 | 00"),
+                              (140, "Mapper", "−1 | +1 | −3"),
+                              (272, "Generatore", "Forma d’onda")):
+        s.rect(x, 30, 120, 59, "bx bx1")
+        s.t(x + 60, 53, titolo, "tx tb")
+        s.t(x + 60, 74, esempio, "ts")
+    for x in (128, 260):
+        s.line(x, 59, x + 12, 59, "ln", ar=True)
+    s.t(200, 116, "2 bit per simbolo → 4 simboli possibili", "tx a1")
+    s.t(200, 136, "Nel generatore con memoria conta anche lo stato precedente", "ts")
+    return s.render(), "🧩 Esempio a quattro livelli. Il mapper produce il simbolo; il generatore gli associa una forma d’onda."
+
+
+def fig_interpolazione_modulazione():
+    s = Svg(400, 240, "Campioni e ricostruzione cardinale con due sinc traslate")
+    xa, xb, y0, h = 30, 376, 143, 64
+    x = lambda u: xa + (u + 2.5) * (xb - xa) / 5
+    u = np.linspace(-2.5, 2.5, 401)
+    for k in range(-2, 3):
+        s.line(x(k), 54, x(k), 197, "gd dash")
+        s.t(x(k), 211, str(k), "ts")
+    s.line(xa, y0, xb + 10, y0, "ax", ar=True)
+    primo, secondo = np.sinc(u), -.6 * np.sinc(u - 1)
+    for valori, stile in ((primo, "cv2 dash"), (secondo, "cv2 dash"), (primo + secondo, "cv")):
+        s.poly([(x(v), y0 - h * a) for v, a in zip(u, valori)], stile)
+    for k, a in ((-2, 0), (-1, 0), (0, 1), (1, -.6), (2, 0)):
+        _punto(s, x(k), y0 - h * a)
+    s.t(200, 24, "Somma delle sinc pesate", "tx tb a1")
+    s.t(200, 232, "Tempo tW · campioni agli interi", "ts")
+    return s.render(), "🧩 Due campioni non nulli pesano due sinc. Agli istanti di campionamento rimane solo la sinc centrata in quell’istante."
+
+
+def fig_somma_impulsi():
+    s = Svg(400, 224, "Lo stesso impulso, pesato e traslato, e la somma dei contributi")
+    xa, w = 36, 78
+    u = np.linspace(-.25, 4.25, 451)
+    impulso = lambda centro: np.maximum(1 - np.abs(u - centro) / 1.2, 0)
+    primo, secondo = impulso(1), -.65 * impulso(2)
+    for y0, segnali, titolo in ((82, ((primo, "cv"), (secondo, "cv2")), "Due contributi"),
+                                (181, ((primo + secondo, "cv"),), "Segnale risultante")):
+        s.t(12, y0 - 57, titolo, "tx tb a1", "start")
+        for k in range(5):
+            s.line(xa + k * w, y0 - 47, xa + k * w, y0 + 34, "gd dash")
+        s.line(xa - 7, y0, 385, y0, "ax", ar=True)
+        for valori, stile in segnali:
+            s.poly([(xa + w * v, y0 - 42 * a) for v, a in zip(u, valori)], stile)
+    for k, etichetta in enumerate(("0", "T", "2T", "3T", "4T")):
+        s.t(xa + k * w, 219, etichetta, "ts")
+    return s.render(), "🧩 Il secondo simbolo pesa lo stesso impulso con un coefficiente negativo. Dove i due impulsi si sovrappongono, i valori si sommano."
+
+
+def fig_banda_nyquist():
+    s = Svg(400, 198, "Banda minima ideale e banda con roll-off")
+    ox, y0, scala = 200, 143, 180
+    x = lambda f: ox + scala * f
+    s.t(10, 22, "Spettro dell’impulso di Nyquist", "tx tb a1", "start")
+    s.line(25, y0, 380, y0, "ax", ar=True)
+    s.poly([(x(-.5), y0), (x(-.5), 57), (x(.5), 57), (x(.5), y0)], "cv")
+    f = np.linspace(-.75, .75, 181)
+    rc = np.where(np.abs(f) <= .25, 1, .5 * (1 + np.cos(2 * np.pi * (np.abs(f) - .25))))
+    s.poly([(x(v), y0 - 86 * a) for v, a in zip(f, rc)], "cv2 dash")
+    for v, etichetta in ((-.75, "−0,75"), (-.5, "−0,5"), (0, "0"), (.5, "0,5"), (.75, "0,75")):
+        s.line(x(v), y0 - 3, x(v), y0 + 3, "ln")
+        s.t(x(v), y0 + 17, etichetta, "ts")
+    s.t(380, y0 + 33, "f/R_s", "ts", "end")
+    s.t(110, 190, "Sinc (α = 0)", "ts a1")
+    s.t(290, 190, "Coseno rialzato (α = 0,5)", "ts a2")
+    return s.render(), "🧩 A parità di symbol rate, lo spettro ideale è largo Rₛ. Con roll-off 0,5, lo spettro occupa il 50% di banda in più."
+
+
+def fig_fsk_aree():
+    s = Svg(400, 299, "Come si compensano le aree nel prodotto scalare tra due toni FSK")
+    xa, xb = 54, 374
+    righe = ((math.pi, 0, "Mezzo periodo, stessa fase", "Integrale = 0"),
+             (math.pi, math.pi / 2, "Mezzo periodo, fase relativa π/2", "Integrale ≠ 0"),
+             (2 * math.pi, math.pi / 2, "Periodo intero, fase relativa π/2", "Integrale = 0"))
+    u = np.linspace(0, 1, 201)
+    for i, (pulsazione, fase, titolo, esito) in enumerate(righe):
+        y0 = 62 + i * 95
+        s.t(12, y0 - 40, titolo, "tx tb", "start")
+        s.t(385, y0 - 40, esito, "ts a1", "end")
+        s.line(xa, y0, xb, y0, "ax", ar=True)
+        s.line(xa, y0 - 27, xa, y0 + 27, "gd")
+        s.line(xb, y0 - 27, xb, y0 + 27, "gd dash")
+        valori = np.cos(pulsazione * u + fase)
+        for segno, stile in ((1, "fl"), (-1, "fl2")):
+            area = np.where(segno * valori > 0, valori, 0)
+            punti = [(xa + (xb - xa) * v, y0 - 25 * a) for v, a in zip(u, area)]
+            s.poly([(xa, y0), *punti, (xb, y0)], stile, True)
+        s.poly([(xa + (xb - xa) * v, y0 - 25 * a) for v, a in zip(u, valori)], "cv")
+        s.t(xa - 8, y0 + 4, "0", "ts", "end")
+        s.t(xb + 10, y0 + 4, "T", "ts", "start")
+    return s.render(), "🧩 Si integra il coseno alla frequenza differenza. Le aree sopra e sotto l’asse si compensano nel primo e nel terzo caso."
+
+
 def _gonna(s, x0, x1, y0, h, fn, cl="cv", n=160):
     xs = np.linspace(x0, x1, n)
     s.poly([(x, y0 - h * fn(x)) for x in xs], cl)
@@ -947,8 +1044,8 @@ def fig_forme_mary():
         s.t(x0 + h * w / 2 + 6, yc + hh + 16, f"T = {h}T_b", "ts a2")
     for i, b in enumerate(bits):
         s.t(x0 + (i + .5) * w, 14, b, "ts")
-    return s.render(), ("🧩 Più bit per simbolo: simboli più lunghi, livelli più vicini. "
-                        "In ordinata i livelli PAM $a_i=(2i-1-M)\\frac d2$ con $d=2$, cioè $\\pm1,\\pm3,\\dots,\\pm(M-1)$.")
+    return s.render(), ("🧩 La stessa sequenza è raggruppata in blocchi da uno, due o tre bit. "
+                        "Qui la distanza tra livelli è fissa e il campo delle ampiezze cresce con M. A potenza media fissata, occorrerebbe ridurre la distanza fra livelli.")
 
 
 def fig_nrz_rz():
@@ -963,7 +1060,11 @@ def fig_nrz_rz():
         for i, b in enumerate(bits):
             v = -1 if b else 1
             xa = x0 + i * w
-            pts += [(xa, yc), (xa, yc - 30 * v), (xa + frac * w, yc - 30 * v), (xa + frac * w, yc)]
+            livello = yc - 30 * v
+            pts += [(xa, livello), (xa + frac * w, livello)]
+            if frac < 1:
+                pts += [(xa + frac * w, yc), (xa + w, yc)]
+            s.line(xa, yc - 36, xa, yc + 36, "gd dash")
             if r == 0:
                 s.t(xa + w / 2, 14, str(b), "ts")
         s.poly(pts, "cv")
@@ -992,6 +1093,8 @@ def fig_costellazioni_lineari():
     s.t(10, 96, "QPSK (Gray)", "tx tb a1", "start")
     s.line(cx - 70, cy, cx + 70, cy, "ax")
     s.line(cx, cy + 70, cx, cy - 70, "ax")
+    s.t(cx + 75, cy + 4, "I", "ts", "start")
+    s.t(cx + 7, cy - 64, "Q", "ts", "start")
     s.circ(cx, cy, R, "gd")
     for a, lab in ((45, "00"), (135, "01"), (225, "11"), (315, "10")):
         x, yy = cx + R * math.cos(math.radians(a)), cy - R * math.sin(math.radians(a))
@@ -1002,6 +1105,8 @@ def fig_costellazioni_lineari():
     s.t(220, 96, "8-PSK", "tx tb a1", "start")
     s.line(cx - 70, cy, cx + 70, cy, "ax")
     s.line(cx, cy + 70, cx, cy - 70, "ax")
+    s.t(cx + 75, cy + 4, "I", "ts", "start")
+    s.t(cx + 7, cy - 64, "Q", "ts", "start")
     s.circ(cx, cy, R, "gd")
     for i in range(8):
         a = math.radians(45 * i)
@@ -1010,10 +1115,12 @@ def fig_costellazioni_lineari():
     cx, cy = 205, 290
     s.t(10, 262, "16-QAM", "tx tb a1", "start")
     s.line(cx - 70, cy, cx + 70, cy, "ax")
-    s.line(cx, cy + 38, cx, cy - 38, "ax")
+    s.line(cx, cy + 37, cx, cy - 42, "ax")
+    s.t(cx + 75, cy + 4, "I", "ts", "start")
+    s.t(cx + 7, cy - 37, "Q", "ts", "start")
     for i in (-3, -1, 1, 3):
         for j in (-3, -1, 1, 3):
-            _punto(s, cx + 16 * i, cy - 11 * j)
+            _punto(s, cx + 10 * i, cy - 10 * j)
     return s.render(), "🧩 Costellazioni: PAM su una retta, PSK su un cerchio, QAM su una griglia."
 
 
@@ -1046,7 +1153,7 @@ def fig_base_ortonormale():
     s.line(ox, oy - py, ox + px, oy - py, "gd")
     s.t(ox + px / 2, oy + 16, "s_i(1) = ⟨s_i, ψ_1⟩", "ts a1")
     s.t(ox - 6, oy - py + 4, "s_i(2)", "ts a1", "end")
-    s.t(ox + px + 8, oy - py, "s_i = [s_i(1), s_i(2)]", "tx a1", "start")
+    s.t(ox + px - 8, oy - py - 12, "s_i = [s_i(1), s_i(2)]", "tx a1", "end")
     s.t(ox + px / 2 - 30, oy - py / 2 - 10, "‖s_i‖² = E_i", "ts a2", "end")
     return s.render(), "🧩 Ogni forma d'onda è un punto: le coordinate sono le proiezioni sulla base."
 
@@ -1071,7 +1178,7 @@ def fig_fsk_ortogonalita():
     s.t(250, 46, "non coerente (modulo)", "ts a2", "start")
     s.line(222, 26, 244, 26, "cv")
     s.line(222, 42, 244, 42, "cv2 dash")
-    return s.render(), "🧩 Primo zero a 1/(2T) se la fase è nota, a 1/T se non lo è."
+    return s.render(), "🧩 Primo zero della parte reale a 1/(2T) con fase iniziale comune. Primo zero del modulo a 1/T, che garantisce ortogonalità per qualunque fase relativa."
 
 
 def fig_onoff_decisione():

@@ -39,16 +39,18 @@ $$
 \end{aligned}
 $$
 
-- **Coerente** ($\Delta\phi=0$): $\langle s_0,s_1\rangle=\frac{\sin(2\pi\Delta fT)}{4\pi\Delta f}=0$ per $2\pi\Delta fT=k\pi$: la prima soluzione è $\Delta f=\frac{1}{2T}$.
+- **Fase comune** ($\Delta\phi=0$, anche se le due fasi sono entrambe non nulle). Il termine alla frequenza differenza vale $\frac{\sin(2\pi\Delta fT)}{4\pi\Delta f}$. Il primo zero è a $\Delta f=\frac{1}{2T}$.
 - **Non coerente** ($\Delta\phi$ qualunque): serve $\sin(2\pi\Delta fT+\Delta\phi)=\sin\Delta\phi$ per ogni $\Delta\phi$, cioè $2\pi\Delta fT=2\pi k$: la prima soluzione è $\Delta f=\frac1T$.
 
-**Sanity check:** nel segnale della slide le frequenze sono $b_k/(2T)$ con $b_k$ dispari e passo 2: toni distanti $2\cdot\frac{1}{2T}=\frac1T$. Con $\frac{1}{2T}$ si risparmia metà banda, ma serve un riferimento di fase accurato.
+Il termine a frequenza somma è esattamente nullo se compie un numero intero di periodi in $T$. Altrimenti, per toni rettangolari, trascurarlo è un'approssimazione a portante alta. Nella formula della slide, i valori di $b_k$ hanno passo 2 e danno toni distanziati di $1/T$.
+
+**Esempio.** Con $T=1$ ms e toni a $100$ kHz $\pm250$ Hz, la frequenza somma compie esattamente 200 periodi in $T$. La frequenza differenza compie mezzo periodo. Con fasi uguali il prodotto scalare è zero. Con $\Delta\phi=\pi/2$, per i coseni senza fattore di scala del testo, vale $-T/\pi$. Scegliendo invece $100$ kHz $\pm500$ Hz, il coseno alla frequenza differenza compie un periodo intero e il prodotto scalare vale zero per ogni coppia di fasi.
 
 ## Spiegazione · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
 
 Nelle modulazioni lineari i punti della costellazione stanno in poche dimensioni (1 o 2). Nella modulazione ortogonale ogni segnale ha la **sua** dimensione: con la FSK, un tono diverso per ogni simbolo. I segnali sono tutti alla stessa distanza $\sqrt{2E_s}$ l'uno dall'altro, e aumentando $M$ la distanza non si riduce: per questo le ortogonali sono **efficienti in potenza**. Il prezzo è la banda, che cresce con $M$ perché servono $M$ toni distanziati di almeno $1/(2T)$.
 
-**Coerente o non coerente.** Se il ricevitore conosce la fase della portante (sistema coerente) basta che la parte reale del prodotto scalare sia nulla, e la spaziatura minima è $1/(2T)$. Se non la conosce, i segnali devono essere ortogonali per qualunque fase, e la spaziatura raddoppia a $1/T$.
+**Coerente o non coerente.** Nel caso a fase iniziale comune delle slide, l'ortogonalità dei segnali reali si ottiene a $1/(2T)$. Se si vuole garantire l'ortogonalità per qualunque differenza di fase, il prodotto scalare complesso deve essere nullo e la prima spaziatura utile è $1/T$.
 
 > 🎯 Esame: definizione di modulazione ortogonale, FSK come esempio non lineare, condizione di ortogonalità $\text{Re}\langle s_i,s_k\rangle=0$, spaziature $1/(2T)$ e $1/T$.
 

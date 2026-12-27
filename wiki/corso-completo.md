@@ -1822,13 +1822,13 @@ $$S_{w_cw_c}(f) = S_{w_sw_s}(f) = \frac{N_0}{2} \quad \text{per } |f| < \frac W2
 - Il bit rate così definito conta tutti i bit trasferiti fisicamente, cioè sia quelli d'informazione sia quelli di ridondanza (codifica di canale) o di protocollo: è un **raw bit rate**.
 
 #### Slide 3 e appunti — Simboli, baud rate, memoria · [[07 - Modulazione.pdf#page=4|p. 4]]–[[07 - Modulazione.pdf#page=5|p. 5]]
-- Il mapper raggruppa i bit in blocchi $\xi_k\triangleq[b_k,b_{k+1},\dots,b_{k+h-1}]$ di lunghezza $h$, detti **simboli di sorgente** o **messaggi**. Ogni simbolo assume uno degli $M=2^h$ valori dell'insieme $\mathcal M=\{m_i\}_{i=1}^M$, ciascuno con probabilità $P(m_i)$. (Appunti: con $h=1$ il mapper non fa nulla.)
+- Il mapper divide il flusso in blocchi **disgiunti** di $h$ bit. Il blocco $[b_{kh},\ldots,b_{kh+h-1}]$ determina il simbolo $\xi_k$, che assume uno degli $M=2^h$ valori dell'alfabeto. Con $h=1$, ogni blocco contiene un solo bit.
 - Il mapper emette un simbolo ogni $T=hT_b$ secondi (**periodo di simbolo**), quindi il
 
 $$R_s\triangleq\frac1T=\frac{1}{hT_b}=\frac{R_b}{\log_2M}$$
 
   è il **symbol rate** o **baud rate** (simboli/s, baud): il numero di forme d'onda trasmesse dal modulatore nell'unità di tempo, detto anche **signaling rate**.
-- Il generatore associa a ogni simbolo una forma d'onda presa da un insieme di $M$ forme d'onda. La corrispondenza può essere **senza memoria** (biunivoca: la forma d'onda dipende solo da $\xi_k$) o **con memoria** (dipende anche da $\xi_{k-1},\dots,\xi_{k-L}$, con $L\ge1$ memoria della modulazione).
+- **Senza memoria**, il generatore sceglie la forma d'onda dal solo simbolo corrente. **Con memoria**, può tener conto anche dei simboli precedenti, per esempio $\xi_{k-1},\dots,\xi_{k-L}$ nel modello a memoria finita delle slide. Lo stesso blocco di bit dà lo stesso simbolo al mapper, ma il generatore con memoria può produrre una forma d'onda diversa a seconda di ciò che è stato trasmesso prima.
 
 ### Un esempio e il compromesso potenza-banda
 
@@ -1873,7 +1873,7 @@ $$s_i(t)=\sum_{\ell=-\infty}^{+\infty}s_i\Big(\frac{\ell}{W}\Big)\,p\Big(t-\frac
 - **Perché i campioni sono infiniti.** Una forma d'onda non nulla e rigorosamente limitata in banda si estende su tutto l'asse dei tempi e Nyquist richiede tutti i suoi campioni per una ricostruzione esatta. Se imponiamo un taglio netto nel tempo, lo spettro si allarga per effetto della convoluzione con una sinc. Per esempio, $x_{T_0}(t)=x(t)\,\text{rect}(t/T_0)\Leftrightarrow X_{T_0}(f)=X(f)\ast T_0\,\text{sinc}(fT_0)$.
 - **Come si ottiene un vettore finito.** Si ammette una durata utile $T_0$ abbastanza grande perché le forme d'onda concentrino quasi tutta la loro energia in quell'intervallo e rimangano ben approssimate come segnali limitati alla banda $W$. Nel modello a banda limitata si conservano i campioni nell'intervallo utile, trascurando le code. A $W$ campioni al secondo per $T_0$ secondi se ne ottengono circa $WT_0$.
 - **Che cosa significa $D=WT_0$.** Il prodotto tempo-banda stima i gradi di libertà disponibili. Nel modello approssimato, le forme d'onda sono rappresentate da vettori in uno spazio di circa $D$ dimensioni complesse, equivalenti a circa $2D$ dimensioni reali, perché ogni campione complesso ha una parte reale e una immaginaria.
-- Appunti (p. 18–19): il modulatore può usare meno dei $D$ gradi di libertà disponibili. Le $M$ forme d'onda scelte generano infatti un sottospazio di dimensione $n\le M$, perché alcune possono essere combinazioni lineari delle altre. La slide successiva mostra come ricavare le $n$ coordinate con una base ortonormale.
+- Appunti (p. 18–19): nel modello finito le forme d'onda scelte generano un sottospazio con $n\le D$ e $n\le M$. Vale $n=M$ quando le $M$ forme d'onda sono linearmente indipendenti. La slide successiva mostra come ricavare le $n$ coordinate con una base ortonormale del sottospazio.
 
 #### Slide 10 e appunti — Descrizione nello spazio dei segnali · [[07 - Modulazione.pdf#page=20|p. 20]]–[[07 - Modulazione.pdf#page=22|p. 22]]
 - L'insieme $\mathcal S$ sta in uno spazio di dimensione finita: si lavora con i vettori $\mathbf s_i$. Sia $n\le M$ la dimensione dello spazio generato. Ogni segnale si rappresenta con $\mathbf s_i=[s_i(1),\dots,s_i(n)]^T$ rispetto a una **base ortonormale** $\psi_1(t),\dots,\psi_n(t)$:
@@ -1896,7 +1896,8 @@ $$\langle\psi_k(t),\psi_\ell(t)\rangle=\delta_{k\ell},\qquad s_i(t)=\sum_{\ell=1
 $$s(t)=\sum_{k=-\infty}^{+\infty}\xi_k\,g_{TX}(t-kT)$$
 
   con $T$ periodo di simbolo, $\{\xi_k\}$ simboli trasmessi a rate $1/T$ con valori in un alfabeto fisso (**costellazione**), $g_{TX}(t)$ forma d'onda deterministica in banda base.
-- Appunti: i simboli si modellano come una sequenza di v.a. i.i.d.; la costellazione è fissata quando si fissa $h$. Lo spazio dei segnali complessi ha dimensione 2 (parte reale in fase, parte immaginaria in quadratura); con simboli reali il canale può essere un passa-basso o un passa-banda con filtro simmetrico rispetto a $f_c$, e la dimensione è 1.
+- **Un impulso, più simboli.** In questo modello ogni contributo è una copia dello stesso impulso, traslata all'istante $kT$ e pesata da $\xi_k$. I simboli si modellano come variabili aleatorie i.i.d. quando questa ipotesi è adatta. Il numero $h$ di bit per simbolo fissa quanti punti occorrono, mentre lo schema di modulazione ne fissa le posizioni.
+- **Simboli reali e tipo di canale.** Un simbolo reale usa un solo coefficiente reale, anche se l'impulso deterministico $g_{TX}$ è complesso. Un inviluppo reale si può inviare direttamente su un canale in banda base oppure traslare in banda passante. La simmetria coniugata della risposta attorno a $f_c$ serve se si vuole che l'equivalente del canale preservi la realtà degli ingressi in banda base: $H(f_c-\nu)=H^\ast(f_c+\nu)$.
 
 #### Slide 12 e appunti — Codici di linea in banda base · [[07 - Modulazione.pdf#page=26|p. 26]]–[[07 - Modulazione.pdf#page=27|p. 27]]
 - Se il canale fisico è in banda base, $s(t)$ è trasmesso direttamente e deve essere **reale**. I metodi per mappare bit in forme d'onda analogiche reali sono i **codici di linea**.
@@ -1907,13 +1908,13 @@ $$s(t)=\sum_{k=-\infty}^{+\infty}\xi_k\,g_{TX}(t-kT)$$
 
 $$s(t)=A\sum_{k}\xi_k\,\text{rect}\Big(\frac{t-0.5T-kT}{T}\Big)$$
 
-  Le forme d'onda sono multipli scalari di un'unica forma d'onda, $\{-Ag_{TX}(t),Ag_{TX}(t)\}$ (appunti: modulazione con cardinalità $M=2$ e dimensione 1). Figura: una realizzazione che salta tra $+A$ e $-A$. È usata nel protocollo CAN.
-- **RZ**: $g_{TX}(t)=A\,\text{rect}\big(\frac{t-0.25T}{0.5T}\big)$, l'impulso occupa solo metà intervallo e torna a zero. Per NRZ e RZ l'insieme dei segnali è **unidimensionale** (appunti: entrambe vanno bene per canali in banda base, perché i simboli sono reali e si assume un canale in banda base).
+  Le due forme d'onda sono $-g_{TX}(t)$ e $+g_{TX}(t)$. La costellazione binaria è unidimensionale. Nel NRZ il livello dura tutto $T$, quindi il duty cycle dell'impulso è del 100%. Un esempio di applicazione è il protocollo CAN.
+- **RZ**: $g_{TX}(t)=A\,\text{rect}\big(\frac{t-0.25T}{0.5T}\big)$. L'impulso dura metà intervallo, quindi il duty cycle è del 50%. Lo zero nella seconda metà fa parte della forma dell'impulso. I simboli possibili restano due. NRZ e RZ descrivono qui due codici di linea e la loro forma d'impulso si può usare anche con più livelli PAM.
 
 ### Modulazione lineare passa-banda
 
 #### Slide 15 — I/Q e conversione · [[07 - Modulazione.pdf#page=30|p. 30]]
-- In passa-banda i simboli possono essere complessi: si rappresentano su un piano (**modulazione bidimensionale**). Con $g_{TX}(t)$ reale (appunti: forma d'onda deterministica in banda base):
+- In passa-banda i simboli possono essere complessi e una costellazione può usare entrambe le dimensioni I e Q. La slide assume $g_{TX}(t)$ reale per semplicità: così la parte reale del simbolo pesa l'impulso sul ramo I e quella immaginaria lo pesa sul ramo Q.
 
 $$s_c(t)=\sum_k\text{Re}(\xi_k)\,g_{TX}(t-kT)\quad(1)\qquad s_s(t)=\sum_k\text{Im}(\xi_k)\,g_{TX}(t-kT)\quad(2)$$
 
@@ -1926,7 +1927,7 @@ $$s_c(t)=\sum_k\text{Re}(\xi_k)\,g_{TX}(t-kT)\quad(1)\qquad s_s(t)=\sum_k\text{I
 $$s_c(t)=A\sum_k\cos(\Phi_k)\,g_{TX}(t-kT)\quad(3)\qquad s_s(t)=A\sum_k\sin(\Phi_k)\,g_{TX}(t-kT)\quad(4)$$
 
   con $A$ fattore di ampiezza (appunti: permette di gestire la potenza del segnale).
-- Appunti (p. 32): **mapping di Gray**: a simboli a distanza minima si assegnano sequenze di bit che differiscono per un solo bit (QPSK: 00, 01, 11, 10 in giro sul cerchio). Così l'errore più probabile del ricevitore (scambiare un simbolo con un vicino) costa un solo bit. Il problema della PSK: il modulo è costante, quindi aumentando $M$ la costellazione si affolla e la distanza tra simboli diminuisce; per allontanarli bisogna aumentare la potenza.
+- Appunti (p. 32): **mapping di Gray**. I vicini nella QPSK hanno etichette che differiscono per un solo bit (00, 01, 11, 10 in giro sul cerchio). A parità di costellazione, simboli equiprobabili e stesso rivelatore, le etichette lasciano invariata la probabilità di errore sul simbolo. Riducono gli errori sui bit quando prevalgono gli scambi tra vicini. A raggio fissato, aumentando $M$ i punti della PSK si avvicinano.
 
 #### Slide 17–18 — QAM e PAM · [[07 - Modulazione.pdf#page=33|p. 33]]–[[07 - Modulazione.pdf#page=34|p. 34]]
 - **QAM**: variano sia $|\xi_k|$ sia $\arg(\xi_k)$; di solito la costellazione è una griglia di $M$ punti regolarmente spaziati (figura: QPSK, 8-PSK e 16-QAM). Appunti: i punti si dispongono su un piano; in tutte queste costellazioni la successione dei simboli ha media nulla, se ogni simbolo è equiprobabile.
@@ -1948,23 +1949,23 @@ $$a_i=(2i-1-M)\frac d2,\qquad i=1,\dots,M$$
 - Nei sistemi modulati linearmente si scelgono: la forma dell'impulso $g_{TX}(t)$, il symbol rate $R_s=1/T$, la costellazione, il mapping bit-simboli. Symbol rate e forma dell'impulso dipendono soprattutto dalla banda disponibile; il resto si vedrà nelle lezioni successive.
 - Appunti:
   - $g_{TX}(t)$ determina lo spettro e la banda occupata dal segnale sul canale;
-  - $R_s$ è limitato superiormente dalla banda passante disponibile ($R_s\le W$);
+  - se si richiede **assenza di interferenza intersimbolica** nel consueto modello lineare passa-banda, la banda ideale minima è $W=R_s$ con un impulso sinc. Con una sagomatura a coseno rialzato di roll-off $\alpha$, serve $W=(1+\alpha)R_s$;
   - la costellazione è l'insieme dei valori su cui si mappano gli $h$ bit: sono $2^h=M$;
   - il mapping è, per esempio, quello di Gray;
-  - $T$ è la durata della forma d'onda: diminuendola la banda aumenta, e si sforerebbe la banda $W$ del canale. Schizzo: impulso rettangolare e il suo spettro, con gli zeri in $\pm1/T=\pm R_s$ confrontati con $\pm W$.
+  - $T$ è il periodo di simbolo. Se accorci anche l'impulso rettangolare in proporzione, i suoi primi zeri spettrali si allontanano dall'origine ($\pm1/T$). Questo esempio illustra il legame tempo-banda. Il rettangolo ha lobi laterali e la larghezza del suo lobo principale $2/T$ è una misura diversa dalla banda ideale di Nyquist.
 
 ### Occupazione spettrale e modulazione ortogonale
 
 #### Slide 20–21 — Occupazione spettrale · [[07 - Modulazione.pdf#page=36|p. 36]]–[[07 - Modulazione.pdf#page=37|p. 37]]
-- Con $\xi_k$ i.i.d. a media nulla e valore quadratico medio $E[|\xi_k|^2]$ (appunti: $=\sigma_\xi^2$), la PSD di $s(t)=\sum_k\xi_kg_{TX}(t-kT)$ è
+- Con simboli i.i.d. a media nulla, i prodotti $E[\xi_k\xi_m^\ast]$ si annullano per $k\ne m$. L'autocorrelazione del segnale rimane una somma sugli impulsi, periodica nell'istante di osservazione. Facendone la media su $T$, gli intervalli traslati di $kT$ ricoprono tutto l'asse. Si ottiene l'autocorrelazione dell'impulso, moltiplicata per $E[|\xi_k|^2]/T$. La sua trasformata dà la **PSD media**:
 
 $$S_{ss}(f)=\frac{E[|\xi_k|^2]}{T}\,|G_{TX}(f)|^2$$
 
   con $G_{TX}(f)$ trasformata dell'impulso (figura: PSD per impulso rettangolare in funzione di $fT$, lobo principale tra $-1$ e $1$). Appunti: in generale $E[\xi_k\xi_{k-m}^\ast]=\sigma_\xi^2\delta(m)+|\mu_\xi|^2$, che con media nulla dà la formula.
-- Con simboli i.i.d. la forma della PSD è determinata solo dallo spettro dell'impulso. Per un processo la banda si definisce sulla PSD; si usa la banda **bilatera** dell'inviluppo complesso, che coincide con la banda monolatera fisica del segnale passa-banda.
+- Nelle ipotesi di indipendenza e media nulla, lo spettro dell'impulso determina la forma della PSD e il valor quadratico medio dei simboli ne scala il livello. Una media non nulla può aggiungere righe spettrali. In banda base complessa si misura l'intervallo su entrambi i lati di zero. La sua larghezza coincide con quella del lobo positivo del segnale fisico passa-banda.
 
 #### Slide 22–23 — Modulazione ortogonale · [[07 - Modulazione.pdf#page=38|p. 38]]–[[07 - Modulazione.pdf#page=39|p. 39]]
-- Nella modulazione ortogonale lo spazio dei segnali ha dimensione $n=M$ ($R_b=\log_2M/T$). Esempio classico: **FSK**, modulazione **non lineare** (appunti: l'informazione si trova nella frequenza; lo schema va bene solo in banda base):
+- Nella modulazione ortogonale, $M$ forme d'onda non nulle e mutuamente ortogonali generano $M$ dimensioni. In **FSK** il simbolo seleziona la frequenza: il suo valore compare nell'esponente, anziché pesare un impulso comune. Le forme d'onda qui sotto sono gli inviluppi complessi. L'upconverter le porta in banda passante per la trasmissione.
 
 $$s_i(t)=e^{j2\pi f_it}g_{TX}(t),\qquad i=1,\dots,M$$
 
@@ -1974,10 +1975,14 @@ $$s_i(t)=e^{j2\pi f_it}g_{TX}(t),\qquad i=1,\dots,M$$
 $$\langle s_{i,p}(t),s_{k,p}(t)\rangle=\text{Re}(\langle s_i(t),s_k(t)\rangle)=0$$
 
   (nota della slide: esiste un'altra condizione per i sistemi **non coerenti**, senza riferimento di fase accurato).
-- Dall'esercizio 2.25 (Madhow, riportato nella slide): per $s_0=\cos(2\pi f_0t+\phi_0)$ e $s_1=\cos(2\pi f_1t+\phi_1)$ su $[0,T]$, con $f_1>f_0\gg1/T$, la minima spaziatura che dà ortogonalità è $1/(2T)$ con $\phi_0=\phi_1=0$ (FSK coerente) e $1/T$ per fasi arbitrarie (FSK non coerente).
+- Nell'esercizio 2.25 di Madhow i toni durano $T$. Nel prodotto scalare in banda passante si separano un termine alla frequenza differenza e uno alla frequenza somma. Il secondo si annulla per l'equivalente con lobi separati. Per toni rettangolari è esattamente nullo se compie un numero intero di periodi in $T$, oppure si trascura nell'approssimazione a portante alta. Il primo è proporzionale all'integrale di $\cos(2\pi\Delta f\,t+\delta)$ su $[0,T]$, dove $\delta$ è la differenza di fase.
+  - **Stessa fase iniziale**, anche se non nulla. Con $\Delta f=1/(2T)$ si integra mezzo periodo a partire da fase zero e le due aree si compensano.
+  - **Differenza di fase arbitraria.** Con $\Delta f=1/T$ si integra un periodo intero e le aree si compensano per ogni fase iniziale. La derivazione e l'esempio numerico sono in [[modulazione-ortogonale]].
 - Segnale FSK ortogonale in banda base complessa, con $b_k\in\{2i-1-M\}_{i=1}^M$:
 
 $$s(t)=A\sum_{k}e^{j2\pi\frac{b_k}{2T}(t-kT)}\,g_{TX}(t-kT)$$
+
+  I valori ammessi di $b_k$ distano 2 tra loro, quindi i toni di questa formula sono distanziati di $1/T$.
 
 ---
 

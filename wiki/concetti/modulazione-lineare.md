@@ -13,7 +13,7 @@ Una modulazione è **lineare** quando l'inviluppo complesso trasmesso è una som
 
 $$s(t)=\sum_{k=-\infty}^{+\infty}\xi_k\,g_{TX}(t-kT)$$
 
-$\xi_k$ sono i simboli (valori di una **costellazione**, inviati a rate $1/T$), $g_{TX}(t)$ è un impulso deterministico in banda base. In banda base fisica i simboli sono reali (**codici di linea**: NRZ, RZ, PAM); in banda passante sono complessi e si dispongono su un piano (PSK, QAM).
+$\xi_k$ sono i simboli (valori di una **costellazione**, inviati a rate $1/T$), $g_{TX}(t)$ è un impulso deterministico in banda base. Nei codici di linea di questa lezione il segnale è reale. Per una trasmissione passa-banda, l'inviluppo può usare simboli reali (per esempio BPSK) oppure complessi con due coordinate I/Q (per esempio QPSK e 16-QAM).
 
 ## Formule · [[07 - Modulazione.pdf#page=28|p. 28]]–[[07 - Modulazione.pdf#page=36|p. 36]]
 
@@ -35,18 +35,23 @@ Simboli: $T$ [s] periodo di simbolo; $A$ ampiezza; $d$ distanza tra livelli PAM;
 ### Derivazione — PSD di un segnale modulato linearmente · [[07 - Modulazione.pdf#page=36|p. 36]]
 **Fonte:** la slide 20 dà il risultato («it can be proven»); gli appunti ricordano $E[\xi_k\xi_{k-m}^\ast]=\sigma_\xi^2\delta(m)+\lvert\mu_\xi\rvert^2$. Il calcolo è lo stesso dell'esempio della Lezione 6 ([[calcolo-densita-spettrale]]).
 
-> 🧩 Derivazione mia (con un ritardo casuale uniforme che rende il processo WSS, come in [[densita-spettrale-di-potenza]]).
+> 🧩 Si calcola prima l'autocorrelazione all'istante $t$ e poi la si media su un periodo. La stessa media si ottiene introducendo un ritardo iniziale uniforme e indipendente.
 
 $$
 \begin{aligned}
-R_{ss}(\tau)&=\sum_n\sum_mE[\xi_n\xi_m^\ast]\;\frac1T\int g_{TX}(u)\,g_{TX}^\ast(u-\tau-(m-n)T)\,du && \text{simboli e ritardo indipendenti}\\
-E[\xi_n\xi_m^\ast]&=E[\lvert\xi\rvert^2]\,\delta_{nm} && \text{i.i.d. a media nulla}\\
-R_{ss}(\tau)&=\frac{E[\lvert\xi\rvert^2]}{T}\,\big[g_{TX}(\tau)\ast g_{TX}^\ast(-\tau)\big] && \text{resta solo } m=n\\
+R_s(t,\tau)&=E[s(t+\tau)s^*(t)]\\
+&=\sum_n\sum_m E[\xi_n\xi_m^*]g_{TX}(t+\tau-nT)g_{TX}^*(t-mT)\\
+&=\sigma_\xi^2\sum_n g_{TX}(t+\tau-nT)g_{TX}^*(t-nT)\\
+\overline R_s(\tau)&=\frac{1}{T}\int_0^T R_s(t,\tau)\,dt
+=\frac{\sigma_\xi^2}{T}\int_{-\infty}^{+\infty} g_{TX}(u+\tau)g_{TX}^*(u)\,du\\
+&=\frac{\sigma_\xi^2}{T}(g_{TX}\ast\widetilde g_{TX})(\tau),\qquad \widetilde g_{TX}(t)=g_{TX}^*(-t)\\
 S_{ss}(f)&=\frac{E[\lvert\xi\rvert^2]}{T}\,\lvert G_{TX}(f)\rvert^2 && \text{Wiener-Khinchin}
 \end{aligned}
 $$
 
-**Numeri:** impulso rettangolare di durata $T$ e ampiezza 1, $G_{TX}(f)=T\,\text{sinc}(fT)$, quindi $S_{ss}(f)=E[\lvert\xi\rvert^2]\,T\,\text{sinc}^2(fT)$: primo zero in $f=1/T$, come nella figura della slide.
+Gli impulsi sono deterministici e si possono portare fuori dal valore atteso. Per $n\ne m$, indipendenza e media nulla fanno annullare $E[\xi_n\xi_m^*]$. Per $n=m$ resta $\sigma_\xi^2=E[|\xi_k|^2]$. Con somme infinite si può partire da somme finite e passare al limite in media quadratica se $\sum_n|g_{TX}(t-nT)|^2$ è finita agli istanti considerati. La somma residua è periodica in $t$, perché uno spostamento di $T$ cambia soltanto l'indice. Nella media, il cambio di variabile $u=t-nT$ dà intervalli che ricoprono tutto l'asse. Se l'impulso ha energia finita, l'integrando in $u$ è assolutamente integrabile per Cauchy–Schwarz.
+
+**Esempio.** Per un rettangolo unitario centrato nell'origine, $G_{TX}(f)=T\,\mathrm{sinc}(fT)$. Traslarlo nel tempo cambia solo la fase di $G_{TX}$. La PSD media vale $\sigma_\xi^2 T\,\mathrm{sinc}^2(fT)$ in entrambi i casi. I primi zeri sono a $f=\pm1/T$.
 **Ipotesi:** simboli i.i.d. a **media nulla**; con media non nulla si aggiungono righe spettrali.
 
 ### Derivazione — Componenti I/Q della PSK · [[07 - Modulazione.pdf#page=30|p. 30]]–[[07 - Modulazione.pdf#page=31|p. 31]]
@@ -75,7 +80,7 @@ Nella modulazione lineare il segnale è costruito come un treno di impulsi tutti
 
 **Banda base reale.** Se il canale è in banda base (cavo, bus), il segnale va trasmesso così com'è e deve essere reale: i simboli sono numeri reali e le costellazioni sono **unidimensionali**. NRZ e RZ usano due livelli $\pm A$ (multipli di un'unica forma d'onda); la PAM ne usa $M$.
 
-**Banda passante.** Con l'upconverter si trasmettono insieme due segnali reali, in fase e in quadratura: il simbolo diventa un numero complesso, un punto del piano. La parte reale va sul ramo del coseno, la parte immaginaria su quello del seno.
+**Banda passante.** L'upconverter combina le componenti in fase e in quadratura dell'inviluppo in un unico segnale reale. Con l'impulso $g_{TX}$ reale, la parte reale del simbolo pesa l'impulso sul ramo del coseno, mentre la parte immaginaria lo pesa sul ramo del seno.
 - **PSK**: tutti i punti su un cerchio, informazione solo nella fase. Il modulo costante è comodo, ma aumentando $M$ i punti si affollano sul cerchio e si avvicinano.
 - **QAM**: punti su una griglia, varia sia il modulo sia la fase; a parità di energia separa meglio i punti per $M$ grande.
 - **Mapping di Gray**: a simboli adiacenti si danno parole di bit che differiscono per un solo bit; così l'errore più probabile (confondere un simbolo con un vicino) costa un bit solo.
