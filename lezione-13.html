@@ -281,6 +281,7 @@
 <li>Schema del blocco di stima (figura): il segnale passa-banda ricevuto <span class="math inline">y_p(t)</span> è moltiplicato per <span class="math inline">\sqrt2\cos2\pi f_ct</span> e per <span class="math inline">-\sqrt2\sin2\pi f_ct</span> e filtrato passa-basso, dando <span class="math inline">y_c(t)</span> e <span class="math inline">y_s(t)</span>; ciascuno passa per i filtri adattati <span class="math inline">s_c(-t)</span> e <span class="math inline">s_s(-t)</span> campionati in <span class="math inline">t=0</span>; le uscite combinate danno <span class="math inline">Z_c</span> e <span class="math inline">Z_s</span>, e il blocco <span class="math inline">\tan^{-1}(Z_s/Z_c)</span> fornisce <span class="math inline">\hat\theta_{ML}</span>. Le combinazioni vengono da <span class="math inline">\langle y,s\rangle=\int(y_c+jy_s)(s_c-js_s)\,dt</span>: <span class="math inline">Z_c=\langle y_c,s_c\rangle+\langle y_s,s_s\rangle</span>, <span class="math inline">Z_s=\langle y_s,s_c\rangle-\langle y_c,s_s\rangle</span>.</li>
 <li>Appunti: l'errore dovuto alla rotazione della costellazione non dipende dall'errore additivo.</li>
 </ul>
+<img class="zoom" src="img/stima-ml-fase-schema.png" alt="Schema a blocchi dello stimatore ML di fase" loading="lazy">
 <h3 id="inseguimento-della-fase">Inseguimento della fase</h3>
 <h4 id="phase-tracking">Phase tracking</h4>
 <ul>
