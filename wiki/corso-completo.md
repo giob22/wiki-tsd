@@ -3137,11 +3137,10 @@ $$W_{actual}=(1+\alpha)\,\frac{R_b}{\eta_B}$$
 #### Slide 33 — Problemi nel soddisfare la condizione di ISI nulla · [[11 - signaling_bandlimited_channel_NEW.pdf#page=40|p. 40]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=42|p. 42]]
 - Progettare il sistema con il criterio di Nyquist ha due limiti pratici:
   - la risposta $h(t)$ del canale deve essere nota al trasmettitore, per fare in modo che $g(t)\ast h(t)\ast c(t)$ sia un coseno rialzato; in molti scenari non sono disponibili stime affidabili di $h(t)$ al trasmettitore;
-  - i filtri di trasmissione e ricezione vanno progettati sulla risposta del canale, cosa irragionevole in ambienti tempo-varianti.
-- In pratica si può rinunciare alla condizione di ISI nulla ⇒ serve un **equalizzatore** al ricevitore.
+  - se il canale cambia sensibilmente, occorre aggiornare la stima e adattare i filtri di trasmissione e ricezione. La stima iniziale resta valida finché il canale varia poco.
+- **Stima del canale per progettare i filtri.** Il ricevitore stima $h(t)$ confrontando i simboli di training noti con il segnale ricevuto. Per progettare $g(t)$, anche il trasmettitore deve conoscere la risposta del canale. Può stimarla con un training in direzione inversa se il canale è reciproco e rimane circa costante, oppure ricevere la stima tramite feedback.
+- Quando questo progetto congiunto è impraticabile, si possono progettare $g(t)$ e $c(t)$ come filtri RRC e usare un **equalizzatore** al ricevitore per compensare l'ISI introdotta dal canale.
 - Si chiama **equalizzazione** qualunque tecnica di elaborazione o filtraggio progettata per eliminare o ridurre l'ISI.
-
-- Appunti. Il ricevitore confronta il training noto con quello ricevuto e stima $h(t)$. Al trasmettitore questa osservazione manca. Per progettare $g(t)$ può usare un training in direzione inversa se il canale è reciproco e non cambia nel frattempo. In alternativa il ricevitore restituisce la stima su un canale di feedback affidabile. Una stima errata porta a progettare il filtro per un canale diverso.
 
 #### Slide 34–35 — Tipi di equalizzatori · [[11 - signaling_bandlimited_channel_NEW.pdf#page=43|p. 43]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=45|p. 45]]
 - L'equalizzazione si divide in **lineare** e **non lineare**.
