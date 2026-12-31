@@ -178,7 +178,6 @@ FIGURE = {
     (14, "Slide 26–27 — Raised cosine"): ["coseno_rialzato"],
     (14, "Slide 28–29 — Raised cosine"): ["rc_impulso"],
     (14, "Slide 30 — Osservazioni"): ["radice_nyquist"],
-    (14, "Slide 34–35 — Tipi di equalizzatori"):["equalizzatori"],
     (14, "Slide 38 — Equalizzazione frazionaria (3/5)"): ["fse_geometria"],
     (14, "Slide 53–54 — I passi chiave"): ["traliccio_viterbi"],
     (14, "Slide 56 — Memoria del canale"): ["beta_triangolo"],

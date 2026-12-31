@@ -1594,16 +1594,22 @@ def fig_isi_impulsi():
     s.line(15, oy, 392, oy, "ax", ar=True)
     simboli = [1, -1, 1, 1]
     cl = ["cv", "cv2", "cv3", "cv"]
-    ts = np.linspace(-1.6, 7.4, 400)
-    for n, (a, c) in enumerate(zip(simboli, cl)):
-        sp = lambda t: a * math.exp(-((t - n - 0.35) ** 2) / 0.55)  # impulso allargato dal canale
-        s.poly([(40 + k * t, oy - H * sp(t)) for t in ts], c)
-    tot = lambda t: sum(a * math.exp(-((t - n - 0.35) ** 2) / 0.55) for n, a in enumerate(simboli))
+    ts = np.linspace(-0.4, 6.5, 400)
+    def impulso(t, n):
+        return simboli[n] * math.exp(-((t - n - 0.35) ** 2) / 0.55)
+
+    def totale(t):
+        return sum(impulso(t, n) for n in range(len(simboli)))
+
+    for n, c in enumerate(cl):
+        s.poly([(40 + k * t, oy - H * impulso(t, n)) for t in ts], c + " dash2")
+    s.poly([(40 + k * t, oy - H * totale(t)) for t in ts], "cv4")
     for n in range(4):
         x = 40 + k * (n + 0.35)
         s.line(x, oy + 30, x, oy - H - 10, "gd")
-        s.circ(x, oy - H * tot(n + 0.35), 4, "pt cv2")
+        s.circ(x, oy - H * totale(n + 0.35), 4, "pt cv4")
     s.t(40 + k * 1.35, oy + 44, "istanti di campionamento", "ts")
+    s.t(390, 24, "Somma degli impulsi", "ts", "end")
     return s.render(), "🧩 Le code dei vicini si sommano al campione del simbolo che si decide."
 
 
@@ -1687,7 +1693,7 @@ def fig_nyquist_repliche():
     oy, k, H = 130, 110, 80
     s.line(15, oy, 392, oy, "ax", ar=True)
     fs = np.linspace(-1.7, 1.7, 400)
-    for m, cl in ((-1, "cv3"), (0, "cv"), (1, "cv2")):
+    for m, cl in ((-2, "cv2 dash"), (-1, "cv3"), (0, "cv"), (1, "cv2"), (2, "cv3 dash")):
         s.poly([(200 + k * f, oy - H * _rc(f - m, 0.5)) for f in fs], cl)
     s.line(200 + k * -1.7, oy - H, 200 + k * 1.7, oy - H, "gd")
     s.t(390, oy - H - 6, "somma = T", "ts a1", "end")
@@ -1843,27 +1849,6 @@ def fig_radice_nyquist():
     s.t(268, oy - 22, "=", "tx tb")
     return s.render(), ("🧩 Nessuno dei due filtri da solo è di Nyquist: lo è il prodotto, un coseno rialzato. "
                         "Così l'ISI è nulla e il filtro di ricezione è anche adattato a quello di trasmissione.")
-
-
-def fig_equalizzatori():
-    s = Svg(400, 170, "tipi di equalizzatori")
-    s.rect(150, 10, 100, 26, "bx bx2")
-    s.t(200, 28, "equalizzatori", "ts tb")
-    for x, lab in ((100, "lineari"), (300, "non lineari")):
-        s.line(200, 36, x, 60, "ln", ar=True)
-        s.rect(x - 50, 60, 100, 26, "bx bx1")
-        s.t(x, 78, lab, "ts")
-    for x, lab in ((60, "ZF"), (140, "MMSE")):
-        s.line(100, 86, x, 110, "ln", ar=True)
-        s.rect(x - 32, 110, 64, 26, "bx")
-        s.t(x, 128, lab, "ts")
-    for x, lab in ((255, "DFE"), (345, "MLSE")):
-        s.line(300, 86, x, 110, "ln", ar=True)
-        s.rect(x - 32, 110, 64, 26, "bx")
-        s.t(x, 128, lab, "ts")
-    s.t(100, 156, "semplici, amplificano il rumore", "ts a2")
-    s.t(300, 156, "DFE: propagazione errori · MLSE: ottima", "ts a2")
-    return s.render(), "🧩 Dal più semplice all'ottimo."
 
 
 def fig_traliccio_viterbi():

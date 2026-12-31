@@ -11,7 +11,7 @@ fonti_pdf: ["11 - signaling_bandlimited_channel_NEW.pdf#page=15", "11 - signalin
 
 Il **criterio di Nyquist** è la condizione sull'impulso complessivo $p(t)=g\ast h\ast c$ perché l'ISI sia nulla negli istanti di campionamento: $p(kT)=1$ per $k=0$ e $0$ per $k\neq0$. Un impulso che lo soddisfa è un **impulso di Nyquist**; ce ne sono infiniti. In frequenza la condizione è che le repliche di $P(f)$ traslate di multipli di $R_s=1/T$ sommino a una costante: $\sum_kP(f-kR_s)=T$.
 
-Con ISI nulla, la rivelazione simbolo per simbolo, ottima in AWGN, resta ottima anche sul canale a banda limitata.
+Con ISI nulla, la rivelazione simbolo per simbolo resta ottima quando i campioni sono statistiche sufficienti e il rumore gaussiano campionato è bianco.
 
 ## Formule · [[11 - signaling_bandlimited_channel_NEW.pdf#page=17|p. 17]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=20|p. 20]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=36|p. 36]], [[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]
 

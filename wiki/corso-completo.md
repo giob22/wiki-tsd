@@ -2928,7 +2928,7 @@ $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0
 ### Canali a banda limitata e interferenza intersimbolica
 
 #### Slide 2 e appunti — Introduzione (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=2|p. 2]]
-- Nella trasmissione su canale AWGN non c'è limite sulla banda del canale: $E_b/N_0$ è l'unico fattore che determina le prestazioni del ricevitore.
+- Nel modello AWGN usato per la rivelazione il canale non distorce il segnale. Fissati modulazione e ricevitore, la BER dipende da $E_b/N_0$.
 - Un canale reale non è solo rumoroso: ha anche **banda finita**. Se un impulso rettangolare, che rappresenta un simbolo, attraversa un canale a banda limitata, all'uscita la sua forma è distorta.
 - Appunti (schizzo): finora il canale era un sommatore, $s(t)+n_p(t)$; adesso è un blocco **canale** seguito dal sommatore del rumore. Il canale non è solo un sommatore: ha una propria risposta impulsiva che modifica lo spettro del segnale in ingresso, e non è un sistema identico.
 
@@ -2936,7 +2936,7 @@ $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0
 - I lobi laterali dell'impulso distorto sono una sorgente di distorsione detta **interferenza intersimbolica** (ISI), perché degrada i simboli adiacenti.
 - Differenza fondamentale tra ISI e rumore:
   - il **rumore** è indipendente dal segnale trasmesso: il suo effetto compare all'ingresso del ricevitore appena si accende il sistema;
-  - l'**ISI dipende dal segnale**: scompare solo quando si spegne il segnale trasmesso (appunti: dipende dal segnale trasmesso, a differenza del rumore termico).
+  - l'**ISI dipende dal segnale**: è il contributo degli altri simboli al campione utile. In assenza di trasmissione si esaurisce con la risposta del canale.
 
 #### Slide 4–5 — Effetto del rumore: perdita di SNR · [[11 - signaling_bandlimited_channel_NEW.pdf#page=4|p. 4]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=5|p. 5]]
 - Un sistema ha BER teorica data dalla curva continua in funzione di $E_b/N_0$; se le prestazioni seguono invece la curva tratteggiata, si ha una **perdita di SNR**, causata da perdite di segnale o da un aumento di rumore o interferenza.
@@ -2994,7 +2994,7 @@ $$y(t_k)=\sum_{n=-\infty}^{+\infty}s(n)\,p[(k-n)T]=s(k)+\sum_{\substack{n=-\inft
 #### Slide 14 e appunti — Signal design per ISI nulla (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=15|p. 15]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=16|p. 16]]
 - Problema: costruire l'impulso complessivo $p(t)$ dell'intero sistema in modo che il ricevitore possa ricostruire esattamente la sequenza di dati in ingresso al trasmettitore. La segnalazione sul canale a banda limitata diventa senza distorsione: è un **problema di progetto del segnale**.
 - Gli impulsi sovrapposti si configurano in modo che all'uscita del ricevitore non interferiscano tra loro negli istanti di campionamento $t_k=kT$.
-- In tal caso la rivelazione simbolo per simbolo, ottima in AWGN, resta ottima anche sul canale a banda limitata.
+- Se i campioni senza ISI costituiscono le statistiche sufficienti e il rumore gaussiano campionato è bianco, la rivelazione simbolo per simbolo resta ottima anche sul canale a banda limitata.
 - Appunti: posso costruire $g(t)$ e $c(t)$ in modo che il contributo dell'ISI sia annullato ⇒ si ottiene il teorema di Nyquist.
 
 > **Approcci per il trattamento dell'ISI** (appunti)
@@ -3075,17 +3075,19 @@ $$y(\Delta t)=s(0)\,\text{sinc}\Big(\frac{\Delta t}{T}\Big)+\sum_{n\neq0}s(n)\,\
 
   Il primo termine è il simbolo desiderato, la serie è l'ISI causata da $\Delta t$. La serie **può divergere**, causando decisioni errate.
 
+![[lezione-14-errore-timing.png|640]]
+
 ### Lo spettro a coseno rialzato
 
 #### Slide 25 — Raised cosine (1/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=28|p. 28]]
 - Si superano le difficoltà estendendo la banda dal minimo $W_N=R_s/2=1/(2T)$ a un valore regolabile tra $W_N$ e $2W_N$.
 - Un decadimento più rapido nel tempo implica un decadimento più lento in frequenza ⇒ serve **banda in eccesso** oltre il minimo di Nyquist: si scambia banda per un progetto più robusto agli errori di timing.
-- Si impone a $P(f)$ una condizione più stringente di quella dell'impulso ideale:
+- Per una banda monolatera compresa tra $W_N$ e $2W_N$, nell'intervallo centrale possono contribuire solo $P(f)$ e le due repliche adiacenti. La condizione di Nyquist (6) si riduce a:
 
 $$P(f)+P\Big(f-\frac1T\Big)+P\Big(f+\frac1T\Big)=T,\qquad f\in\Big(-\frac1{2T},\frac1{2T}\Big)\tag{10}$$
 
 #### Slide 26–27 — Raised cosine (2/5)–(3/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=29|p. 29]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=30|p. 30]]
-- Una forma con molte proprietà desiderabili è lo **spettro a coseno rialzato**: una parte piatta e una parte di roll-off sinusoidale,
+- Per $0<\alpha\le1$, lo **spettro a coseno rialzato** ha una parte piatta e una parte di roll-off sinusoidale,
 
 $$P(f)=\begin{cases}T,&|f|\le\dfrac{1-\alpha}{2T}\\[2mm]\dfrac T2\Big[1-\sin\Big(\big(|f|-\tfrac1{2T}\big)\dfrac{\pi T}{\alpha}\Big)\Big],&\dfrac{1-\alpha}{2T}\le|f|<\dfrac{1+\alpha}{2T}\\[2mm]0,&|f|\ge\dfrac{1+\alpha}{2T}\end{cases}$$
 
@@ -3096,7 +3098,7 @@ $$p(t)=\text{sinc}\Big(\frac tT\Big)\,\frac{\cos(\pi\alpha t/T)}{1-(2\alpha t/T)
 
 #### Slide 28–29 — Raised cosine (4/5)–(5/5) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=31|p. 31]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=32|p. 32]]
 - Figura (slide 28), modulazione binaria ($T=T_b$): (a) risposta in frequenza e (b) risposta impulsiva per diversi roll-off.
-- $p(t)$ è il prodotto di due fattori: $\text{sinc}(t/T)$, che garantisce gli zeri negli istanti $t=kT$, e un secondo fattore che decresce come $1/|t|^2$ per $|t|$ grande e riduce molto le code rispetto all'impulso ideale: la trasmissione diventa relativamente insensibile agli errori di campionamento.
+- Per $\alpha>0$, $p(t)$ è il prodotto di $\text{sinc}(t/T)$, che dà gli zeri negli istanti $t=kT$ con $k\ne0$, e di un fattore che per $|t|$ grande decresce come $1/|t|^2$. Le code più corte riducono la sensibilità agli errori di campionamento.
 - Queste due proprietà sono molto utili per estrarre dal segnale ricevuto l'informazione di timing ai fini della sincronizzazione. Il prezzo è una banda maggiore di quella del canale di Nyquist ideale ($\alpha=0$).
 
 #### Slide 30 — Osservazioni: filtri a radice di Nyquist · [[11 - signaling_bandlimited_channel_NEW.pdf#page=33|p. 33]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=35|p. 35]]
@@ -3126,7 +3128,7 @@ $$G(f)=\sqrt{P_{RC}(f)}\,e^{j\phi(f)},\qquad C(f)=\sqrt{P_{RC}(f)}\,e^{-j\phi(f)
 
 #### Slide 32 — Efficienza di banda con ISI nulla · [[11 - signaling_bandlimited_channel_NEW.pdf#page=38|p. 38]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=39|p. 39]]
 - In assenza di ISI l'efficienza di banda è $\eta_B=R_b/W$ (bit/s/Hz): $\eta_B=2\log_2M$ per modulazione lineare monodimensionale, $\eta_B=\log_2M$ per bidimensionale (Lezione 12).
-- Noti $R_b$ ed $\eta_B$, la banda (monolatera) minima richiesta in assenza di ISI è $W=R_b/\eta_B$; con impulsi a coseno rialzato questa banda si espande della banda in eccesso (roll-off $\alpha$), e la banda effettiva è
+- La banda minima è $W=R_b/\eta_B$: vale $1/(2T)$ come banda monolatera della PAM reale in banda base e $1/T$ come larghezza della banda attorno alla portante per PSK e QAM. Con impulsi a coseno rialzato, la banda effettiva è
 
 $$W_{actual}=(1+\alpha)\,\frac{R_b}{\eta_B}$$
 
@@ -3148,10 +3150,15 @@ $$W_{actual}=(1+\alpha)\,\frac{R_b}{\eta_B}$$
 - La tecnica ottima è la **maximum likelihood sequence estimation (MLSE)**, la cui complessità cresce esponenzialmente con la memoria del canale: è impraticabile sulla maggior parte dei canali d'interesse.
 - Figura (slide 35): albero degli equalizzatori. Tipi: lineari e non lineari (DFE, MLSE). Strutture: transversal e lattice (lineari e DFE), transversal channel estimator (MLSE). Algoritmi di aggiornamento dei coefficienti: LMS, RLS, Fast RLS, Square-Root LS (strutture transversal), Gradient RLS (lattice).
 
+![[lezione-14-schema-equalizzatori.png|640]]
+
 ### Equalizzazione a spaziatura frazionaria
 
 #### Slide 36 e appunti — Equalizzazione frazionaria (1/5): il sistema · [[11 - signaling_bandlimited_channel_NEW.pdf#page=46|p. 46]]
 - Sistema di trasmissione in banda base: $s(n)$ → filtro di trasmissione $g(t)$ → canale $h(t)$ → $+\,w(t)$ → filtro di ricezione $c(t)$ → $r(t)$ → campionatore → **equalizzatore** (EQ) → $z(k)$.
+
+![[lezione-14-catena-equalizzazione.png|720]]
+
 - La parte senza rumore di $r(t)$ è
 
 $$y(t)=\sum_{n=-\infty}^{+\infty}s(n)\,p(t-nT),\qquad p(t)\triangleq g(t)\ast h(t)\ast c(t)$$
@@ -3174,7 +3181,7 @@ $$y(k)=\underbrace{s(k)p(0)}_{\text{segnale utile}}+\underbrace{\sum_{m=1}^Ls(k-
 
 #### Slide 38 — Equalizzazione frazionaria (3/5): perché sovracampionare · [[11 - signaling_bandlimited_channel_NEW.pdf#page=49|p. 49]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=50|p. 50]]
 - Esempio con $L=1$: si cerca un equalizzatore che agisca sui campioni di **un** intervallo di simbolo, con guadagno utile unitario e ISI nulla.
-- **Campionamento al symbol rate ($S=1$)**: $z(k)=c^\ast y(k)=c^\ast p(0)\,s(k)+c^\ast p(1)\,s(k-1)$, con le condizioni $c^\ast p(0)=1$ e $c^\ast p(1)=0$: 1 incognita, 2 equazioni. Si risolve solo se $p(1)=0$: lo scalare $c$ moltiplica segnale utile e ISI per lo **stesso fattore**, quindi il loro rapporto non può cambiare.
+- **Campionamento al symbol rate ($S=1$)**: $z(k)=c^\ast y(k)=c^\ast p(0)\,s(k)+c^\ast p(1)\,s(k-1)$, con le condizioni $c^\ast p(0)=1$ e $c^\ast p(1)=0$: 1 incognita, 2 equazioni. Per soddisfarle occorrono $p(0)\ne0$ e $p(1)=0$. Lo scalare $c$ moltiplica il segnale utile e l'ISI per lo **stesso fattore**.
 - **Sovracampionamento ($S=2$)**: figura nel piano (1° campione, 2° campione) con i vettori $\mathbf p_0$, $\mathbf p_1$ e $\mathbf c$: $\mathbf c\perp\mathbf p_1$ cancella l'ISI, mentre $\mathbf c^H\mathbf p_0\neq0$.
 - Con $S$ campioni per intervallo, $\mathbf c\in\mathbb C^S$ ha $S$ incognite per $L+1$ equazioni: in generale serve $S\ge L+1$.
 
@@ -3191,6 +3198,8 @@ $$t_{k,\ell}\triangleq kT+\ell T_c,\qquad\ell=0,1,\dots,S-1,\qquad T_c=\frac TS$
 - Per $\ell=0,\dots,S-1$:
 
 $$y(kT+\ell T_c)=\sum_{n=k-L}^ks(n)\,p\big((k-n)T+\ell T_c\big)=\sum_{m=0}^Ls(k-m)\,p(mT+\ell T_c)$$
+
+![[lezione-14-istanti-frazionari.png|640]]
 
 #### Slide 40 — Equalizzazione frazionaria (5/5): modello vettoriale · [[11 - signaling_bandlimited_channel_NEW.pdf#page=52|p. 52]]
 - Si raccolgono gli $S$ campioni nel vettore $\mathbf y(k)\triangleq[y(kT),\ y(kT+T_c),\ \dots,\ y(kT+(S-1)T_c)]^T\in\mathbb C^{S\times1}$.
@@ -3265,7 +3274,7 @@ $$y(t)=\sum_ns(n)\,q(t-nT)\tag{11}$$
 - Si considera il blocco $\mathbf s=[s(0),s(1),\dots,s(K)]^T$ trasmesso per $t\in[0,KT]$.
 
 #### Slide 47 — Il criterio MLSE (1/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=65|p. 65]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=66|p. 66]]
-- Il logaritmo del rapporto di verosimiglianza (*log-likelihood ratio*) della sequenza $\mathbf s$ è (vedi la rivelazione)
+- La metrica ML della sequenza $\mathbf s$ è il logaritmo del rapporto di verosimiglianza a meno di un fattore di scala positivo comune alle sequenze candidate:
 
 $$\lambda(y)=\text{Re}\big(\langle r(t),y(t)\rangle\big)-\frac12\lVert y(t)\rVert^2\tag{12}$$
 
@@ -3350,7 +3359,7 @@ $$\beta_{m,n}=\int_{-\infty}^{+\infty}q(t-nT)\,q^\ast(t-mT)\,dt=\int_{-\infty}^{
 $$r_q(\tau)\triangleq q(\tau)\ast q^\ast(-\tau)=\int_{-\infty}^{+\infty}q(t)\,q^\ast(t-\tau)\,dt\qquad\Longrightarrow\qquad\beta(\ell)=r_q(\ell T)$$
 
   cioè i $\beta(\ell)$ sono i campioni, presi ogni $T$ secondi, dell'uscita del filtro adattato quando l'ingresso è $q(t)$.
-- Il supporto di una convoluzione è la somma dei supporti: $\underbrace{[0,LT]}_{q(\tau)}+\underbrace{[-LT,0]}_{q^\ast(-\tau)}=[-LT,LT]$ ⇒ $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$.
+- Il supporto della convoluzione è contenuto nella somma degli intervalli di supporto, $[0,LT]+[-LT,0]=[-LT,LT]$. Per $|\tau|=LT$ gli impulsi si toccano in un solo punto, quindi l'integrale è ancora nullo. Perciò $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$.
 - Inoltre $r_q(-\tau)=r_q^\ast(\tau)$, quindi $\beta(-\ell)=\beta^\ast(\ell)$.
 
 #### Slide 56 — Memoria del canale e coefficienti β(ℓ) (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=81|p. 81]]
@@ -3369,11 +3378,11 @@ $$r_q(\tau)=\lvert A\rvert^2(LT-\lvert\tau\rvert),\quad\lvert\tau\rvert\le LT,\q
 
 $$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=0}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{15}$$
 
-- Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, la (15) diventa la (16): la somma su $n$ dell'ultimo termine misto si restringe a $n=K-L,\dots,K-1$.
+- Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, la (16) può restringere la somma a $n=K-L,\dots,K-1$, come nelle slide. Il primo addendo, con $n=K-L$, è nullo perché contiene $\beta(-L)$.
 
 $$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=K-L}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{16}$$
 
-- Appunti sulla slide: $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$; posto $\ell=m-K$, $\beta(m-K)\neq0$ per $-L<\ell<L$, cioè $-L<m-K<L$, cioè $K-L<m<L+K$.
+- Appunti sulla slide: $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$; posto $\ell=m-K$, $\beta(m-K)$ può essere non nullo solo per $-L<\ell<L$, cioè $-L<m-K<L$, cioè $K-L<m<L+K$.
 - Appunti: la docente separa la doppia somma, $\sum_{n=0}^K\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{n=0}^Ks(n)s^\ast(K)\beta(K-n)=\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{m=0}^{K-1}s(K)s^\ast(m)\beta(m-K)+\sum_{n=0}^{K-1}s(n)s^\ast(K)\beta(K-n)+|s(K)|^2\beta(0)$. I due termini misti sono uno il coniugato dell'altro ($\beta(K-n)=\beta^\ast(n-K)$): insieme valgono $2\,\text{Re}[\cdot]$, e moltiplicati per $-\frac12$ danno i due ultimi termini della (15).
 - Rispetto alla versione precedente delle slide, l'ultimo termine è $-\frac12|s(K)|^2\beta(0)$ (prima era scritto $+|s(K)|^2\beta(0)$) e gli argomenti di $\beta$ seguono la definizione $\beta_{m,n}=\beta(m-n)$.
 
@@ -3395,19 +3404,19 @@ $$U_K(\sigma_L,\dots,\sigma_{K+1})=U_{K-1}(\sigma_L,\dots,\sigma_K)+V_K(\sigma_K
 
 > 🧩 **Attenzione: gli «$L$ precedenti» non indicano quali simboli si scelgono, ma cosa serve guardare a ogni passo.**
 > - **Cosa si sceglie:** tutti i $K+1$ simboli $s(0),s(1),\dots,s(K)$. La MLSE stima l'intera sequenza e nessun simbolo è noto, nemmeno quelli dello stato iniziale $\sigma_L=(s(L-1),\dots,s(0))$.
-> - **Cosa serve per calcolare un ramo $V_k$:** solo il simbolo nuovo $s(k)$ e gli $L$ simboli prima, cioè lo stato $\sigma_k$, perché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$.
+> - **Cosa serve per calcolare un ramo $V_k$:** il simbolo nuovo $s(k)$ e lo stato $\sigma_k$. Lo stato delle slide contiene $L$ simboli precedenti, ma quello più vecchio ha coefficiente $\beta(-L)=0$.
 > - **Come si scelgono anche i primi $L$:** Viterbi parte da **tutti** gli $M^L$ stati iniziali possibili, ciascuno con punteggio $U_{L-1}(\sigma_L)$; avanza un simbolo alla volta sommando i $V_k$ e tenendo il cammino migliore per ogni stato; alla fine prende lo stato finale migliore e risale il suo cammino, leggendo tutti i simboli, $s(0)$ compreso. Esempio: BPSK con $L=2$, i candidati per $\sigma_2=(s(1),s(0))$ sono $(+,+)$, $(+,-)$, $(-,+)$, $(-,-)$, e nessuno è escluso a priori.
 
 > 🧩 **Come si leggono queste definizioni, pezzo per pezzo.**
 > - **$k$** è l'ultimo simbolo incluso: $U_k$ è la $\lambda(y)$ calcolata sui soli simboli $s(0),\dots,s(k)$, un «totale parziale». Con $k=K$ li include tutti, quindi $U_K=\lambda(y)$; con $k=K-1$ le somme vanno da 0 a $K-1$ e sono i primi due termini della (16). La formula di $U_k$ non si ricava: è una definizione, scritta con $k$ generico perché serve a ogni gradino della ricorsione.
 > - **$\ell$ dentro le somme** di $U_k$ è un indice muto che scorre sui simboli (nella (16) si chiamava $n$): non è l'indice degli stati né la memoria $L$.
-> - **Gli argomenti** $(\sigma_L,\dots,\sigma_{k+1})$ sono la stessa sequenza $s(0),\dots,s(k)$ scritta come cammino di stati: $\sigma_L=(s(L-1),\dots,s(0))$ contiene i primi $L$ simboli e ogni stato successivo ne aggiunge uno, fino a $\sigma_{k+1}=(s(k),\dots,s(k-L+1))$. Il pedice indica l'istante, non l'ultimo simbolo contenuto: $\sigma_{k+1}$ è lo stato subito dopo la trasmissione di $s(k)$, non contiene $s(k+1)$, ed è l'unico stato che contiene $s(k)$; per questo $U_k$ arriva fino a lui.
+> - **Gli argomenti** $(\sigma_L,\dots,\sigma_{k+1})$ sono la stessa sequenza $s(0),\dots,s(k)$ scritta come cammino di stati: $\sigma_L=(s(L-1),\dots,s(0))$ contiene i primi $L$ simboli e ogni stato successivo ne aggiunge uno, fino a $\sigma_{k+1}=(s(k),\dots,s(k-L+1))$. Il pedice indica l'istante, non l'ultimo simbolo contenuto: $\sigma_{k+1}$ è lo stato subito dopo la trasmissione di $s(k)$, cioè il primo stato del cammino in cui entra $s(k)$. Per questo il cammino associato a $U_k$ si ferma lì.
 > - **Perché gli stati non compaiono nella formula.** Gli stati sono fatti dei simboli che compaiono: scrivere $U_k(\sigma_L,\dots,\sigma_{k+1})$ dice solo che, fissati quegli stati, sono fissati tutti i simboli $s(0),\dots,s(k)$, e quindi il valore di $U_k$ ($\alpha$ e $\beta$ sono numeri già noti, dal ricevuto e dal canale). È come scrivere $f(P)=x^2+y^2$ per un punto $P=(x,y)$: a destra compaiono le coordinate, non $P$. Con $L=2$, $k=2$: $\sigma_2=(s(1),s(0))$ e $\sigma_3=(s(2),s(1))$ forniscono i simboli $s(0),s(1),s(2)$ che compaiono in $U_2$. La notazione con gli stati serve per il traliccio: $V_k(\sigma_k,\sigma_{k+1})$ dichiara che quel termine dipende solo da due stati consecutivi, cioè da un ramo.
 > - **Perché $\ell=L,\dots,K+1$ negli stati.** Dentro $\sigma_\ell$ gli indici vanno da $\ell-L$ a $\ell-1$ e devono stare tra 0 e $K$: $\ell-L\ge0$ dà $\ell\ge L$ ($\sigma_{L-1}$ conterrebbe $s(-1)$), $\ell-1\le K$ dà $\ell\le K+1$ ($\sigma_{K+2}$ conterrebbe $s(K+1)$). Gli stati sono $K-L+2$ e i rami tra loro $K-L+1$, uno per ciascun simbolo $s(L),\dots,s(K)$; i primi $L$ simboli stanno nello stato iniziale.
 > - **Primo termine di $U_k$,** $\text{Re}\big[\sum s^\ast(\ell)\alpha(\ell)\big]$: somiglianza tra i simboli ipotizzati e il ricevuto, perché $\alpha(\ell)$ è l'uscita del filtro adattato in $\ell T$.
 > - **Secondo termine,** $-\frac12\sum\sum s(\ell)s^\ast(m)\beta(m-\ell)$: metà dell'energia della forma d'onda candidata fino al simbolo $k$. Sulla diagonale ($\ell=m$) c'è l'energia di ciascun impulso, fuori diagonale la sovrapposizione tra impulsi diversi, cioè l'ISI, nulla per $\lvert m-\ell\rvert\ge L$.
 > - **Perché $U_K=U_{K-1}+V_K$.** Le coppie $(\ell,m)$ della doppia somma formano una tabella quadrata. Con 3 simboli ($K=2$), $U_2$ prende tutta la tabella $3\times3$ e $U_1$ il quadrato $2\times2$ dei simboli 0 e 1. Manca tutto ciò che contiene $s(2)$: il termine $\text{Re}[s^\ast(2)\alpha(2)]$, la riga e la colonna 2 della tabella (coniugate tra loro, insieme danno $-\text{Re}\big[s(2)\sum_ms^\ast(m)\beta(m-2)\big]$) e l'angolo $-\frac12\lvert s(2)\rvert^2\beta(0)$. Questi tre pezzi sono $V_2$.
-> - **Perché $V_k$ parte da $k-L$ e $U_k$ da 0.** Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, le caselle non nulle della tabella sono una fascia attorno alla diagonale: il simbolo nuovo interagisce solo con i vicini, e la somma di $V_k$ parte da $k-L$. Quella di $U_k$ parte da 0 perché il totale parziale conta tutti i simboli trasmessi finora.
+> - **Perché $V_k$ parte da $k-L$ e $U_k$ da 0.** Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, le caselle non nulle della tabella sono una fascia attorno alla diagonale: il simbolo nuovo interagisce solo con i vicini, e nella somma di $V_k$ il primo indice che può contribuire è $k-L+1$. Le slide mantengono anche il termine nullo con indice $k-L$. Quella di $U_k$ parte da 0 perché il totale parziale conta tutti i simboli trasmessi finora.
 
 #### Slide 59 e appunti — Il VA applicato alla MLSE (3/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
 - Ripetendo il ragionamento:
