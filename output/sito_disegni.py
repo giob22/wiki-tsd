@@ -1608,27 +1608,42 @@ def fig_isi_impulsi():
 
 
 def fig_ber_floor():
-    s = Svg(400, 230, "perdita di SNR e BER floor")
-    ox, oy, W, H = 50, 200, 330, 180
-    x = lambda db: ox + W * db / 16
-    y = lambda p: oy - H * (-math.log10(p)) / 6
-    s.line(ox - 4, oy, ox + W + 8, oy, "ax", ar=True)
-    s.line(ox, oy + 4, ox, oy - H - 10, "ax", ar=True)
+    s = Svg(400, 242, "BER su scala logaritmica: curva teorica, perdita di SNR di 2 dB e pavimento dovuto all'ISI")
+    left, right, top, bottom = 49, 382, 29, 173
+    x = lambda db: left + (right - left) * db / 16
+    y = lambda p: top + (bottom - top) * (-math.log10(p) - 1) / 5
     for e in range(1, 7):
-        s.line(ox, y(10 ** -e), ox + W, y(10 ** -e), "gd")
-        s.t(ox - 6, y(10 ** -e) + 4, f"10^{{−{e}}}", "ts", "end")
-    dbs = np.linspace(0, 16, 300)
-    ber = lambda d: 0.5 * math.erfc(math.sqrt(10 ** (d / 10)))
-    s.poly([(x(d), y(ber(d))) for d in dbs if ber(d) > 1e-6], "cv")
-    s.poly([(x(d), y(ber(d - 2))) for d in dbs if d >= 2 and ber(d - 2) > 1e-6], "cv2")
-    s.poly([(x(d), y(ber(d - 1) + 4e-5)) for d in dbs if d >= 1], "cv3")
+        grid_y = y(10 ** -e)
+        s.line(left, grid_y, right, grid_y, "gd")
+        s.t(left - 7, grid_y + 4, f"10^{{−{e}}}", "ts", "end")
+    s.t(left, 15, "BER", "tx", "start")
+    s.line(left, bottom, right + 6, bottom, "ax", ar=True)
+    s.line(left, bottom, left, top - 7, "ax", ar=True)
     for db in (0, 4, 8, 12, 16):
-        s.t(x(db), oy + 15, str(db), "ts")
-    s.t(ox + W + 8, oy + 30, "E_b/N_0 [dB]", "ts", "end")
-    s.t(x(9.8), y(2e-6), "teorica", "ts a1", "start")
-    s.t(x(12.2), y(2e-5), "perdita di SNR", "ts a2", "start")
-    s.t(x(15.8), y(4e-5) - 8, "BER floor (ISI)", "ts a3", "end")
-    return s.render(), "🧩 La perdita di SNR sposta la curva; l'ISI la ferma su un pavimento."
+        s.line(x(db), bottom, x(db), bottom + 4, "ax")
+        s.t(x(db), bottom + 17, str(db), "ts")
+    s.t(right, bottom + 33, "E_b/N_0 [dB]", "ts", "end")
+
+    # Scala la curva illustrativa sul punto della dispensa: BER 10⁻⁵ a 10 dB.
+    def ber(db):
+        return 0.5 * math.erfc(3.015733 * 10 ** ((db - 10) / 20))
+
+    for penalty, floor, style in ((0, 0, "cv"), (2, 4e-5, "cv3"), (2, 0, "cv2 dash")):
+        points = []
+        for db in np.linspace(0, 16, 641):
+            value = ber(db - penalty) + floor
+            if 1e-6 <= value <= 1e-1:
+                points.append((x(db), y(value)))
+        s.poly(points, style)
+
+    target_y = y(1e-5)
+    s.line(x(10), target_y, x(12), target_y, "ax", ar=True, ar0=True)
+    s.t(x(11), target_y + 14, "2 dB", "ts")
+    s.t(right - 2, y(4e-5) - 16, "≈ 4 · 10^{−5}", "ts a3", "end")
+    for pos, style, text in ((23, "cv", "Teorica"), (126, "cv2 dash", "Perdita di SNR"), (266, "cv3", "Rumore e ISI")):
+        s.line(pos, 226, pos + 22, 226, style)
+        s.t(pos + 28, 230, text, "ts", "start")
+    return s.render(), "🧩 A BER 10⁻⁵, la perdita di SNR richiede 2 dB in più. Con ISI la BER tende a un pavimento di circa 4 · 10⁻⁵."
 
 
 def fig_sistema_bandlimitato():

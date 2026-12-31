@@ -2940,8 +2940,11 @@ $$\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt=\frac12\int_{kT_0
 
 #### Slide 4–5 — Effetto del rumore: perdita di SNR · [[11 - signaling_bandlimited_channel_NEW.pdf#page=4|p. 4]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=5|p. 5]]
 - Un sistema ha BER teorica data dalla curva continua in funzione di $E_b/N_0$; se le prestazioni seguono invece la curva tratteggiata, si ha una **perdita di SNR**, causata da perdite di segnale o da un aumento di rumore o interferenza.
+- Per esempio, un canale può attenuare il segnale prima che il ricevitore aggiunga il proprio rumore. Al decisore arriva allora meno potenza utile a fronte della stessa potenza di rumore del ricevitore. Se resta il $63\%$ della potenza utile e il rumore totale resta invariato, l'SNR cala di circa $2$ dB, perché $10\log_{10}(0.63)\approx-2$ dB. Un canale a banda limitata può causare questa attenuazione quando riduce componenti in cui il segnale ha energia.
 - Per BER $=10^{-5}$ la curva teorica richiede $E_b/N_0=10$ dB; quella tratteggiata 12 dB: servono **2 dB in più**. È un problema soprattutto per i sistemi limitati in potenza.
 - Figura (slide 5): BER da $1$ a $10^{-5}$ in funzione di $E_b/N_0$ da $-10$ a 12 dB; la curva tratteggiata è la continua traslata di 2 dB a destra.
+
+![[lezione-14-perdita-snr.png|300]]
 
 #### Slide 6–7 — Effetto dell'ISI: BER irriducibile · [[11 - signaling_bandlimited_channel_NEW.pdf#page=6|p. 6]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=7|p. 7]]
 - Se il sistema è degradato da rumore **e** ISI (curva tratteggiata della slide 7), nessun aumento di $E_b/N_0$ risolve il problema: la curva presenta un **pavimento** (BER floor, nella figura poco sotto $10^{-4}$, circa $4\cdot10^{-5}$), e aumentare $E_b/N_0$ non serve se il pavimento sta sopra la BER richiesta.
@@ -3311,6 +3314,8 @@ $$\hat{\mathbf s}=\arg\max_{\mathbf s}\Big\{\text{Re}\Big[\sum_{n=0}^Ks^\ast(n)\
 - Figura: traliccio con stati $\{S_i\}_{i=1}^{N_\sigma}$, $N_\sigma=4$, e profondità $K=6$ (da $k=0$ a $k=K$).
 - A ogni ramo è associata una **metrica di ramo** (etichetta). Le metriche sono **additive**: la metrica di due rami adiacenti è la somma delle due.
 
+![[lezione-14-traliccio-viterbi.png|640]]
+
 #### Slide 52 — Algoritmo di Viterbi (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=75|p. 75]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=76|p. 76]]
 - La metrica totale di un cammino è la somma delle etichette dei suoi rami; si cerca il cammino di metrica totale massima (o minima).
 - Con $\sigma_k$ stato al tempo $k$ (valori in $\{S_i\}_{i=1}^{N_\sigma}$) e $m(\sigma_k,\sigma_{k+1})$ metrica del ramo $\sigma_k\to\sigma_{k+1}$, si massimizza (o minimizza)
@@ -3327,6 +3332,10 @@ $$\lambda(\sigma_0,\sigma_1,\dots,\sigma_K)\triangleq\sum_{k=0}^{K-1}m(\sigma_k,
   - **compare**: confronta queste somme;
   - **select**: tiene il ramo con il valore massimo (o minimo), il **sopravvissuto**, e scarta tutti gli altri rami entranti in $\sigma_{k+1}$.
 - Ogni passo ACS si ripete dallo stato iniziale a quello finale del traliccio. Figura (slide 54): esempio di applicazione, con il traliccio etichettato e i sopravvissuti passo per passo da $k=1$ a $k=6$, dove resta un solo cammino.
+
+![[lezione-14-passo-acs.png|640]]
+
+![[lezione-14-viterbi-sopravvissuti.png|480]]
 
 ### Memoria del canale e coefficienti β(ℓ)
 
