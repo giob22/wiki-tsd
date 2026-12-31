@@ -311,10 +311,13 @@
 <h4 id="funzione-costo-e-aggiornamento">Funzione costo e aggiornamento</h4>
 <ul>
 <li>Ipotesi: <span class="math inline">f_cT_0\gg1</span> e <span class="math inline">\theta(t)</span> lentamente variabile in <span class="math inline">[kT_0,(k+1)T_0]</span>. Allora l'energia del segnale è <span class="math inline">\lVert s_p(t)\rVert^2\approx T_0/2</span> (appunti: serve un'ipotesi, altrimenti l'energia dipenderebbe da <span class="math inline">\theta(t)</span>; se <span class="math inline">\theta</span> varia bruscamente non c'è garanzia che ne sia indipendente).</li>
-<li>Dalla <a class="eqref" href="#eq-11" data-eq="11">(11)</a> si costruisce la funzione costo</li>
+<li>Dalla <a class="eqref" href="#eq-11" data-eq="11">(11)</a> si costruisce la funzione costo per il blocco <span class="math inline">[kT_0,(k+1)T_0]</span>. Poiché la fase vera <span class="math inline">\theta(t)</span> varia poco nel blocco, nel modello si usa una sola fase candidata <span class="math inline">\vartheta</span>, costante rispetto a <span class="math inline">t</span>:</li>
 </ul>
-<div class="math block">J(\theta)=\langle y_p(t),s_p(t)\rangle=\int_{kT_0}^{(k+1)T_0}y_p(t)\cos(2\pi f_ct+\theta(t))\,dt</div><ul>
-<li>Applicando lo steepest ascent (la derivata di <span class="math inline">\cos</span> dà <span class="math inline">-\sin</span>):</li>
+<div class="math block">J_k(\vartheta)=\int_{kT_0}^{(k+1)T_0}y_p(t)\cos(2\pi f_ct+\vartheta)\,dt</div><ul>
+<li>Deriviamo sotto il segno d'integrale rispetto a <span class="math inline">\vartheta</span>, tenendo fisse le osservazioni <span class="math inline">y_p(t)</span>:</li>
+</ul>
+<div class="math block">J_k'(\vartheta)=-\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\vartheta)\,dt</div><ul>
+<li>Lo <em>steepest ascent</em> valuta questa derivata nella <strong>stima corrente</strong> <span class="math inline">\hat\theta_k</span>. È questa valutazione a sostituire <span class="math inline">\vartheta</span> con <span class="math inline">\hat\theta_k</span> dentro il seno. L'ipotesi di fase quasi costante serve a descrivere il blocco con un solo parametro. Sostituendo la derivata in <span class="math inline">\hat\theta_{k+1}:=\hat\theta_k+\alpha J_k'(\hat\theta_k)</span> si ottiene:</li>
 </ul>
 <span class="ea" id="eq-12"></span><div class="math block" data-eq="12">\hat\theta_{k+1}:=\hat\theta_k-\alpha\int_{kT_0}^{(k+1)T_0}y_p(t)\sin(2\pi f_ct+\hat\theta_k)\,dt\tag{12}</div><ul>
 <li>Appunti: il PLL è la realizzazione di uno stimatore ML.</li>
