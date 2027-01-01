@@ -413,6 +413,7 @@
 <li>equalizzatore e decisore diventano un <strong>unico blocco</strong>, il rivelatore di sequenza. Nel caso lineare sono due blocchi perché fanno due cose diverse: l'equalizzatore è un filtro e produce una somma pesata dei campioni, cioè un numero qualsiasi (per esempio <span class="math inline">z(k)=0.93</span> in BPSK); il decisore lo arrotonda al simbolo più vicino (<span class="math inline">+1</span>), operazione non lineare che un filtro non può fare. Il rivelatore di sequenza confronta direttamente sequenze di simboli della costellazione: gestisce l'ISI senza cancellarla, mettendola nella metrica tramite i <span class="math inline">\beta</span>, e la sua uscita è già una decisione. Per questo la MLSE sta tra gli equalizzatori non lineari, e non amplifica il rumore: nessun filtro cerca di invertire il canale.</li>
 </ul>
 </blockquote>
+<img class="zoom" src="img/lezione-14-catene-lineare-mlse.png" alt="Confronto tra ricevitore con equalizzatore lineare e rivelatore MLSE" width="720" loading="lazy">
 <h3 id="l-algoritmo-di-viterbi">L'algoritmo di Viterbi</h3>
 <h4 id="algoritmo-di-viterbi-1-2">Algoritmo di Viterbi (1/2)</h4>
 <ul>
