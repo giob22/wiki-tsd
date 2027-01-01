@@ -3315,6 +3315,8 @@ $$\hat{\mathbf s}=\arg\max_{\mathbf s}\Big\{\text{Re}\Big[\sum_{n=0}^Ks^\ast(n)\
 > - il filtro di ricezione c'è ancora, ma è il filtro adattato $q^\ast(-t)$, cioè adattato a $q(t)=g(t)\ast h(t)$: dipende dal canale, che quindi va conosciuto (per questo l'albero della slide 35 associa alla MLSE uno stimatore del canale). Nelle (12)–(13) $r(t)$ è il segnale **prima** di qualsiasi filtro, con rumore bianco, perché la verosimiglianza in quella forma vale per rumore bianco; il filtro compare dopo, dentro $\alpha(n)$;
 > - equalizzatore e decisore diventano un **unico blocco**, il rivelatore di sequenza. Nel caso lineare sono due blocchi perché fanno due cose diverse: l'equalizzatore è un filtro e produce una somma pesata dei campioni, cioè un numero qualsiasi (per esempio $z(k)=0.93$ in BPSK); il decisore lo arrotonda al simbolo più vicino ($+1$), operazione non lineare che un filtro non può fare. Il rivelatore di sequenza confronta direttamente sequenze di simboli della costellazione: gestisce l'ISI senza cancellarla, mettendola nella metrica tramite i $\beta$, e la sua uscita è già una decisione. Per questo nella slide 35 la MLSE sta tra gli equalizzatori non lineari, e non amplifica il rumore: nessun filtro cerca di invertire il canale.
 
+![[lezione-14-catene-lineare-mlse.png|720]]
+
 ### L'algoritmo di Viterbi
 
 #### Slide 51 — Algoritmo di Viterbi (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=73|p. 73]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=74|p. 74]]
