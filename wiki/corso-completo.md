@@ -3280,7 +3280,7 @@ $$\lambda(y)=\text{Re}\big(\langle r(t),y(t)\rangle\big)-\frac12\lVert y(t)\rVer
 $$\lambda(y)=\text{Re}\Big(\int_{\mathcal T}r(t)\,y^\ast(t)\,dt\Big)-\frac12\int_{\mathcal T}|y(t)|^2dt\tag{13}$$
 
   con $r(t)=y(t)+w(t)$, $w(t)$ rumore gaussiano additivo di PSD $\sigma^2$, e $y(t)=\sum_{n=0}^Ks(n)\,q(t-nT)$ forma d'onda senza rumore associata a $\mathbf s$.
-- L'intervallo d'osservazione $\mathcal T$ è abbastanza lungo da contenere per intero $q(t),q(t-T),\dots,q(t-KT)$.
+- Nel modello a memoria finita, $LT$ è la durata dell'impulso complessivo $q(t)=g(t)\ast h(t)$, cioè dell'impulso di sagomatura $g(t)$ dopo il canale. L'ultimo contributo, $q(t-KT)$, inizia a $KT$ e si estende fino a $(K+L)T$. L'intervallo di osservazione $\mathcal T$ deve contenere tutti gli impulsi per intero, quindi si può scegliere $\mathcal T=[0,(K+L)T]$.
 
 > 🧩 **Cosa vuol dire «massimizzare la verosimiglianza».** Il ricevuto $r(t)$ è fissato: per ogni sequenza candidata $\mathbf s$ ci si chiede quanto sarebbe probabile ricevere proprio questo $r(t)$ se fosse stata trasmessa $\mathbf s$, e si sceglie la candidata che lo rende più probabile. Con rumore gaussiano bianco la verosimiglianza è $\propto\exp\big(-\lVert r-y\rVert^2/(2\sigma^2)\big)$: è massima per la forma d'onda candidata $y(t)$ **più vicina** a $r(t)$. Sviluppando il quadrato
 >
