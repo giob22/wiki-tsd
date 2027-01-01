@@ -3320,114 +3320,129 @@ $$\hat{\mathbf s}=\arg\max_{\mathbf s}\Big\{\text{Re}\Big[\sum_{n=0}^Ks^\ast(n)\
 ### L'algoritmo di Viterbi
 
 #### Slide 51 — Algoritmo di Viterbi (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=73|p. 73]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=74|p. 74]]
-- L'algoritmo di Viterbi (VA) cerca, tra i cammini che attraversano un **traliccio** (trellis) da sinistra a destra, quello di metrica massima o minima.
-- Figura: traliccio con stati $\{S_i\}_{i=1}^{N_\sigma}$, $N_\sigma=4$, e profondità $K=6$ (da $k=0$ a $k=K$).
-- A ogni ramo è associata una **metrica di ramo** (etichetta). Le metriche sono **additive**: la metrica di due rami adiacenti è la somma delle due.
+Un **traliccio** è un grafico che si legge da sinistra a destra. Ogni colonna corrisponde a un passo. Un nodo rappresenta uno **stato possibile** a quel passo. Un ramo collega due nodi di colonne consecutive e rappresenta una **transizione ammessa**.
+
+Nella figura ci sono quattro stati possibili, da $S_1$ a $S_4$, e sei passi, da $k=0$ a $k=6$. Un cammino completo sceglie un ramo a ogni passo. A ogni ramo si assegna un punteggio, detto **metrica di ramo**.
 
 ![[lezione-14-traliccio-viterbi.png|640]]
 
 #### Slide 52 — Algoritmo di Viterbi (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=75|p. 75]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=76|p. 76]]
-- La metrica totale di un cammino è la somma delle etichette dei suoi rami; si cerca il cammino di metrica totale massima (o minima).
-- Con $\sigma_k$ stato al tempo $k$ (valori in $\{S_i\}_{i=1}^{N_\sigma}$) e $m(\sigma_k,\sigma_{k+1})$ metrica del ramo $\sigma_k\to\sigma_{k+1}$, si massimizza (o minimizza)
+Per valutare un cammino sommi i punteggi dei suoi rami. Se al passo $k$ vai da $\sigma_k$ a $\sigma_{k+1}$, il punteggio di quel ramo è $m(\sigma_k,\sigma_{k+1})$:
 
-$$\lambda(\sigma_0,\sigma_1,\dots,\sigma_K)\triangleq\sum_{k=0}^{K-1}m(\sigma_k,\sigma_{k+1})$$
+$$\lambda(\sigma_0,\dots,\sigma_K)=\sum_{k=0}^{K-1}m(\sigma_k,\sigma_{k+1})$$
 
-  su tutte le $(\sigma_0,\dots,\sigma_K)$.
-- Forza bruta: si valutano tutti i valori possibili e si sceglie il massimo: complessità alta (esponenziale in $K$) e ritardo di decisione alto (si decide solo dopo aver calcolato tutta la sequenza, ritardo $K$).
+La somma termina a $K-1$ perché l'ultimo ramo collega $\sigma_{K-1}$ a $\sigma_K$. Nella MLSE si cerca il cammino con la **metrica più alta**. Per problemi formulati come minimizzazione si cerca quella più bassa. Con la forza bruta il numero di cammini può crescere esponenzialmente con $K$ e la decisione arriva dopo aver valutato il blocco intero.
 
 #### Slide 53–54 — I passi chiave: add, compare, select · [[11 - signaling_bandlimited_channel_NEW.pdf#page=77|p. 77]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=79|p. 79]]
-- Il VA riduce molto la complessità, che diventa **lineare in $K$**. Una versione detta **VA troncato** permette ritardi molto minori di $K$.
-- I passi chiave sono **Add, Compare, Select (ACS)**. Per ogni stato $\sigma_{k+1}$:
-  - **add**: somma la metrica accumulata nello stato $\sigma_k$ e la metrica del ramo;
-  - **compare**: confronta queste somme;
-  - **select**: tiene il ramo con il valore massimo (o minimo), il **sopravvissuto**, e scarta tutti gli altri rami entranti in $\sigma_{k+1}$.
-- Ogni passo ACS si ripete dallo stato iniziale a quello finale del traliccio. Figura (slide 54): esempio di applicazione, con il traliccio etichettato e i sopravvissuti passo per passo da $k=1$ a $k=6$, dove resta un solo cammino.
+Considera **un nodo di arrivo alla volta**. Se da quel nodo in poi due cammini possono proseguire sugli stessi rami, ogni prosecuzione aggiunge a entrambi lo stesso punteggio. Il cammino che è già in vantaggio resterà quindi in vantaggio.
+
+1. **Add:** per ciascun ramo entrante, aggiungi il punteggio del ramo alla metrica del cammino che arriva al nodo di partenza.
+2. **Compare:** confronta le somme che arrivano **allo stesso nodo**. Nella figura, uno dei nodi riceve $3+1=4$ e $1+4=5$.
+3. **Select:** per quel nodo conserva il cammino con punteggio $5$ e il riferimento al suo predecessore. È il **sopravvissuto** di quel nodo. Ripeti il confronto per ciascun altro nodo della colonna.
 
 ![[lezione-14-passo-acs.png|640]]
+
+Passa poi alla colonna successiva. Alla fine scegli il miglior cammino tra quelli che terminano negli stati finali ammessi e risali i predecessori per leggerlo. Nella figura seguente c'è un solo stato finale ammesso, e a $k=6$ gli arriva il cammino vincente. A parità di numero di stati, il lavoro cresce **linearmente con $K$**. Il **Viterbi troncato** permette di prendere alcune decisioni con un ritardo più breve del blocco completo.
 
 ![[lezione-14-viterbi-sopravvissuti.png|480]]
 
 ### Memoria del canale e coefficienti β(ℓ)
 
 #### Slide 55 e appunti — Memoria del canale e coefficienti β(ℓ) (1/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=80|p. 80]]
-- Appunti accanto al titolo: si tratta di interpretare il problema in termini dell'algoritmo di Viterbi.
-- Con il cambio di variabile $u=t-nT$:
+Nella MLSE, $q(t)=g(t)\ast h(t)$ è l'impulso che il canale fa arrivare per un singolo simbolo. Il coefficiente $\beta_{m,n}$ misura la sovrapposizione tra due copie di quest'impulso, una partita a $nT$ e l'altra a $mT$. Se la finestra $\mathcal T$ contiene per intero gli impulsi del blocco, il prodotto è nullo fuori dalla finestra e possiamo integrare su tutto $\mathbb R$. Con $u=t-nT$:
 
-$$\beta_{m,n}=\int_{-\infty}^{+\infty}q(t-nT)\,q^\ast(t-mT)\,dt=\int_{-\infty}^{+\infty}q(u)\,q^\ast\big(u-(m-n)T\big)\,du=\beta(m-n),\qquad\beta(\ell)\triangleq\int_{-\infty}^{+\infty}q(t)\,q^\ast(t-\ell T)\,dt$$
+$$\beta_{m,n}=\int_{\mathbb R}q(t-nT)\,q^\ast(t-mT)\,dt=\int_{\mathbb R}q(u)\,q^\ast\big(u-(m-n)T\big)\,du=\beta(m-n)$$
 
-- Convoluzione di $q(t)$ con il suo filtro adattato $q^\ast(-t)$:
+Conta quindi solo la loro distanza, $\tau=(m-n)T$. La stessa operazione è l'autocorrelazione di $q$, ossia l'uscita del **filtro adattato $q^\ast(-t)$** quando il suo ingresso è $q(t)$:
 
-$$r_q(\tau)\triangleq q(\tau)\ast q^\ast(-\tau)=\int_{-\infty}^{+\infty}q(t)\,q^\ast(t-\tau)\,dt\qquad\Longrightarrow\qquad\beta(\ell)=r_q(\ell T)$$
+$$r_q(\tau)=\int_{\mathbb R}q(t)\,q^\ast(t-\tau)\,dt,\qquad \beta(\ell)=r_q(\ell T)$$
 
-  cioè i $\beta(\ell)$ sono i campioni, presi ogni $T$ secondi, dell'uscita del filtro adattato quando l'ingresso è $q(t)$.
-- Il supporto della convoluzione è contenuto nella somma degli intervalli di supporto, $[0,LT]+[-LT,0]=[-LT,LT]$. Per $|\tau|=LT$ gli impulsi si toccano in un solo punto, quindi l'integrale è ancora nullo. Perciò $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$.
-- Inoltre $r_q(-\tau)=r_q^\ast(\tau)$, quindi $\beta(-\ell)=\beta^\ast(\ell)$.
+- A distanza zero, $\beta(0)$ è l'energia dell'impulso. Invertendo il ritardo ottieni il coniugato: $\beta(-\ell)=\beta^\ast(\ell)$.
+- Il supporto della convoluzione è contenuto in $[0,LT]+[-LT,0]=[-LT,LT]$. Per $|\tau|=LT$ gli impulsi si toccano in un solo punto e l'integrale è ancora zero. Quindi **$\beta(\ell)=0$ per $|\ell|\ge L$**. Impulsi abbastanza distanti non contribuiscono l'uno alla metrica dell'altro.
 
 #### Slide 56 — Memoria del canale e coefficienti β(ℓ) (2/2) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=81|p. 81]]
-- Esempio: impulso rettangolare $q(t)=A$ per $0\le t\le LT$ e nullo altrove.
-- La convoluzione di due impulsi rettangolari di durata $LT$ è un triangolo di semiampiezza $LT$: per $0\le\tau\le LT$ i due impulsi si sovrappongono su $[\tau,LT]$, quindi
+Se $q(t)=A$ su $[0,LT]$, la sovrapposizione tra due rettangoli ha durata $LT-|\tau|$ per $|\tau|\le LT$. L'integrale è quella durata moltiplicata per $|A|^2$:
 
-$$r_q(\tau)=\lvert A\rvert^2(LT-\lvert\tau\rvert),\quad\lvert\tau\rvert\le LT,\qquad\beta(\ell)=\lvert A\rvert^2T(L-\lvert\ell\rvert),\quad\lvert\ell\rvert\le L$$
+$$r_q(\tau)=|A|^2(LT-|\tau|),\qquad \beta(\ell)=|A|^2T(L-|\ell|)\quad\text{per }|\ell|\le L$$
 
-- Figura: il triangolo $r_q(\tau)$ tra $-3T$ e $3T$ e i suoi campioni $\beta(\ell)$. Caso $L=3$: $\beta(0)=3\lvert A\rvert^2T$, $\beta(\pm1)=2\lvert A\rvert^2T$, $\beta(\pm2)=\lvert A\rvert^2T$, $\beta(\pm3)=0$.
-- La sovrapposizione è necessaria ma non sufficiente: per un $q(t)$ generico, $\beta(\ell)$ può annullarsi anche per qualche $\lvert\ell\rvert<L$.
+Per **$L=3$**, i campioni in unità di $|A|^2T$ sono $3$ in $\ell=0$, $2$ in $\ell=\pm1$, $1$ in $\ell=\pm2$ e $0$ in $\ell=\pm3$. Il grafico mostra il triangolo continuo e i suoi campioni. Per impulsi di altra forma, anche quando si sovrappongono l'integrale può risultare nullo.
 
 ### Il VA applicato alla MLSE
 
 #### Slide 57 e appunti — Il VA applicato alla MLSE (1/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=82|p. 82]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=83|p. 83]]
-- Si riscrive $\lambda(y)$ separando i termini con l'ultimo simbolo $s(K)$:
+Vogliamo decidere i $K+1$ simboli $s(0),\dots,s(K)$. Per capire che cosa deve valere un ramo del traliccio, prendiamo la metrica del blocco e separiamo ciò che c'era già fino a $s(K-1)$ da ciò che si aggiunge con $s(K)$.
 
-$$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=0}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{15}$$
+$$
+\begin{aligned}
+\lambda(y)={}&\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]
+-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)\\
+&+\text{Re}[s^\ast(K)\alpha(K)]
+-\text{Re}\Big[s(K)\sum_{n=0}^{K-1}s^\ast(n)\beta(n-K)\Big]
+-\frac12|s(K)|^2\beta(0).
+\end{aligned}
+\tag{15}
+$$
 
-- Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, la (16) può restringere la somma a $n=K-L,\dots,K-1$, come nelle slide. Il primo addendo, con $n=K-L$, è nullo perché contiene $\beta(-L)$.
+La prima riga valuta i simboli da $0$ a $K-1$. Nella seconda riga ci sono tre contributi del nuovo simbolo:
 
-$$\lambda(y)=\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\text{Re}[s^\ast(K)\alpha(K)]-\text{Re}\Big[s(K)\sum_{n=K-L}^{K-1}s^\ast(n)\beta(n-K)\Big]-\frac12|s(K)|^2\beta(0)\tag{16}$$
+1. Il confronto con $\alpha(K)$, il campione ricevuto dal filtro adattato.
+2. La sovrapposizione con gli impulsi precedenti. Nella doppia somma originale ci sono due gruppi: $m=K$ e $n=K$, escluso il punto in cui entrambi valgono $K$. Sono coniugati tra loro perché $\beta(K-n)=\beta^\ast(n-K)$. La loro somma dà due volte la parte reale e il fattore $-1/2$ lascia il segno meno.
+3. L'energia del nuovo impulso, che è il termine con $m=n=K$.
 
-- Appunti sulla slide: $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$; posto $\ell=m-K$, $\beta(m-K)$ può essere non nullo solo per $-L<\ell<L$, cioè $-L<m-K<L$, cioè $K-L<m<L+K$.
-- Appunti: la docente separa la doppia somma, $\sum_{n=0}^K\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{n=0}^Ks(n)s^\ast(K)\beta(K-n)=\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)+\sum_{m=0}^{K-1}s(K)s^\ast(m)\beta(m-K)+\sum_{n=0}^{K-1}s(n)s^\ast(K)\beta(K-n)+|s(K)|^2\beta(0)$. I due termini misti sono uno il coniugato dell'altro ($\beta(K-n)=\beta^\ast(n-K)$): insieme valgono $2\,\text{Re}[\cdot]$, e moltiplicati per $-\frac12$ danno i due ultimi termini della (15).
-- Rispetto alla versione precedente delle slide, l'ultimo termine è $-\frac12|s(K)|^2\beta(0)$ (prima era scritto $+|s(K)|^2\beta(0)$) e gli argomenti di $\beta$ seguono la definizione $\beta_{m,n}=\beta(m-n)$.
+Poiché $\beta(n-K)=0$ quando $K-n\ge L$, nella (16) cambia solo la somma delle interazioni con i simboli precedenti:
+
+$$
+\begin{aligned}
+\lambda(y)={}&\text{Re}\Big[\sum_{n=0}^{K-1}s^\ast(n)\alpha(n)\Big]
+-\frac12\sum_{n=0}^{K-1}\sum_{m=0}^{K-1}s(n)s^\ast(m)\beta(m-n)\\
+&+\text{Re}[s^\ast(K)\alpha(K)]
+-\text{Re}\Big[s(K)\sum_{n=K-L}^{K-1}s^\ast(n)\beta(n-K)\Big]
+-\frac12|s(K)|^2\beta(0).
+\end{aligned}
+\tag{16}
+$$
+
+Il primo termine della somma ristretta, con $n=K-L$, contiene $\beta(-L)=0$. Con **$L=3$**, quindi, il nuovo simbolo può interagire solo con i **due** simboli immediatamente precedenti. Le slide mantengono anche l'indice $K-L$ per allineare la somma agli indici dello stato.
 
 #### Slide 58 e appunti — Il VA applicato alla MLSE (2/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]]
-- Si definiscono
+**Stato.** Prima di aggiungere il simbolo candidato $s(k)$, lo stato $\sigma_k$ contiene gli $L$ simboli precedenti. Dopo averlo aggiunto ottieni $\sigma_{k+1}$:
 
-$$\sigma_\ell\triangleq\big(s(\ell-1),s(\ell-2),\dots,s(\ell-L)\big),\qquad\ell=L,\dots,K+1$$
+$$\sigma_\ell=(s(\ell-1),s(\ell-2),\dots,s(\ell-L)),\qquad \ell=L,\dots,K+1$$
 
-$$U_k(\sigma_L,\dots,\sigma_{k+1})\triangleq\text{Re}\Big[\sum_{\ell=0}^ks^\ast(\ell)\alpha(\ell)\Big]-\frac12\sum_{\ell=0}^k\sum_{m=0}^ks(\ell)s^\ast(m)\beta(m-\ell),\qquad k=L-1,\dots,K$$
+Nell'esempio con $L=3$, aggiungere $s(4)$ significa passare da $(s(3),s(2),s(1))$ a $(s(4),s(3),s(2))$. Si parte da $\sigma_L$ perché contiene i primi $L$ simboli, da $s(0)$ a $s(L-1)$. Si arriva a $\sigma_{K+1}$ perché l'ultimo ramo ha aggiunto $s(K)$.
 
-$$V_k(\sigma_k,\sigma_{k+1})\triangleq\text{Re}[s^\ast(k)\alpha(k)]-\text{Re}\Big[s(k)\sum_{m=k-L}^{k-1}s^\ast(m)\beta(m-k)\Big]-\frac12|s(k)|^2\beta(0),\qquad k=L,\dots,K$$
+**Metrica accumulata $U_k$.** È il punteggio di un cammino che ha già scelto i candidati da $s(0)$ a $s(k)$:
 
-- Appunti: $\sigma_\ell$ rappresenta lo **stato**, in particolare una sequenza di simboli.
-- Poiché $\lambda(y)=U_K(\sigma_L,\dots,\sigma_{K+1})$, la (16) si scrive
+$$U_k(\sigma_L,\dots,\sigma_{k+1})=\text{Re}\Big[\sum_{\ell=0}^ks^\ast(\ell)\alpha(\ell)\Big]-\frac12\sum_{\ell=0}^k\sum_{m=0}^ks(\ell)s^\ast(m)\beta(m-\ell),\qquad k=L-1,\dots,K$$
 
-$$U_K(\sigma_L,\dots,\sigma_{K+1})=U_{K-1}(\sigma_L,\dots,\sigma_K)+V_K(\sigma_K,\sigma_{K+1})$$
+Qui $k$ fissa l'ultimo simbolo incluso. Nelle somme, $\ell$ e $m$ sono indici di somma e scorrono da $0$ a $k$. La prima somma premia la corrispondenza con i campioni ricevuti. La seconda sottrae metà dell'energia della forma d'onda candidata. Il primo valore, $U_{L-1}(\sigma_L)$, valuta insieme i primi $L$ simboli.
 
-- Appunti: $U_{K-1}$ dipende dagli stati fino al $K$-esimo ⇒ posso reiterare il ragionamento.
+**Metrica di ramo $V_k$.** È il punteggio che aggiungi al cammino quando entri in $\sigma_{k+1}$. Si ottiene dalla seconda riga della (16), sostituendo l'indice dell'ultimo simbolo $K$ con quello del passo corrente $k$:
 
-> 🧩 **Attenzione: gli «$L$ precedenti» non indicano quali simboli si scelgono, ma cosa serve guardare a ogni passo.**
-> - **Cosa si sceglie:** tutti i $K+1$ simboli $s(0),s(1),\dots,s(K)$. La MLSE stima l'intera sequenza e nessun simbolo è noto, nemmeno quelli dello stato iniziale $\sigma_L=(s(L-1),\dots,s(0))$.
-> - **Cosa serve per calcolare un ramo $V_k$:** il simbolo nuovo $s(k)$ e lo stato $\sigma_k$. Lo stato delle slide contiene $L$ simboli precedenti, ma quello più vecchio ha coefficiente $\beta(-L)=0$.
-> - **Come si scelgono anche i primi $L$:** Viterbi parte da **tutti** gli $M^L$ stati iniziali possibili, ciascuno con punteggio $U_{L-1}(\sigma_L)$; avanza un simbolo alla volta sommando i $V_k$ e tenendo il cammino migliore per ogni stato; alla fine prende lo stato finale migliore e risale il suo cammino, leggendo tutti i simboli, $s(0)$ compreso. Esempio: BPSK con $L=2$, i candidati per $\sigma_2=(s(1),s(0))$ sono $(+,+)$, $(+,-)$, $(-,+)$, $(-,-)$, e nessuno è escluso a priori.
+$$V_k(\sigma_k,\sigma_{k+1})=\text{Re}[s^\ast(k)\alpha(k)]-\text{Re}\Big[s(k)\sum_{m=k-L}^{k-1}s^\ast(m)\beta(m-k)\Big]-\frac12|s(k)|^2\beta(0),\qquad k=L,\dots,K$$
 
-> 🧩 **Come si leggono queste definizioni, pezzo per pezzo.**
-> - **$k$** è l'ultimo simbolo incluso: $U_k$ è la $\lambda(y)$ calcolata sui soli simboli $s(0),\dots,s(k)$, un «totale parziale». Con $k=K$ li include tutti, quindi $U_K=\lambda(y)$; con $k=K-1$ le somme vanno da 0 a $K-1$ e sono i primi due termini della (16). La formula di $U_k$ non si ricava: è una definizione, scritta con $k$ generico perché serve a ogni gradino della ricorsione.
-> - **$\ell$ dentro le somme** di $U_k$ è un indice muto che scorre sui simboli (nella (16) si chiamava $n$): non è l'indice degli stati né la memoria $L$.
-> - **Gli argomenti** $(\sigma_L,\dots,\sigma_{k+1})$ sono la stessa sequenza $s(0),\dots,s(k)$ scritta come cammino di stati: $\sigma_L=(s(L-1),\dots,s(0))$ contiene i primi $L$ simboli e ogni stato successivo ne aggiunge uno, fino a $\sigma_{k+1}=(s(k),\dots,s(k-L+1))$. Il pedice indica l'istante, non l'ultimo simbolo contenuto: $\sigma_{k+1}$ è lo stato subito dopo la trasmissione di $s(k)$, cioè il primo stato del cammino in cui entra $s(k)$. Per questo il cammino associato a $U_k$ si ferma lì.
-> - **Perché gli stati non compaiono nella formula.** Gli stati sono fatti dei simboli che compaiono: scrivere $U_k(\sigma_L,\dots,\sigma_{k+1})$ dice solo che, fissati quegli stati, sono fissati tutti i simboli $s(0),\dots,s(k)$, e quindi il valore di $U_k$ ($\alpha$ e $\beta$ sono numeri già noti, dal ricevuto e dal canale). È come scrivere $f(P)=x^2+y^2$ per un punto $P=(x,y)$: a destra compaiono le coordinate, non $P$. Con $L=2$, $k=2$: $\sigma_2=(s(1),s(0))$ e $\sigma_3=(s(2),s(1))$ forniscono i simboli $s(0),s(1),s(2)$ che compaiono in $U_2$. La notazione con gli stati serve per il traliccio: $V_k(\sigma_k,\sigma_{k+1})$ dichiara che quel termine dipende solo da due stati consecutivi, cioè da un ramo.
-> - **Perché $\ell=L,\dots,K+1$ negli stati.** Dentro $\sigma_\ell$ gli indici vanno da $\ell-L$ a $\ell-1$ e devono stare tra 0 e $K$: $\ell-L\ge0$ dà $\ell\ge L$ ($\sigma_{L-1}$ conterrebbe $s(-1)$), $\ell-1\le K$ dà $\ell\le K+1$ ($\sigma_{K+2}$ conterrebbe $s(K+1)$). Gli stati sono $K-L+2$ e i rami tra loro $K-L+1$, uno per ciascun simbolo $s(L),\dots,s(K)$; i primi $L$ simboli stanno nello stato iniziale.
-> - **Primo termine di $U_k$,** $\text{Re}\big[\sum s^\ast(\ell)\alpha(\ell)\big]$: somiglianza tra i simboli ipotizzati e il ricevuto, perché $\alpha(\ell)$ è l'uscita del filtro adattato in $\ell T$.
-> - **Secondo termine,** $-\frac12\sum\sum s(\ell)s^\ast(m)\beta(m-\ell)$: metà dell'energia della forma d'onda candidata fino al simbolo $k$. Sulla diagonale ($\ell=m$) c'è l'energia di ciascun impulso, fuori diagonale la sovrapposizione tra impulsi diversi, cioè l'ISI, nulla per $\lvert m-\ell\rvert\ge L$.
-> - **Perché $U_K=U_{K-1}+V_K$.** Le coppie $(\ell,m)$ della doppia somma formano una tabella quadrata. Con 3 simboli ($K=2$), $U_2$ prende tutta la tabella $3\times3$ e $U_1$ il quadrato $2\times2$ dei simboli 0 e 1. Manca tutto ciò che contiene $s(2)$: il termine $\text{Re}[s^\ast(2)\alpha(2)]$, la riga e la colonna 2 della tabella (coniugate tra loro, insieme danno $-\text{Re}\big[s(2)\sum_ms^\ast(m)\beta(m-2)\big]$) e l'angolo $-\frac12\lvert s(2)\rvert^2\beta(0)$. Questi tre pezzi sono $V_2$.
-> - **Perché $V_k$ parte da $k-L$ e $U_k$ da 0.** Poiché $\beta(\ell)=0$ per $\lvert\ell\rvert\ge L$, le caselle non nulle della tabella sono una fascia attorno alla diagonale: il simbolo nuovo interagisce solo con i vicini, e nella somma di $V_k$ il primo indice che può contribuire è $k-L+1$. Le slide mantengono anche il termine nullo con indice $k-L$. Quella di $U_k$ parte da 0 perché il totale parziale conta tutti i simboli trasmessi finora.
+L'indice $m$ percorre i simboli nello stato di partenza, da $s(k-L)$ a $s(k-1)$. Con $L=3$ e $k=4$, percorre $s(1),s(2),s(3)$. Il primo coefficiente è $\beta(-3)=0$. Il primo ramo del traliccio è $V_L$, perché $s(L)$ è il primo simbolo aggiunto dopo lo stato iniziale.
+
+**Un calcolo concreto.** Prendi una BPSK e l'impulso rettangolare dell'esempio precedente, con $L=3$ e $|A|^2T=1$. Al passo $k=4$ ipotizza $s(3)=+1$, $s(2)=-1$ e $s(4)=+1$. Supponi di aver osservato $\alpha(4)=0.7$. La somma delle interazioni è $(-1)\cdot1+(+1)\cdot2=1$, perché $\beta(-2)=1$ e $\beta(-1)=2$. I tre contributi sono quindi:
+
+$$V_4=\underbrace{0.7}_{\text{confronto con il ricevuto}}-\underbrace{1}_{\text{sovrapposizione}}-\underbrace{1.5}_{\text{metà dell'energia}}=-1.8$$
+
+Ora supponi che due cammini arrivino alla colonna $4$ con $s(3)=+1$ e $s(2)=-1$, ma con valori diversi per $s(1)$. Aggiungendo $s(4)=+1$ entrambi arrivano allo **stesso stato** $\sigma_5=(+1,+1,-1)$ e aggiungono lo stesso $V_4=-1.8$. Se le metriche precedenti erano $4$ e $3.2$, confronti $2.2$ con $1.4$ e conservi il cammino con $2.2$ per quello stato.
 
 #### Slide 59 e appunti — Il VA applicato alla MLSE (3/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=85|p. 85]]
-- Ripetendo il ragionamento:
+A ogni passo, il punteggio del cammino aggiornato è quello precedente più la metrica del ramo:
 
-$$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+V_{L+1}(\sigma_{L+1},\sigma_{L+2})+\dots+V_K(\sigma_K,\sigma_{K+1})$$
+$$U_k(\sigma_L,\dots,\sigma_{k+1})=U_{k-1}(\sigma_L,\dots,\sigma_k)+V_k(\sigma_k,\sigma_{k+1})$$
 
-- Questa scomposizione si presta al VA: ogni $\sigma_\ell$ è uno degli stati possibili del traliccio e $V_\ell(\sigma_\ell,\sigma_{\ell+1})$ è la metrica (etichetta) del ramo che unisce gli stati $\sigma_\ell$ e $\sigma_{\ell+1}$. La MLSE diventa la ricerca del cammino di metrica massima nel traliccio.
-- Appunti: abbiamo reinterpretato il problema in una forma adatta all'algoritmo di Viterbi; sotto $U_{L-1}$ «metrica aggregata», sotto $V_L$ «metrica».
+Per $k=K$ questa è la (16). Ripetendo il passaggio si ottiene la metrica del blocco intero:
 
-> 🧩 **Perché la catena dei simboli non va ripercorsa all'indietro.** $s(k)$ interagisce con i simboli precedenti, che a loro volta interagiscono con i loro precedenti, fino a $s(0)$: sembrerebbe che per decidere un simbolo serva tutta la storia. Ma la MLSE non decide un simbolo alla volta in base a quelli già decisi: sceglie l'**intera sequenza** che massimizza $\lambda(y)$, e la dipendenza tra simboli (l'ISI) sta dentro la funzione da massimizzare, nei termini con $\beta$. Viterbi non conosce nessun simbolo, li ipotizza: per ogni stato possibile tiene la metrica accumulata del cammino migliore che vi arriva, che riassume già tutto il passato più vecchio dello stato. A ogni passo gli basta $V_k(\sigma_k,\sigma_{k+1})$; procede solo in avanti ($k=L,\dots,K$) e alla fine risale il sopravvissuto dello stato finale migliore. Esempio: BPSK con $L=2$, stati $(s(k-1),s(k-2))\in\{(+,+),(+,-),(-,+),(-,-)\}$: restano vive al più 4 storie anche dopo 1000 simboli, contro le $2^{1000}$ sequenze della forza bruta. In sintesi, la MLSE dice **cosa** cercare (la sequenza di massima verosimiglianza), Viterbi **come** trovarla sfruttando la memoria corta del canale.
+$$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+\dots+V_K(\sigma_K,\sigma_{K+1})$$
+
+1. **Inizializza.** Se i primi $L$ simboli sono incogniti, valuta $U_{L-1}$ per ciascuna delle $M^L$ combinazioni. Ogni combinazione è uno stato iniziale candidato.
+2. **Avanza.** Per ogni nuovo simbolo candidato, somma la metrica del ramo a quella del cammino che lo precede. Confronta soltanto i cammini che arrivano allo stesso stato e conserva il migliore per quello stato, insieme al predecessore.
+3. **Ricostruisci.** Scegli lo stato finale con la metrica più alta tra quelli ammessi. Risali i suoi predecessori per leggere i simboli scelti. I primi $L$ sono contenuti nello stato iniziale del cammino vincente.
+
+Per la BPSK dell'esempio, la rappresentazione delle slide usa al più $2^3=8$ stati per colonna. Un blocco di $1000$ simboli avrebbe invece $2^{1000}$ sequenze candidate da confrontare con la forza bruta. Il ricevitore decide l'intera sequenza a partire dal cammino vincente.
 
 ---
 
