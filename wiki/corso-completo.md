@@ -3440,7 +3440,7 @@ $$\lambda(y)=U_{L-1}(\sigma_L)+V_L(\sigma_L,\sigma_{L+1})+\dots+V_K(\sigma_K,\si
 
 1. **Inizializza.** Se i primi $L$ simboli sono incogniti, valuta $U_{L-1}$ per ciascuna delle $M^L$ combinazioni. Ogni combinazione è uno stato iniziale candidato.
 2. **Avanza.** Per ogni nuovo simbolo candidato, somma la metrica del ramo a quella del cammino che lo precede. Confronta soltanto i cammini che arrivano allo stesso stato e conserva il migliore per quello stato, insieme al predecessore.
-3. **Ricostruisci.** Scegli lo stato finale con la metrica più alta tra quelli ammessi. Risali i suoi predecessori per leggere i simboli scelti. I primi $L$ sono contenuti nello stato iniziale del cammino vincente.
+3. **Ricostruisci.** Scegli lo stato finale con la metrica più alta tra quelli ammessi e risali i suoi predecessori. Lo stato iniziale $\sigma_L$ del cammino vincente contiene i primi $L$ simboli della sequenza stimata, cioè le stime di $s(0),\dots,s(L-1)$, dal più recente al più vecchio. I rami successivi danno, in ordine, le stime di $s(L),\dots,s(K)$.
 
 Per la BPSK dell'esempio, la rappresentazione delle slide usa al più $2^3=8$ stati per colonna. Un blocco di $1000$ simboli avrebbe invece $2^{1000}$ sequenze candidate da confrontare con la forza bruta. Il ricevitore decide l'intera sequenza a partire dal cammino vincente.
 
