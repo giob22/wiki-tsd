@@ -3386,10 +3386,10 @@ $$
 La prima riga valuta i simboli da $0$ a $K-1$. Nella seconda riga ci sono tre contributi del nuovo simbolo:
 
 1. Il confronto con $\alpha(K)$, il campione ricevuto dal filtro adattato.
-2. La sovrapposizione con gli impulsi precedenti. Nella doppia somma originale ci sono due gruppi: $m=K$ e $n=K$, escluso il punto in cui entrambi valgono $K$. Sono coniugati tra loro perché $\beta(K-n)=\beta^\ast(n-K)$. La loro somma dà due volte la parte reale e il fattore $-1/2$ lascia il segno meno.
+2. I prodotti tra l'ultimo impulso e quelli precedenti. Quando calcoli l'energia della somma degli impulsi, compare un prodotto per ogni coppia. Per la coppia degli impulsi associati a $s(n)$ e $s(K)$, il coefficiente $\beta(n-K)$ viene dall'integrale del prodotto delle due forme d'onda. Nella doppia somma, ogni coppia compare due volte, una per $m=K$ e una per $n=K$. I due termini sono coniugati, quindi la loro somma dà due volte la parte reale e il fattore $-1/2$ lascia il segno meno.
 3. L'energia del nuovo impulso, che è il termine con $m=n=K$.
 
-Poiché $\beta(n-K)=0$ quando $K-n\ge L$, nella (16) cambia solo la somma delle interazioni con i simboli precedenti:
+**Perché nella (16) la somma parte da $K-L$?** L'ultimo impulso comincia a $KT$. L'impulso del simbolo $s(n)$ finisce entro $(n+L)T$. Se finisce prima di $KT$, oppure esattamente a $KT$, il prodotto dei due impulsi ha integrale zero. Quindi $\beta(n-K)=0$ per $n\le K-L$. Nella (16) si eliminano dalla somma i termini con $n<K-L$ e si conserva il termine nullo in $n=K-L$, come nella slide.
 
 $$
 \begin{aligned}
@@ -3402,7 +3402,7 @@ $$
 \tag{16}
 $$
 
-Il primo termine della somma ristretta, con $n=K-L$, contiene $\beta(-L)=0$. Con **$L=3$**, quindi, il nuovo simbolo può interagire solo con i **due** simboli immediatamente precedenti. Le slide mantengono anche l'indice $K-L$ per allineare la somma agli indici dello stato.
+**Esempio con $K=4$ e $L=3$.** L'impulso di $s(4)$ comincia a $4T$. Quello di $s(0)$ finisce entro $3T$, e quello di $s(1)$ arriva al massimo fino a $4T$. Nessuno dei due si sovrappone all'impulso di $s(4)$ per un intervallo di durata positiva. Nella (16) la somma va da $n=1$ a $n=3$, ma solo le code degli impulsi di $s(2)$ e $s(3)$ possono contribuire.
 
 #### Slide 58 e appunti — Il VA applicato alla MLSE (2/3) · [[11 - signaling_bandlimited_channel_NEW.pdf#page=84|p. 84]]
 **Stato.** Prima di aggiungere il simbolo candidato $s(k)$, lo stato $\sigma_k$ contiene gli $L$ simboli precedenti. Dopo averlo aggiunto ottieni $\sigma_{k+1}$:
@@ -3423,7 +3423,7 @@ $$V_k(\sigma_k,\sigma_{k+1})=\text{Re}[s^\ast(k)\alpha(k)]-\text{Re}\Big[s(k)\su
 
 L'indice $m$ percorre i simboli nello stato di partenza, da $s(k-L)$ a $s(k-1)$. Con $L=3$ e $k=4$, percorre $s(1),s(2),s(3)$. Il primo coefficiente è $\beta(-3)=0$. Il primo ramo del traliccio è $V_L$, perché $s(L)$ è il primo simbolo aggiunto dopo lo stato iniziale.
 
-**Un calcolo concreto.** Prendi una BPSK e l'impulso rettangolare dell'esempio precedente, con $L=3$ e $|A|^2T=1$. Al passo $k=4$ ipotizza $s(3)=+1$, $s(2)=-1$ e $s(4)=+1$. Supponi di aver osservato $\alpha(4)=0.7$. La somma delle interazioni è $(-1)\cdot1+(+1)\cdot2=1$, perché $\beta(-2)=1$ e $\beta(-1)=2$. I tre contributi sono quindi:
+**Un calcolo concreto.** Prendi una BPSK e l'impulso rettangolare dell'esempio precedente, con $L=3$ e $|A|^2T=1$. Al passo $k=4$ ipotizza $s(3)=+1$, $s(2)=-1$ e $s(4)=+1$. Supponi di aver osservato $\alpha(4)=0.7$. L'impulso di $s(2)$ precede quello di $s(4)$ di $2T$, quindi il suo peso nella somma è $\beta(-2)=1$. L'impulso di $s(3)$ lo precede di $T$, quindi il suo peso è $\beta(-1)=2$. La somma pesata dei due simboli è $(-1)\cdot1+(+1)\cdot2=1$.
 
 $$V_4=\underbrace{0.7}_{\text{confronto con il ricevuto}}-\underbrace{1}_{\text{sovrapposizione}}-\underbrace{1.5}_{\text{metà dell'energia}}=-1.8$$
 
