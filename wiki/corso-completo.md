@@ -3336,9 +3336,9 @@ La somma termina a $K-1$ perché l'ultimo ramo collega $\sigma_{K-1}$ a $\sigma_
 #### Slide 53–54 — I passi chiave: add, compare, select · [[11 - signaling_bandlimited_channel_NEW.pdf#page=77|p. 77]]–[[11 - signaling_bandlimited_channel_NEW.pdf#page=79|p. 79]]
 Considera **un nodo di arrivo alla volta**. Se da quel nodo in poi due cammini possono proseguire sugli stessi rami, ogni prosecuzione aggiunge a entrambi lo stesso punteggio. Il cammino che è già in vantaggio resterà quindi in vantaggio.
 
-1. **Add:** per ciascun ramo entrante, aggiungi il punteggio del ramo alla metrica del cammino che arriva al nodo di partenza.
-2. **Compare:** confronta le somme che arrivano **allo stesso nodo**. Nella figura, uno dei nodi riceve $3+1=4$ e $1+4=5$.
-3. **Select:** per quel nodo conserva il cammino con punteggio $5$ e il riferimento al suo predecessore. È il **sopravvissuto** di quel nodo. Ripeti il confronto per ciascun altro nodo della colonna.
+1. **Add.** Fissa uno stato di arrivo $\sigma_{k+1}$. Per ogni ramo che vi entra, somma la metrica accumulata dal cammino sopravvissuto nello stato di partenza $\sigma_k$ e la metrica del ramo $\sigma_k\to\sigma_{k+1}$. Ottieni il punteggio totale di quel cammino fino allo stato di arrivo.
+2. **Compare.** Confronta i punteggi totali dei soli cammini che arrivano **allo stesso stato $\sigma_{k+1}$**. Nella figura, per uno stato di arrivo il confronto è tra $3+1=4$ e $1+4=5$.
+3. **Select.** Per quello stato $\sigma_{k+1}$ salva **la metrica più alta e il predecessore che l'ha prodotta**. Nell'esempio salvi $5$ e lo stato di partenza del ramo che ha dato $1+4$. Quel cammino è il **sopravvissuto** per lo stato di arrivo. Ripeti i tre passi per ogni altro stato della stessa colonna.
 
 ![[lezione-14-passo-acs.png|640]]
 
